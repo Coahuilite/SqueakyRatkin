@@ -3,15 +3,16 @@
 ## Identity and product principles
 
 - Preserve the brands **鼠辈啁啾 / Squeaky Ratkin**, permanent `packageId` `coahuilite.squeakyratkin`, and C# namespace `SqueakyRatkin`. Use `鼠族` for the Ratkin race in ordinary Simplified Chinese prose; identifiers, paths, logs and proper names are exempt.
-- Routing follows the VoicePack's exact `raceDefName`, without built-in race special-casing. Discovery failures must degrade without crashing; discovery mechanics do not override declared product dependencies.
-- Uninstall safety is mandatory: no permanent mod state in saves. Preserve public author XML compatibility and frozen log bytes; distinguish verified behavior from assumptions.
+- For SR 1.0.0 on RimWorld 1.7 follow [the consumer contract](docs/sr-1.0-zh.md). Freeze the 1.6 implementation. Do not apply legacy authoring or diagnostic requirements to the new consumer.
+- Legacy only: routing follows the VoicePack's exact `raceDefName`, without built-in race special-casing. Discovery failures must degrade without crashing; discovery mechanics do not override declared product dependencies.
+- Uninstall safety is mandatory: no permanent mod state in saves. Preserve legacy author XML compatibility and frozen log bytes on 1.6; distinguish verified behavior from assumptions.
 - Read implementation from source and use the maintained scripts. Do not recreate obsolete tooling or duplicate implementation summaries here.
 
 ## Authoritative sources
 
-- Behavior: `docs/project-architecture-contract.md`, `docs/settings-ui-product-contract-zh.md`, `docs/logging-protocol.md`.
+- Legacy behavior: `docs/project-architecture-contract.md`, `docs/settings-ui-product-contract-zh.md`, `docs/logging-protocol.md`.
 - Release process and privacy decisions: `docs/release-runbook-zh.md`. Evidence and unresolved rulings: `docs/maintenance-status-zh.md`; historical release evidence: `docs/release_review/`.
-- Workshop body: `docs/steam-workshop-page-copy-draft.md`. Release notes belong in `docs/CHANGELOG.md` and `docs/CHANGELOG.zh-CN.md`, without duplication in the page draft. VoicePack authoring: `.github/skills/squeaky-voicepack-authoring/SKILL.md`.
+- Workshop body: `docs/steam-workshop-page-copy-draft.md`. Release notes belong in `docs/CHANGELOG.md` and `docs/CHANGELOG.zh-CN.md`, without duplication in the page draft. Legacy VoicePack authoring: `.github/skills/squeaky-voicepack-authoring/SKILL.md`.
 
 ## Working with work-like-a-magpie-zh
 

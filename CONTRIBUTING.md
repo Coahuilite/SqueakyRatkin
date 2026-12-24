@@ -1,6 +1,10 @@
 # 贡献指南 · Contributing
 
-This project accepts code and audio contributions. Current contracts are [`docs/project-architecture-contract.md`](./docs/project-architecture-contract.md), [`docs/settings-ui-product-contract-zh.md`](./docs/settings-ui-product-contract-zh.md), and the author guide [`.github/skills/squeaky-voicepack-authoring/SKILL.md`](./.github/skills/squeaky-voicepack-authoring/SKILL.md).
+For SR 1.0.0 on RimWorld 1.7, follow the [US consumer design](docs/sr-1.0-zh.md). For new audio, provide the source URL, creator and CC0 evidence. Keep review copies out of distribution. The 1.6 implementation and its audio baseline are frozen.
+
+## Legacy 0.3.x reference
+
+The following authoring and build instructions describe the published 0.3.x line. Its contracts are [`docs/project-architecture-contract.md`](./docs/project-architecture-contract.md), [`docs/settings-ui-product-contract-zh.md`](./docs/settings-ui-product-contract-zh.md), and the author guide [`.github/skills/squeaky-voicepack-authoring/SKILL.md`](./.github/skills/squeaky-voicepack-authoring/SKILL.md).
 
 ## Audio / 音频
 
