@@ -36,4 +36,4 @@ pwsh scripts/pack-dev.ps1
 
 Manually install/copy `dist/dev/SqueakyRatkin/` to test. The maintained scripts are `stage-package.ps1`, `pack-dev.ps1`, `pack-steam.ps1`, and `pack-github.ps1`; pack scripts do not compile. `<Version>` in the csproj is the single manually maintained product version.
 
-Code contributions are MPL-2.0. Historical release reviews and `OBLIVIONIS.md` record past evidence; use the current contracts and maintenance status for implementation guidance.
+Code contributions are MPL-2.0. Use the current contracts and [maintenance status](docs/maintenance-status-zh.md) for implementation guidance. Consult release reviews for observations and Git history for earlier decisions. Follow the [project workflow](AGENTS.md) when recording changes.

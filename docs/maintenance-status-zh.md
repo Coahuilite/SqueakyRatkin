@@ -1,6 +1,6 @@
 # SR 维护状态与待裁决
 
-> 2026-10-14 更新。当前状态与证据边界集中于本文；行动见 [TODO](../TODO.md)，长期约束见 [架构合同](project-architecture-contract.md)、[设置合同](settings-ui-product-contract-zh.md) 和 [日志协议](logging-protocol.md)。发布步骤见 [runbook](release-runbook-zh.md)。
+> 本文记录版本状态、待决项和证据边界。历史取舍从 Git 追溯。长期约束见 [架构合同](project-architecture-contract.md)、[设置合同](settings-ui-product-contract-zh.md) 和 [日志协议](logging-protocol.md)。发布步骤见 [runbook](release-runbook-zh.md)。
 
 ## 当前版本与渠道
 

@@ -1,7 +1,5 @@
 # AGENTS.md — Squeaky Ratkin
 
-> Keep this file stable. Current versions, build layout, branch policy, evidence and release state belong in `MEMORY.md`; unfinished actions belong in `TODO.md`.
-
 ## Identity and product principles
 
 - Preserve the brands **鼠辈啁啾 / Squeaky Ratkin**, permanent `packageId` `coahuilite.squeakyratkin`, and C# namespace `SqueakyRatkin`. Use `鼠族` for the Ratkin race in ordinary Simplified Chinese prose; identifiers, paths, logs and proper names are exempt.
@@ -14,14 +12,13 @@
 - Behavior: `docs/project-architecture-contract.md`, `docs/settings-ui-product-contract-zh.md`, `docs/logging-protocol.md`.
 - Release process and privacy decisions: `docs/release-runbook-zh.md`. Evidence and unresolved rulings: `docs/maintenance-status-zh.md`; historical release evidence: `docs/release_review/`.
 - Workshop body: `docs/steam-workshop-page-copy-draft.md`. Release notes belong in `docs/CHANGELOG.md` and `docs/CHANGELOG.zh-CN.md`, without duplication in the page draft. VoicePack authoring: `.github/skills/squeaky-voicepack-authoring/SKILL.md`.
-- Source precedence: explicit maintainer ruling > contracts/runbook > `MEMORY.md` > `TODO.md` > `OBLIVIONIS.md`.
 
-## Memory protocol
+## Working with work-like-a-magpie-zh
 
-- Read `MEMORY.md` and `TODO.md` at the start of a non-trivial session. Read `OBLIVIONIS.md` for a historical conflict, a reopened topic or an explicit request.
-- `MEMORY.md` stores compact current facts, decisions and authority pointers. `TODO.md` stores concrete unfinished actions; remove completed actions instead of retaining a completed checklist.
-- Archive superseded decisions in dated `OBLIVIONIS.md` sections with a reason and status. If reopened, summarize into MEMORY with `source: OBLIVIONIS.md`.
-- Release evidence belongs in `docs/release_review/`. Keep raw logs, transient artifacts, test matrices and commit chains out of active memory.
+- Start with the target version, relevant contract, maintenance status and affected callers. Use `scope-change` for new commitments, `trace-subsystem` when the implementation is unclear, `verify-change` to check outcomes and `curate-project-memory` at handoff. Follow the maintainer's limits on tests, delegation and publishing.
+- Record current behavior and rationale in the relevant contract. Keep release observations in `docs/release_review/` and open decisions in `docs/maintenance-status-zh.md`. Use issues for active work where available. Look up earlier decisions in Git. Do not keep parallel memory, backlog or archive files.
+- Follow explicit maintainer decisions first, then the versioned contracts and release runbook. Separate approved targets from observed behavior. Check applicable lessons if available. Keep raw logs and local review material out of Git.
+- Branch from `main` per minor version and return via PR. Make focused Conventional Commits. For behavior, rules and tooling, explain the trigger, decision, checks actually run and material gaps. Do not backfill old commits.
 
 ## Privacy and scope
 
