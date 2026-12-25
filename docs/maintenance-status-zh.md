@@ -4,6 +4,14 @@
 
 ## 1.0.0 本地候选
 
+### 官方 US 与随包框架冲突
+
+在 RimWorld 1.7.5041 rev1065 的隔离环境中，先加载官方 US 0.8.1 再加载 `a52b428` 的 SR，复现 `OfficialPairRejected`、`DiscoveryBuildConflict`（SR 的 `UniversalSqueaker.Authoring.dll`）及 `ManagementUnavailable`。原始报告未确定官方 US 版本。框架发现时就会校验程序集，等到 SR 查询管理权已来不及。现按[接入合同](sr-1.0-zh.md#接入边界)在加载程序集前排除 SR 的嵌入宿主。
+
+- 保持 US 0.8.1 和其余模组不变，仅替换 SR 开发包后，三条报错消失。设置只显示 US，已有鼠族分配仍有效，选中成年鼠族记录到 SR 的 Select。
+- 官方 US 0.8.2 在 SR 之前和之后加载均只显示 US 设置，均记录到成年 Select。SR 在前且启用 Biotech 时还记录到 Juvenile_Select。
+- 移除 US、无 DLC 时，SR 唯一的开关恢复勾选，成年 Select 正常派发。空音频输出只验证事件。下述 HarmonyMod 和 NewRatkinPlus 基线错误仍在。未验证其他嵌入宿主之间的兼容性。
+
 ### 分龄录音
 
 维护者已审听通过。`a2d2738` 的 [1.7 分配](sr-1.0-zh.md#动作分配)使用 52 条录音，1.6 保留原模板。对 1.7 Ogg Vorbis 解码后测得最高真峰值 −2.2 dBTP，与各动作目标的最大瞬时响度偏差为 0.4 LU。试听工作文件未随包分发。

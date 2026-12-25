@@ -9,8 +9,8 @@
 幼年鼠族在选中、呼叫、社交、娱乐和移动时有自己的声音。其余动作由各年龄共用录音。详见[动作分配](docs/sr-1.0-zh.md#动作分配)和[录音来源](1.7/AUDIO_RIGHTS.txt)。
 
 - **单装**　随包提供 Universal Squeaker（US）内核。新装默认开启，无需手动分配。想关掉时，在模组选项中打开鼠辈啁啾，取消唯一的勾选即可。
-- **装有官方 US**　请在 US 中分配和管理这个语音包。SR 隐藏自己的设置入口，保留单装时的选择。移除 US 并重启后恢复该选择。
-- **从旧版升级**　1.7 不读取旧版设置，不再支持旧第三方 VoicePack。SR 不再提供调音和诊断面板。制作新包请读 [US 作者指南](https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.2/docs/voice-packs-zh.md)。
+- **启用官方 US**　SR 只加载语音包，请在 US 中管理分配。SR 保留单装时的选择。移除 US 并重启后恢复该选择。
+- **从旧版升级**　手动安装时请整体替换 SR 目录，保留设置。合并目录可能留下重复的语音定义。1.7 不读取旧版设置，不再支持旧第三方 VoicePack。SR 不再提供调音和诊断面板。制作新包请读 [US 作者指南](https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.2/docs/voice-packs-zh.md)。
 
 ## RimWorld 1.6
 

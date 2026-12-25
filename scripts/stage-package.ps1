@@ -60,11 +60,12 @@ $extrasSource = Join-Path $root 'Extras\SqueakyRatkinExampleVoices'
 $templateAudio = Join-Path $extrasSource '1.6\Race\Sounds\coahuilite.squeakyratkin.examplevoices\SR_ExampleTemplate_Race'
 $audioSources = [ordered]@{ '1.6' = $templateAudio; '1.7' = Join-Path $root 'Audio\1.7' }
 $audioPath = 'Sounds\coahuilite.squeakyratkin\SR_OfficialExample_Race'
+$audioTargets = @{ '1.6' = '1.6'; '1.7' = '1.7/Content' }
 $requiredFiles = @(
     '1.6/Assemblies/SqueakyRatkin.dll', '1.7/Assemblies/SqueakyRatkin.dll',
     '1.7/Assemblies/UniversalSqueaker.Authoring.dll', '1.7/Assemblies/UniversalSqueaker.Hosting.dll',
     '1.7/UsKernel/UniversalSqueaker.Kernel.dll', '1.7/UsKernel/UsKernelManifest.xml',
-    '1.7/UniversalSqueaker-NOTICE.txt', '1.7/AUDIO_RIGHTS.txt', '1.7/Defs/RatkinVoice.xml'
+    '1.7/UniversalSqueaker-NOTICE.txt', '1.7/AUDIO_RIGHTS.txt', '1.7/Content/Defs/RatkinVoice.xml'
 )
 
 if ($BuildFlavor -in @('steam', 'github')) {
@@ -90,8 +91,10 @@ foreach ($file in $requiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $file) -PathType Leaf)) { throw "Missing package input: $file. Build both game versions before staging." }
 }
 if (-not (Test-Path -LiteralPath $extrasSource -PathType Container)) { throw "Missing Template extras package: $extrasSource" }
+foreach ($folder in '1.6', '1.7', '1.7/Content') {
+    if (Test-Path -LiteralPath (Join-Path $root $folder $audioPath)) { throw "Unexpected built-in audio source in $folder. Maintain recordings in the version-specific audio source." }
+}
 foreach ($gameVersion in $audioSources.Keys) {
-    if (Test-Path -LiteralPath (Join-Path $root $gameVersion $audioPath)) { throw "Unexpected built-in audio source in $gameVersion. Maintain recordings in the version-specific audio source." }
     Assert-FormalExampleAudio $audioSources[$gameVersion] "RimWorld $gameVersion" | Out-Null
 }
 if (Test-Path -LiteralPath $stageDir) { Remove-Item -LiteralPath $stageDir -Recurse -Force }
@@ -105,7 +108,7 @@ $stagedTemplate = Join-Path $stageDir (Get-RelativePath $root $templateAudio)
 foreach ($gameVersion in $audioSources.Keys) {
     $destination = Join-Path $stageDir $gameVersion
     Copy-Item -LiteralPath (Join-Path $root $gameVersion) -Destination $destination -Recurse -Force -Exclude '.gitignore'
-    $stageBuiltInAudio = Join-Path $destination $audioPath
+    $stageBuiltInAudio = Join-Path $stageDir $audioTargets[$gameVersion] $audioPath
     $null = New-Item -ItemType Directory -Path (Split-Path -Parent $stageBuiltInAudio) -Force
     Copy-Item -LiteralPath $audioSources[$gameVersion] -Destination $stageBuiltInAudio -Recurse -Force
     $reference = if ($gameVersion -eq '1.6') { $stagedTemplate } else { $audioSources[$gameVersion] }

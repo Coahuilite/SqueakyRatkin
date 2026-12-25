@@ -101,7 +101,9 @@ foreach ($gameVersion in '1.6', '1.7') {
         Assert-Check "$gameVersion audio root is OGG-only" ($nonOgg.Count -eq 0) "(non-OGG: $($nonOgg.Count))"
         Write-Note "$gameVersion OGG clips: $($files.Count)"
     }
-    Assert-Check "no maintained built-in Example source in $gameVersion/Sounds" (-not (Test-Path -LiteralPath (Join-Path $root $gameVersion $audioPath)))
+}
+foreach ($folder in '1.6', '1.7', '1.7/Content') {
+    Assert-Check "no maintained built-in Example source in $folder/Sounds" (-not (Test-Path -LiteralPath (Join-Path $root $folder $audioPath)))
 }
 
 # ---- C. DLL 身份（不加载进本会话：读 Win32 版本资源） ----

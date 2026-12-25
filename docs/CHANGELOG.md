@@ -5,7 +5,7 @@ Keep Unreleased first and preserve the existing published entries, newest first.
 ## [Unreleased] Version 1.0.0
 
 - On RimWorld 1.7, fresh standalone installs play Ratkin voices by default. One checkbox turns the pack on or off.
-- When Universal Squeaker is present, manage the pack there. Removing US restores the standalone preference on restart.
+- When Universal Squeaker is enabled, SR loads only the voice pack so its bundled framework cannot conflict with US. Manage assignments in US. Removing US restores the standalone preference on restart.
 - RimWorld 1.7 retires the old SR voice engine, settings pages, diagnostics and third-party VoicePack format. Legacy settings remain untouched.
 - On 1.7, young Ratkin have separate clips for selection, calls, social interactions, recreation and movement. Wounded Ratkin draw from an expanded pool. The recordings have been level-matched by action and the trailing noise in wounded_03 has been trimmed.
 - RimWorld 1.6 keeps its 0.3.4 runtime and original recordings.
