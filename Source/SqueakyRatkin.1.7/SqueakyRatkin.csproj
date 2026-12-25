@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <Version>1.0.0</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <OutputPath>../../1.7/Assemblies/</OutputPath>
+    <FrameworkZip>$(BaseIntermediateOutputPath)UniversalSqueaker.Framework.zip</FrameworkZip>
+    <FrameworkRoot>$(BaseIntermediateOutputPath)UniversalSqueaker.Framework/1.7</FrameworkRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4990-unstable" />
+    <Reference Include="UniversalSqueaker.Authoring" HintPath="$(FrameworkRoot)/Assemblies/UniversalSqueaker.Authoring.dll" />
+    <Reference Include="UniversalSqueaker.Hosting" HintPath="$(FrameworkRoot)/Assemblies/UniversalSqueaker.Hosting.dll" />
+    <None Include="$(FrameworkRoot)/UsKernel/UniversalSqueaker.Kernel.dll;$(FrameworkRoot)/UsKernel/UsKernelManifest.xml" Link="../UsKernel/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="PrepareUniversalSqueaker" BeforeTargets="ResolveAssemblyReferences">
+    <DownloadFile Retries="2" Condition="!Exists('$(FrameworkZip)')" DestinationFolder="$(BaseIntermediateOutputPath)"
+                  SourceUrl="https://github.com/Coahuilite/UniversalSqueaker/releases/download/v0.8.2/UniversalSqueaker.Framework.zip" />
+    <VerifyFileHash File="$(FrameworkZip)" Algorithm="SHA256" Hash="ebf90b2b577757bff5a8a01c5eede801d41313e47025d5296da200e430c1b330" />
+    <Unzip SourceFiles="$(FrameworkZip)" DestinationFolder="$(BaseIntermediateOutputPath)" SkipUnchangedFiles="false" />
+  </Target>
+</Project>

@@ -1,0 +1,11 @@
+Universal Squeaker Framework v0.8.2
+Copyright (c) 2026 Coahuilite. All rights reserved.
+
+UniversalSqueaker.Authoring.dll, UniversalSqueaker.Hosting.dll and the
+UsKernel directory are redistributed unmodified from the official release.
+The corresponding Source Code Form is available under the Mozilla Public
+License, version 2.0, at the following address.
+
+https://github.com/Coahuilite/UniversalSqueaker/tree/v0.8.2
+https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.2/LICENSE
+https://mozilla.org/MPL/2.0/
