@@ -75,15 +75,15 @@ Invoke-Check 'fixtures zero-delta (corpus + expected byte-stable vs committed)' 
     'git -C . diff --exit-code -- fixtures/' `
     { git -C $root diff --exit-code -- fixtures/ }
 
-Invoke-Check 'main mod Dev flavor build (warnings as errors)' `
+Invoke-Check 'RimWorld 1.6 Dev flavor build (warnings as errors)' `
     'dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:TreatWarningsAsErrors=true' `
     { dotnet build $projectFile -c Release -p:TreatWarningsAsErrors=true @buildExtraArgs }
 
-Invoke-Check 'main mod Steam flavor build (warnings as errors)' `
+Invoke-Check 'RimWorld 1.6 Steam flavor build (warnings as errors)' `
     'dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:SqueakyBuildFlavor=Steam -p:TreatWarningsAsErrors=true' `
     { dotnet build $projectFile -c Release -p:SqueakyBuildFlavor=Steam -p:TreatWarningsAsErrors=true @buildExtraArgs }
 
-Invoke-Check 'main mod Dev flavor rebuild (restore Assemblies to Dev state)' `
+Invoke-Check 'RimWorld 1.6 Dev flavor rebuild (restore Assemblies to Dev state)' `
     'dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:TreatWarningsAsErrors=true' `
     { dotnet build $projectFile -c Release -p:TreatWarningsAsErrors=true @buildExtraArgs }
 
@@ -102,6 +102,10 @@ Invoke-Check 'VoicePack scaffold self-test (new-voicepack.ps1 generates valid mi
 Invoke-Check 'Synthetic release-gate regression (privacy-audit fixtures)' `
     'pwsh -NoProfile -NonInteractive -File scripts/verify-release-gates.ps1' `
     { pwsh -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'verify-release-gates.ps1') }
+
+Invoke-Check 'RimWorld 1.7 embedded host build (warnings as errors)' `
+    'dotnet build Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj -c Release -p:TreatWarningsAsErrors=true' `
+    { dotnet build (Join-Path $root 'Source\SqueakyRatkin.1.7\SqueakyRatkin.csproj') -c Release -p:TreatWarningsAsErrors=true @buildExtraArgs }
 
 Write-Host '[verify] all checks passed.'
 

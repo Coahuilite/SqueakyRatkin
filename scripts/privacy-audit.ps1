@@ -476,8 +476,10 @@ try {
         finally { $process.Dispose(); $buffer.Dispose() }
     }
     $binaries = @($allTracked | Where-Object { $_ -match $binaryExtPattern })
-    $builtDll = '1.6/Assemblies/SqueakyRatkin.dll'
-    if ($allTracked -notcontains $builtDll -and (Test-Path -LiteralPath (Join-Path $root $builtDll) -PathType Leaf)) { $binaries += $builtDll }
+    foreach ($builtDll in @('1.6/Assemblies/SqueakyRatkin.dll', '1.7/Assemblies/SqueakyRatkin.dll',
+        '1.7/Assemblies/UniversalSqueaker.Authoring.dll', '1.7/Assemblies/UniversalSqueaker.Hosting.dll', '1.7/UsKernel/UniversalSqueaker.Kernel.dll')) {
+        if ($allTracked -notcontains $builtDll -and (Test-Path -LiteralPath (Join-Path $root $builtDll) -PathType Leaf)) { $binaries += $builtDll }
+    }
     $binaryChunks = New-Object 'System.Collections.Generic.List[string]'
     foreach ($b in $binaries) {
         # A deletion in the working tree is not readable metadata; history is scanned separately.
@@ -486,7 +488,7 @@ try {
         Test-BinaryMetadata $bytes $b
     }
     if ($binaries.Count -gt 0) {
-        Write-Host "vector4 (binary metadata): scanned $($binaries.Count) current binary file(s), including the built DLL when present"
+        Write-Host "vector4 (binary metadata): scanned $($binaries.Count) current binary file(s), including built DLLs when present"
         foreach ($c in ($binaryChunks | Sort-Object -Unique)) { Write-Host "  [chunk] $c" }
         Write-Host '  REMINDER: pixel content of images (taskbars, Steam IDs, save names, watermarks)'
         Write-Host '            is beyond any scanner - eyeball every tracked image before pushing.'

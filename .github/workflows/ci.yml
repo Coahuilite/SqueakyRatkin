@@ -47,7 +47,7 @@ jobs:
 
       # Aligns with the UniversalSqueaker flow: the gates a maintainer would run by hand are the
       # gates CI runs, so a push cannot be green locally and untested on the runner.
-      - name: Verify (12 gates)
+      - name: Verify both game versions
         shell: pwsh
         run: ./scripts/verify-local.ps1 -NoRestore
 

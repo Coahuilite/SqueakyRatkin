@@ -26,12 +26,14 @@ $ErrorActionPreference = "Stop"
 # 退出码 0 = 通过；1 = 存在失败项。
 
 $root = [System.IO.Path]::GetFullPath($ProjectRoot)
-$projectFile = Join-Path $root 'Source\SqueakyRatkin\SqueakyRatkin.csproj'
+$projectFile = Join-Path $root 'Source\SqueakyRatkin.1.7\SqueakyRatkin.csproj'
+$legacyProject = [xml](Get-Content -LiteralPath (Join-Path $root 'Source\SqueakyRatkin\SqueakyRatkin.csproj') -Raw)
+$legacyVersion = $legacyProject.SelectSingleNode('/Project/PropertyGroup/Version').InnerText.Trim()
 $aboutFile = Join-Path $root 'About\About.xml'
-$versionedDir = Join-Path $root '1.6'
+$versionedDir = Join-Path $root '1.7'
 $assembliesDir = Join-Path $versionedDir 'Assemblies'
 $templateAudioRoot = Join-Path $root 'Extras\SqueakyRatkinExampleVoices\1.6\Race\Sounds\coahuilite.squeakyratkin.examplevoices\SR_ExampleTemplate_Race'
-$builtInSourceAudio = Join-Path $versionedDir 'Sounds\coahuilite.squeakyratkin\SR_OfficialExample_Race'
+$audioPath = 'Sounds\coahuilite.squeakyratkin\SR_OfficialExample_Race'
 $failures = New-Object 'System.Collections.Generic.List[string]'
 
 function Assert-Check {
@@ -97,9 +99,16 @@ if (Test-Path -LiteralPath $templateAudioRoot -PathType Container) {
     Assert-Check 'Template audio root is OGG-only' ($nonOgg.Count -eq 0) "(non-OGG: $($nonOgg.Count))"
     Write-Note "Template OGG clips: $($templateFiles.Count)"
 }
-Assert-Check 'no maintained built-in Example source in 1.6/Sounds' (-not (Test-Path -LiteralPath $builtInSourceAudio))
+foreach ($gameVersion in '1.6', '1.7') {
+    Assert-Check "no maintained built-in Example source in $gameVersion/Sounds" (-not (Test-Path -LiteralPath (Join-Path $root $gameVersion $audioPath)))
+}
 
 # ---- C. DLL 身份（不加载进本会话：读 Win32 版本资源） ----
+$legacyDll = '1.6/Assemblies/SqueakyRatkin.dll'
+$legacyPath = Join-Path $root $legacyDll
+Assert-Check "1.6 DLL matches frozen version $legacyVersion" ((Test-Path -LiteralPath $legacyPath -PathType Leaf) -and
+    (Get-Item -LiteralPath $legacyPath).VersionInfo.FileVersion -eq "$legacyVersion.0" -and
+    (Get-Item -LiteralPath $legacyPath).VersionInfo.ProductVersion -like "*$legacyVersion*")
 $dllPath = Join-Path $assembliesDir 'SqueakyRatkin.dll'
 $dllPresent = Test-Path -LiteralPath $dllPath -PathType Leaf
 Assert-Check 'SqueakyRatkin.dll exists (build before a release check)' $dllPresent
@@ -156,7 +165,10 @@ foreach ($candidate in $stageCandidates) {
 
     $stageFileCount = @(Get-ChildItem -LiteralPath $stagePath -Recurse -File).Count
     Assert-Check "[$flavor] staged version matches current product" ($stageModVersion -eq $version) "($stageModVersion vs $version)"
-    $stageDll = Join-Path $stagePath '1.6\Assemblies\SqueakyRatkin.dll'
+    $legacyStagePath = Join-Path $stagePath $legacyDll
+    Assert-Check "[$flavor] staged 1.6 DLL matches frozen version $legacyVersion" ((Test-Path -LiteralPath $legacyStagePath -PathType Leaf) -and
+        (Get-Item -LiteralPath $legacyStagePath).VersionInfo.FileVersion -eq "$legacyVersion.0")
+    $stageDll = Join-Path $stagePath '1.7\Assemblies\SqueakyRatkin.dll'
     Assert-Check "[$flavor] staged DLL exists" (Test-Path -LiteralPath $stageDll -PathType Leaf)
     if (Test-Path -LiteralPath $stageDll -PathType Leaf) {
         Assert-Check "[$flavor] staged DLL FileVersion matches staged About.xml" ((Get-Item -LiteralPath $stageDll).VersionInfo.FileVersion -eq ($stageModVersion + '.0'))
@@ -212,6 +224,7 @@ Write-Host ''
 Write-Host ('[claim] version=' + $version)
 Write-Host ('[claim] packageId=' + $packageId)
 Write-Host ('[claim] localHead=' + $(if ([string]::IsNullOrWhiteSpace($localHead)) { 'unknown' } else { $localHead }))
+Write-Host ('[claim] legacy.version=' + $legacyVersion)
 Write-Host ('[claim] dll.FileVersion=' + $(if ($dllPresent) { (Get-Item -LiteralPath $dllPath).VersionInfo.FileVersion } else { 'missing' }))
 Write-Host ('[claim] dll.ProductVersion=' + $infoValue)
 foreach ($snapshot in $stagedSnapshots) { Write-Host ('[claim] staged ' + $snapshot) }

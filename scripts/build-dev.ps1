@@ -15,6 +15,9 @@ if ($LASTEXITCODE -ne 0) {
     throw "Dev flavor build failed."
 }
 
+& dotnet build (Join-Path $root 'Source\SqueakyRatkin.1.7\SqueakyRatkin.csproj') -c Release
+if ($LASTEXITCODE -ne 0) { throw 'RimWorld 1.7 build failed.' }
+
 & (Join-Path $PSScriptRoot 'pack-dev.ps1') -ProjectRoot $root
 if ($LASTEXITCODE -ne 0) {
     throw "pack-dev failed."

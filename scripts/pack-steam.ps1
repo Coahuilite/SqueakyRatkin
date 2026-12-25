@@ -12,7 +12,7 @@ function Resolve-NormalizedPath {
 }
 
 $root = Resolve-NormalizedPath -Path $ProjectRoot
-$projectFile = Join-Path $root "Source\SqueakyRatkin\SqueakyRatkin.csproj"
+$projectFile = Join-Path $root "Source\SqueakyRatkin.1.7\SqueakyRatkin.csproj"
 $stageDir = Join-Path $root "dist\steam\SqueakyRatkin"
 
 if (-not (Test-Path -LiteralPath $projectFile -PathType Leaf)) {

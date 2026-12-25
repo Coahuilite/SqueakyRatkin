@@ -56,11 +56,16 @@ while ($stageAncestor.Length -ge $distRoot.Length) {
 }
 $aboutSource = Join-Path $root 'About'
 $loadFoldersSource = Join-Path $root 'LoadFolders.xml'
-$versionedSource = Join-Path $root '1.6'
+$gameVersions = @('1.6', '1.7')
 $extrasSource = Join-Path $root 'Extras\SqueakyRatkinExampleVoices'
 $templateAudio = Join-Path $extrasSource '1.6\Race\Sounds\coahuilite.squeakyratkin.examplevoices\SR_ExampleTemplate_Race'
-$builtInSourceAudio = Join-Path $versionedSource 'Sounds\coahuilite.squeakyratkin\SR_OfficialExample_Race'
-$assemblyPath = Join-Path $versionedSource 'Assemblies\SqueakyRatkin.dll'
+$audioPath = 'Sounds\coahuilite.squeakyratkin\SR_OfficialExample_Race'
+$requiredFiles = @(
+    '1.6/Assemblies/SqueakyRatkin.dll', '1.7/Assemblies/SqueakyRatkin.dll',
+    '1.7/Assemblies/UniversalSqueaker.Authoring.dll', '1.7/Assemblies/UniversalSqueaker.Hosting.dll',
+    '1.7/UsKernel/UniversalSqueaker.Kernel.dll', '1.7/UsKernel/UsKernelManifest.xml',
+    '1.7/UniversalSqueaker-NOTICE.txt', '1.7/Defs/RatkinVoice.xml'
+)
 
 if ($BuildFlavor -in @('steam', 'github')) {
     $formalStatus = @(& git -C $root status --porcelain --untracked-files=normal 2>$null)
@@ -81,22 +86,30 @@ if (-not [string]::IsNullOrWhiteSpace($VersionLabel)) {
         throw "About.xml <modVersion> ($($modVersionNode.InnerText.Trim())) does not match package base version ($labelBase) from label ($VersionLabel). Update About.xml or the csproj <Version>."
     }
 }
-if (-not (Test-Path -LiteralPath $assemblyPath -PathType Leaf)) { throw "Missing built assembly: $assemblyPath. Build the desired flavor before staging." }
+foreach ($file in $requiredFiles) {
+    if (-not (Test-Path -LiteralPath (Join-Path $root $file) -PathType Leaf)) { throw "Missing package input: $file. Build both game versions before staging." }
+}
 if (-not (Test-Path -LiteralPath $extrasSource -PathType Container)) { throw "Missing Template extras package: $extrasSource" }
-if (Test-Path -LiteralPath $builtInSourceAudio) { throw "Unexpected built-in Example audio source exists: $builtInSourceAudio. The Template must remain the only maintained OGG source." }
+foreach ($gameVersion in $gameVersions) {
+    if (Test-Path -LiteralPath (Join-Path $root $gameVersion $audioPath)) { throw "Unexpected built-in audio source in $gameVersion. The Template must remain the only maintained OGG source." }
+}
 Assert-FormalExampleAudio $templateAudio 'Template' | Out-Null
 if (Test-Path -LiteralPath $stageDir) { Remove-Item -LiteralPath $stageDir -Recurse -Force }
 $null = New-Item -ItemType Directory -Path $stageDir -Force
 Copy-Item -LiteralPath $aboutSource -Destination (Join-Path $stageDir 'About') -Recurse -Force
 Copy-Item -LiteralPath $loadFoldersSource -Destination (Join-Path $stageDir 'LoadFolders.xml') -Force
-Copy-Item -LiteralPath $versionedSource -Destination (Join-Path $stageDir '1.6') -Recurse -Force
 $null = New-Item -ItemType Directory -Path (Join-Path $stageDir 'Extras') -Force
 Copy-Item -LiteralPath $extrasSource -Destination (Join-Path $stageDir 'Extras\SqueakyRatkinExampleVoices') -Recurse -Force
 
-$stageBuiltInAudio = Join-Path $stageDir '1.6\Sounds\coahuilite.squeakyratkin\SR_OfficialExample_Race'
-$null = New-Item -ItemType Directory -Path (Split-Path -Parent $stageBuiltInAudio) -Force
-Copy-Item -LiteralPath $templateAudio -Destination $stageBuiltInAudio -Recurse -Force
-Assert-ExampleAudioMirrors (Join-Path $stageDir 'Extras\SqueakyRatkinExampleVoices\1.6\Race\Sounds\coahuilite.squeakyratkin.examplevoices\SR_ExampleTemplate_Race') $stageBuiltInAudio
+$stagedTemplate = Join-Path $stageDir (Get-RelativePath $root $templateAudio)
+foreach ($gameVersion in $gameVersions) {
+    $destination = Join-Path $stageDir $gameVersion
+    Copy-Item -LiteralPath (Join-Path $root $gameVersion) -Destination $destination -Recurse -Force -Exclude '.gitignore'
+    $stageBuiltInAudio = Join-Path $destination $audioPath
+    $null = New-Item -ItemType Directory -Path (Split-Path -Parent $stageBuiltInAudio) -Force
+    Copy-Item -LiteralPath $templateAudio -Destination $stageBuiltInAudio -Recurse -Force
+    Assert-ExampleAudioMirrors $stagedTemplate $stageBuiltInAudio
+}
 
 $publishedFileId = Join-Path $stageDir 'About\PublishedFileId.txt'
 if (Test-Path -LiteralPath $publishedFileId) { Remove-Item -LiteralPath $publishedFileId -Force }
