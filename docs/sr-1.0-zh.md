@@ -18,7 +18,24 @@ SR 是 Universal Squeaker（US）的语音内容包。保留 `coahuilite.squeaky
 
 [1.7 工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)提供产品版本，构建时获取并校验官方 Framework v0.8.2。单装时 [RatkinVoiceMod](../Source/SqueakyRatkin.1.7/RatkinVoiceMod.cs) 在 US 完成原生音频解析的回调之后应用偏好，使用独立的 RimWorld 设置身份。SR 只保存 `enabled`，默认值可由游戏省略。US 在自己的配置中保存实际包分配。官方管理器和嵌入宿主的分配各自独立。
 
-[鼠族语音声明](../1.7/Defs/RatkinVoice.xml)使用 US 语音包格式。打包时从原模板分别为两个版本生成音频镜像，旧模板的 XML 仅供 1.6 使用。1.7 不需要另装该模板。
+[鼠族语音声明](../1.7/Defs/RatkinVoice.xml)使用 US 语音包格式。1.6 继续从旧模板生成打包镜像。1.7 仅从 [Audio/1.7](../Audio/1.7/) 装配通过审听的 Ogg Vorbis，选段来源见[随包权利说明](../1.7/AUDIO_RIGHTS.txt)。
+
+## 动作分配
+
+US 根据游戏提供的年龄选择变体。幼年涵盖 `Baby`、`Toddler` 和 `Child`。下表规定某动作已经触发时可用的录音，不改变触发条件。沿用 US 的年龄调制与动作控制。
+
+| 动作 | 成年 Adult | 幼年 |
+| --- | --- | --- |
+| Select 选中 | select_01–03 | Y01、N01、N05 |
+| Call 呼叫 | call_01–04 | Y03 |
+| Social 社交 | social_01–03 | Y02、Y03 等权 |
+| Joy 娱乐 | joy_01–03，另有彩蛋 S04 | Y02 |
+| Move 移动 | move_01–03 | Y04 |
+
+- `Wounded` 共用 wounded_01–03、S03、S10、N08、N11。wounded_03 缩短尾音，attack_03 保持原有音形。
+- `Attack`、`Death`、`Draft`、`Eat`、`Equip`、`MentalBreak`、`Sleep`、`Undraft`、`Work` 也使用各自的全年龄组。没有为幼年另加行为或开关。
+- S04 单独存放，仅在 US 允许彩蛋时进入成年娱乐抽选，变体权重 0.05，普通组权重 1。默认关闭。幼年短音 Y04 用于移动回应。Y02、Y03 各自只存一份，社交复用它们的 SoundDef。长母段 S01 不随包分发。
+- 当前共有 52 条录音。音量按动作校准，原生 SoundDef 继续使用相同的音量、音高和听距范围。
 
 ## 接入边界
 

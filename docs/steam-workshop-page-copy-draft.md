@@ -37,6 +37,8 @@
 [/list]
 
 [h2]RimWorld 1.7[/h2]
+幼年鼠族在选中、呼叫、社交、娱乐和移动时有自己的声音。其余动作由各年龄共用录音。
+
 单装时，新装默认有声。打开模组选项里的「鼠辈啁啾」，就能用「启用鼠族语音」开关控制声音。
 
 装有 Universal Squeaker 时，请在它的语音包页面为鼠族分配 Squeaky Ratkin。鼠辈啁啾会隐藏自己的设置入口。移除 Universal Squeaker 并重启后，单装时的选择会恢复。
@@ -52,7 +54,7 @@
 [/list]
 
 [h2]许可与音频权利[/h2]
-模组代码采用 MPL-2.0。Example 音频是代码许可之外的公共领域素材，项目与贡献者不对其主张版权或相关权利；可用于试听或独立 VoicePack 的起点，完整来源、权利状态及法域说明见仓库权利文件。RimWorld 原版资产不重新分发。
+模组代码采用 MPL-2.0。1.7 的新增录音来自 CC0 素材，作者和来源见随包权利说明。Example 音频是代码许可之外的公共领域素材，项目与贡献者不对其主张版权或相关权利；可用于试听或独立 VoicePack 的起点，完整来源、权利状态及法域说明见仓库权利文件。RimWorld 原版资产不重新分发。
 
 第三方 VoicePack 作者应为自己的音频、文本及其他内容声明适当许可，只发布有权分发的素材。
 
@@ -84,6 +86,8 @@ And here is an adorable little Ratkin... or perhaps not so adorable, but who doe
 [/list]
 
 [h2]RimWorld 1.7[/h2]
+Young Ratkin have their own selection, call, social, recreation and movement sounds. All ages share recordings for the other actions.
+
 Ratkin voices are on by default for new standalone installs. Open Squeaky Ratkin in Mod options and toggle Enable Ratkin voices to change this.
 
 If you use Universal Squeaker, assign Squeaky Ratkin to Ratkin on its Voice packs page. The separate Squeaky Ratkin settings entry disappears. Removing Universal Squeaker and restarting restores your standalone choice.
@@ -99,7 +103,7 @@ Made for NewRatkinPlus. All official DLC are optional. See the Steam dependency 
 [/list]
 
 [h2]License and audio rights[/h2]
-The code is licensed under MPL-2.0. Example clips are public-domain material outside the code license; the project and contributors claim no copyright or related rights in them. They may be used for listening or as a starting point for an independent VoicePack. See the repository's rights notices for provenance, full status, and jurisdiction details. RimWorld assets are not redistributed.
+The code is licensed under MPL-2.0. Additional recordings on 1.7 use CC0 sources credited in the package. Example clips are public-domain material outside the code license; the project and contributors claim no copyright or related rights in them. They may be used for listening or as a starting point for an independent VoicePack. See the repository's rights notices for provenance, full status, and jurisdiction details. RimWorld assets are not redistributed.
 
 Third-party VoicePack authors should state appropriate licenses for their audio, text, and other content and distribute only material they have the right to share.
 
@@ -108,4 +112,4 @@ Third-party VoicePack authors should state appropriate licenses for their audio,
 
 ## 文案状态
 
-待维护者审阅和预览。按 Unicode 码点统计，LF 换行，去掉代码围栏和尾换行，中文正文 1284 字符，英文正文 2641 字符。
+待维护者审阅和预览。按 Unicode 码点统计，LF 换行，去掉代码围栏和尾换行，中文正文 1358 字符，英文正文 2846 字符。

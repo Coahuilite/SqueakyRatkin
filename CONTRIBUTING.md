@@ -2,6 +2,8 @@
 
 For SR 1.0.0 on RimWorld 1.7, follow the [US consumer design](docs/sr-1.0-zh.md). For new audio, provide the source URL, creator and CC0 evidence. Keep review copies out of distribution. The 1.6 implementation and its audio baseline are frozen.
 
+For 1.7, keep approved Ogg Vorbis files under `Audio/1.7/<Action>/` and the recording credits in `1.7/AUDIO_RIGHTS.txt`. Use separate folders for age variants and Easter eggs so a normal `AudioGrain_Folder` cannot draw from the wrong pool. Reuse an existing SoundDef when two actions share a clip. Check decoded peaks after encoding.
+
 ## Legacy 0.3.x reference
 
 The audio and code notes below document the frozen 1.6 implementation. Its contracts are [`docs/project-architecture-contract.md`](./docs/project-architecture-contract.md), [`docs/settings-ui-product-contract-zh.md`](./docs/settings-ui-product-contract-zh.md), and the author guide [`.github/skills/squeaky-voicepack-authoring/SKILL.md`](./.github/skills/squeaky-voicepack-authoring/SKILL.md).
