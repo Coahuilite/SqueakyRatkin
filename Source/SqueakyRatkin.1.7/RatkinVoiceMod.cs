@@ -17,14 +17,7 @@ public sealed class RatkinVoiceMod : Mod
 
         settings = GetSettings<RatkinVoiceSettings>();
         // US binds native audio on its second pass through the growing startup queue.
-        LongEventHandler.ExecuteWhenFinished(() => LongEventHandler.ExecuteWhenFinished(() =>
-        {
-            // An asynchronous event can still hold the write lock while draining callbacks.
-            if (LongEventHandler.ShouldWaitForEvent)
-                LongEventHandler.QueueLongEvent(() => { }, null, false, null, forceHideUI: true, callback: ApplyPreference);
-            else
-                ApplyPreference();
-        }));
+        LongEventHandler.ExecuteWhenFinished(() => LongEventHandler.ExecuteWhenFinished(ApplyPreference));
     }
 
     private bool CanEdit => settings != null && !service.IsManaged && service.CanWriteSettings;
