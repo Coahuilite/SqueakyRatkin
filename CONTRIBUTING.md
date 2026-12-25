@@ -4,7 +4,7 @@ For SR 1.0.0 on RimWorld 1.7, follow the [US consumer design](docs/sr-1.0-zh.md)
 
 ## Legacy 0.3.x reference
 
-The following authoring and build instructions describe the published 0.3.x line. Its contracts are [`docs/project-architecture-contract.md`](./docs/project-architecture-contract.md), [`docs/settings-ui-product-contract-zh.md`](./docs/settings-ui-product-contract-zh.md), and the author guide [`.github/skills/squeaky-voicepack-authoring/SKILL.md`](./.github/skills/squeaky-voicepack-authoring/SKILL.md).
+The audio and code notes below document the frozen 1.6 implementation. Its contracts are [`docs/project-architecture-contract.md`](./docs/project-architecture-contract.md), [`docs/settings-ui-product-contract-zh.md`](./docs/settings-ui-product-contract-zh.md), and the author guide [`.github/skills/squeaky-voicepack-authoring/SKILL.md`](./.github/skills/squeaky-voicepack-authoring/SKILL.md).
 
 ## Audio / 音频
 
@@ -31,13 +31,12 @@ The Example clips are public-domain material: the project and its contributors c
 
 ## Local test package / 本地测试包
 
-Build the Dev flavor, then stage only—builds never deploy to RimWorld:
+Use PowerShell 7 and .NET 10 SDK. The first build downloads the pinned US Framework archive and checks its SHA256. This command builds both game versions and stages a local copy.
 
 ```powershell
-dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:SqueakyBuildFlavor=Dev
-pwsh scripts/pack-dev.ps1
+pwsh scripts/build-dev.ps1
 ```
 
-Manually install/copy `dist/dev/SqueakyRatkin/` to test. The maintained scripts are `stage-package.ps1`, `pack-dev.ps1`, `pack-steam.ps1`, and `pack-github.ps1`; pack scripts do not compile. `<Version>` in the csproj is the single manually maintained product version.
+Manually install/copy `dist/dev/SqueakyRatkin/` to test. The maintained scripts are `stage-package.ps1`, `pack-dev.ps1`, `pack-steam.ps1`, and `pack-github.ps1`; pack scripts do not compile. `<Version>` in `Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj` is the single manually maintained product version.
 
 Code contributions are MPL-2.0. Use the current contracts and [maintenance status](docs/maintenance-status-zh.md) for implementation guidance. Consult release reviews for observations and Git history for earlier decisions. Follow the [project workflow](AGENTS.md) when recording changes.

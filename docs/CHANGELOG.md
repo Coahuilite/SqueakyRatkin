@@ -2,6 +2,13 @@
 
 Keep Unreleased first and preserve the existing published entries, newest first. Replace the Unreleased heading with the actual UTC+8 release time when publishing and keep both languages synchronized. Later Workshop updates are not an Initial Workshop Upload.
 
+## [Unreleased] Version 1.0.0
+
+- On RimWorld 1.7, fresh standalone installs play Ratkin voices by default. One checkbox turns the pack on or off.
+- When Universal Squeaker is present, manage the pack there. Removing US restores the standalone preference on restart.
+- RimWorld 1.7 retires the old SR voice engine, settings pages, diagnostics and third-party VoicePack format. Legacy settings remain untouched.
+- RimWorld 1.6 keeps its 0.3.4 runtime. Both game versions use the existing recordings.
+
 ## [2026-10-14 19:50 UTC+8] Version 0.3.4-tagfix1
 
 - Released solely to update Steam Workshop tags. No gameplay changes.

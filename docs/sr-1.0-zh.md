@@ -1,6 +1,6 @@
 # 鼠辈啁啾 1.0.0 · RimWorld 1.7
 
-维护者已确定的目标。当前发布和实机证据见[维护状态](maintenance-status-zh.md)。0.3.x 的运行记录不能证明新版已经实现或通过验收。
+本文记录 1.7 的接入合同。当前发布和实机证据见[维护状态](maintenance-status-zh.md)。0.3.x 的运行记录不能证明新版已经实现或通过验收。
 
 ## 玩家体验
 
@@ -13,6 +13,12 @@ SR 是 Universal Squeaker（US）的语音内容包。保留 `coahuilite.squeaky
 | 官方 US 接管 | SR 设置入口消失。SR 作为普通语音包，由 US 管理分配。SR 不写官方选择，不另行发声 |
 | 在 US 中更改分配，再移除 US 并重启 | 恢复 SR 独立开关原值。此前从未独立使用时默认开启 |
 | 在已有存档添加、移除 SR | 可继续读档。旧版设置不自动导入，也不覆盖旧文件 |
+
+## 实现与配置
+
+[1.7 工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)提供产品版本，构建时获取并校验官方 Framework v0.8.2。单装时 [RatkinVoiceMod](../Source/SqueakyRatkin.1.7/RatkinVoiceMod.cs) 在 US 完成原生音频解析的回调之后应用偏好，使用独立的 RimWorld 设置身份。SR 只保存 `enabled`，默认值可由游戏省略。US 在自己的配置中保存实际包分配。官方管理器和嵌入宿主的分配各自独立。
+
+[鼠族语音声明](../1.7/Defs/RatkinVoice.xml)使用 US 语音包格式。打包时从原模板分别为两个版本生成音频镜像，旧模板的 XML 仅供 1.6 使用。1.7 不需要另装该模板。
 
 ## 接入边界
 

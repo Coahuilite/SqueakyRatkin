@@ -1,6 +1,6 @@
 # Workshop 页面文案维护源
 
-> **维护者报告已完成 0.3.4-tagfix1 工坊更新。** 本稿的两块正文版本字段为 0.3.4-tagfix1；当前稿与线上正文是否一致尚未复核。目标游戏版本为 RimWorld 1.6 / 1.7，运行时行为不变；渠道证据见 [0.3.4-tagfix1 记录](release_review/release-0.3.4-tagfix1-review-zh.md)，旧版页面证据见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)。
+> SR 1.0.0 待审稿，尚未发布。历史页面证据见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)。游戏内 Update 不会自动替换既有页面正文。
 
 两个正文 BBCode 区块可分别粘贴；更新说明维护于 [英文 CHANGELOG](CHANGELOG.md) 与 [中文 CHANGELOG](CHANGELOG.zh-CN.md)，本次 Change Notes 由维护者在游戏内手工录入，不在本文件重复或外部同步。
 
@@ -9,7 +9,7 @@
 - 中文正式称“鼠族”，玩笑可称“鼠鼠”；本次英文稿统一用 Ratkin，族群复数采用原形。品牌 `鼠辈啁啾` / `Squeaky Ratkin` 不改。
 - 披露置顶，中文“3A”指 AI 规划/编程/维护，英文标题 `AI-Generated Work Disclosure`；不使用 `Masterpiece`、`rat-rats`、`mousefolk`。
 - 两份 BBCode 独立粘贴，仅用保守标签；不写 packageId、重复依赖栏、音频文件统计、开发者入口、迁移操作或制作步骤。作者内容只链接指南。
-- 区分 **17 个动作键** 与 **15 个内置音频动作**；BabyFits 不误触真崩溃，专用动作需包提供声音。非玩家鼠族可参与常规触发，玩家主动动作仍有控制权/可响应限制。
+- 1.7 仅描述随包提供的动作和 US 管理方式。旧模板和旧设置限于 1.6。
 - 8000 字符只作编辑目标，不声明为已核实的平台硬上限。改文案后重算字符数；发布前随一次核对确认中英对称、版本/链接、权利措辞及双预览。旧公告是否删除须看实际页面，不能由本文件推断。
 
 ## 中文 BBCode
@@ -19,14 +19,12 @@
 本模组由 AI 规划、AI 编程、AI 维护，并由人类维护者审查、测试、打包和发布。
 
 [h1]鼠辈啁啾[/h1]
-[b]模组版本：[/b]0.3.4-tagfix1
+[b]模组版本：[/b]1.0.0
 [b]适用版本：[/b]RimWorld 1.6 / 1.7
 
 鼠族当然不是不会说话。
 
 鼠辈啁啾为 NewRatkinPlus 鼠族加入基于动作触发的可选声音反馈。呼唤、吃饭、移动、工作、战斗或休息时，符合条件的鼠族会发出短促啁啾；模组不会改变其行为、数值或战斗逻辑。
-
-常规动作也适用于访客、友方、敌对及其他符合条件的鼠族；玩家主动选择和命令的声音反馈要求角色可由玩家控制，选择反馈还要求角色清醒且未倒地。
 
 这里还有一只可爱的鼠鼠……或者不可爱，但谁不喜欢鼠鼠呢？
 
@@ -36,33 +34,20 @@
 [*][b]操作与移动：[/b]Select、Move、Draft、Undraft、Equip。
 [*][b]生活与关系：[/b]Social、Joy、Work。
 [*][b]危险与转折：[/b]Attack、MentalBreak、Death。
-[*][b]Biotech 婴幼儿：[/b]Crying、Giggling；需要 VoicePack 提供相应声音，技术性占位，没有可用音频时静默。泰南小时候又哭又笑被当作发了疯。
 [/list]
 
-声音遵守各动作的触发条件、概率、冷却和距离设置。心情在运行时调制音高与音量，让同一套声音有轻微变化。设置分为三个普通页面，修改后立即生效。
+[h2]RimWorld 1.7[/h2]
+单装时，新装默认有声。打开模组选项里的「鼠辈啁啾」，就能用「启用鼠族语音」开关控制声音。
 
-Eat 默认覆盖整个进食任务，包括端食物走向餐桌。你可以开启“仅在真正进食（正在摄入营养）时触发 Eat 叫声”，再按需开启“使用成瘾品”以覆盖零营养摄入物。啤酒、仙馔等带营养成瘾品在前一个选项下已经计入；无法识别咀嚼阶段时会回到完整进食任务的判定。
-
-[h2]声音来源[/h2]
-内置 Race Example 为前 15 个动作提供声音，自 0.2.3 起新装默认启用，可随时关闭；它没有特殊优先级或额外权重。VoicePack 可以只覆盖部分动作，未覆盖部分按设置尝试其他可用音源；所有层均无可用声音时静默。
-
-内置回退引用 RimWorld Core 中多种动物的声音。它不是纯 Boomrat，也不是纯 GuineaPig；原版资产只通过 Def 与资源路径引用，不随模组重新分发。
-
-[i]这次只有一点豚鼠，我保留了一点，就一点。[/i]
+装有 Universal Squeaker 时，请在它的语音包页面为鼠族分配 Squeaky Ratkin。鼠辈啁啾会隐藏自己的设置入口。移除 Universal Squeaker 并重启后，单装时的选择会恢复。
 
 [h2]兼容性[/h2]
-[list]
-[*]适用于 RimWorld 1.6 / 1.7 与 NewRatkinPlus；依赖见本页 Steam 依赖栏。
-[*]官方 DLC 均可选。Core 与所需依赖下，基础动作、Race VoicePack、内置回退、心情和设置仍可用。
-[*]Biotech 可按精确且区分大小写的 Xenotype defName 匹配音源，并提供对应婴幼儿动作；无需 Biotech 使用基础功能。
-[*]婴幼儿正常的哭闹/咯咯笑不会被当成精神崩溃；Crying/Giggling 与 MentalBreak 是独立动作。
-[*]第三方声音包应独立安装，不放入主模组目录。
-[/list]
+适用于 NewRatkinPlus，无需官方 DLC。依赖见本页 Steam 依赖栏。RimWorld 1.6 保留原有设置和第三方 VoicePack 支持。1.7 不读取旧设置或旧版第三方包。
 
 [h2]下载、指南与反馈[/h2]
 [list]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/releases]GitHub Releases[/url]
-[*][url=https://github.com/Coahuilite/SqueakyRatkin/blob/main/.github/skills/squeaky-voicepack-authoring/SKILL.md]VoicePack 作者指南（中文）[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.2/docs/voice-packs-zh.md]1.7 US 语音包作者指南（中文）[/url]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/issues]GitHub Issues：问题反馈[/url]
 [/list]
 
@@ -81,14 +66,12 @@ Eat 默认覆盖整个进食任务，包括端食物走向餐桌。你可以开�
 This mod was planned, programmed, and maintained by AI, and is reviewed, tested, packaged, and published by a human maintainer.
 
 [h1]Squeaky Ratkin[/h1]
-[b]Mod version:[/b] 0.3.4-tagfix1
+[b]Mod version:[/b] 1.0.0
 [b]Game version:[/b] RimWorld 1.6 / 1.7
 
 It is not that Ratkin cannot speak.
 
 Squeaky Ratkin adds optional, action-based sound feedback to NewRatkinPlus Ratkin. Eligible Ratkin may make short squeaks while calling, eating, moving, working, fighting, or resting. The mod does not alter their behavior, stats, or combat rules.
-
-Ordinary triggers also apply to eligible visitors, allies, hostile Ratkin, and other Ratkin. Player-initiated selection and command feedback requires a player-controlled pawn; selection feedback additionally requires the pawn to be awake and not downed.
 
 And here is an adorable little Ratkin... or perhaps not so adorable, but who does not like Ratkin?
 
@@ -98,33 +81,20 @@ And here is an adorable little Ratkin... or perhaps not so adorable, but who doe
 [*][b]Commands and movement:[/b] Select, Move, Draft, Undraft, and Equip.
 [*][b]Life and relationships:[/b] Social, Joy, and Work.
 [*][b]Danger and turning points:[/b] Attack, MentalBreak, and Death.
-[*][b]Biotech baby fits:[/b] Crying and Giggling are technical placeholders that require matching VoicePack audio; they remain silent when none is available. Baby Tynan cried and giggled, and somehow that counted as a mental break.
 [/list]
 
-Sounds follow each action's trigger conditions, chance, cooldown, and distance settings. Mood adjusts pitch and volume at runtime, adding subtle variation to the same clips. Settings use three regular pages, and changes take effect immediately.
+[h2]RimWorld 1.7[/h2]
+Ratkin voices are on by default for new standalone installs. Open Squeaky Ratkin in Mod options and toggle Enable Ratkin voices to change this.
 
-By default, Eat covers the whole ingest job, including carrying food to a table. An optional setting restricts it to gaining nutrition; a dependent option also includes zero-nutrition ingestibles such as drugs. Nutrition-bearing drugs such as beer and ambrosia already count under the first option. If the chewing stage cannot be identified, detection falls back to the whole ingest job.
-
-[h2]Sound sources[/h2]
-The built-in Race Example provides audio for the first 15 actions. It has been enabled by default on fresh installs since 0.2.3, can be disabled at any time, and has no special priority or extra weight. VoicePacks may cover only some actions. Uncovered actions try other available sources according to your settings; if no layer has playable audio, they remain silent.
-
-Built-in fallback references several RimWorld Core animal sounds. The pool is neither purely Boomrat nor purely Guinea Pig. Vanilla assets are referenced through Defs and resource paths and are not redistributed.
-
-[i]There is only a little guinea pig left in the mix this time. I kept a bit. Just a bit.[/i]
+If you use Universal Squeaker, assign Squeaky Ratkin to Ratkin on its Voice packs page. The separate Squeaky Ratkin settings entry disappears. Removing Universal Squeaker and restarting restores your standalone choice.
 
 [h2]Compatibility[/h2]
-[list]
-[*]Made for RimWorld 1.6 / 1.7 and NewRatkinPlus. Required dependencies are listed in the Steam dependency panel.
-[*]All official DLC are optional. Core and the required mods support the base actions, Race VoicePacks, built-in fallback, mood modulation, and settings.
-[*]Biotech enables exact, case-sensitive Xenotype defName matching and the corresponding baby-fit actions. It is not required for the base features.
-[*]Normal baby crying and giggling do not count as mental breaks. Crying/Giggling and MentalBreak are separate actions.
-[*]Install third-party VoicePacks independently, never inside the main mod folder.
-[/list]
+Made for NewRatkinPlus. All official DLC are optional. See the Steam dependency panel for requirements. RimWorld 1.6 retains the original settings and third-party VoicePack support. RimWorld 1.7 ignores legacy settings and packs.
 
 [h2]Downloads, guide, and feedback[/h2]
 [list]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/releases]GitHub Releases[/url]
-[*][url=https://github.com/Coahuilite/SqueakyRatkin/blob/main/.github/skills/squeaky-voicepack-authoring/SKILL.md]VoicePack Author Guide (Chinese)[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.2/docs/voice-packs-zh.md]1.7 US Voice Pack Guide (Chinese)[/url]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/issues]GitHub Issues[/url]
 [/list]
 
@@ -138,6 +108,4 @@ Third-party VoicePack authors should state appropriate licenses for their audio,
 
 ## 文案状态
 
-维护者报告已完成 0.3.4-tagfix1 工坊更新。本稿仅记录当前维护文案，不代表已确认线上正文与本稿一致；游戏内 Update 不会自动替换既有页面正文。本稿相较 0.3.4 仅改两处模组版本号，其余 BBCode 正文未改；线上核验事实仅适用于 0.3.4 历史页面。退役公告未包含在本稿中。
-
-字符数（Unicode code point、LF 换行，不含 fence 与尾换行）：中文正文 1946；英文正文 4513。
+待维护者审阅和预览。按 Unicode 码点统计，LF 换行，去掉代码围栏和尾换行，中文正文 1284 字符，英文正文 2641 字符。
