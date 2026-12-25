@@ -90,16 +90,17 @@ Assert-Check 'LoadFolders.xml has no IfModActive gate' ($loadFoldersText -notmat
 
 Assert-Check 'no About/PublishedFileId.txt' (-not (Test-Path -LiteralPath (Join-Path $root 'About\PublishedFileId.txt') -PathType Leaf))
 
-# Template 是 Example 音频的唯一维护源：内置镜像由 stage-package 在打包时生成，仓库里不得存在第二份源。
-Assert-Check 'Template audio root exists' (Test-Path -LiteralPath $templateAudioRoot -PathType Container)
-if (Test-Path -LiteralPath $templateAudioRoot -PathType Container) {
-    $templateFiles = @(Get-ChildItem -LiteralPath $templateAudioRoot -Recurse -File)
-    $nonOgg = @($templateFiles | Where-Object { $_.Extension -ne '.ogg' })
-    Assert-Check 'Template audio root is non-empty' ($templateFiles.Count -gt 0)
-    Assert-Check 'Template audio root is OGG-only' ($nonOgg.Count -eq 0) "(non-OGG: $($nonOgg.Count))"
-    Write-Note "Template OGG clips: $($templateFiles.Count)"
-}
+# 1.6 读取旧模板，1.7 读取已分配的独立音源。游戏目录中的镜像由打包脚本生成。
 foreach ($gameVersion in '1.6', '1.7') {
+    $audioRoot = if ($gameVersion -eq '1.6') { $templateAudioRoot } else { Join-Path $root 'Audio\1.7' }
+    Assert-Check "$gameVersion audio root exists" (Test-Path -LiteralPath $audioRoot -PathType Container)
+    if (Test-Path -LiteralPath $audioRoot -PathType Container) {
+        $files = @(Get-ChildItem -LiteralPath $audioRoot -Recurse -File)
+        $nonOgg = @($files | Where-Object { $_.Extension -ne '.ogg' })
+        Assert-Check "$gameVersion audio root is non-empty" ($files.Count -gt 0)
+        Assert-Check "$gameVersion audio root is OGG-only" ($nonOgg.Count -eq 0) "(non-OGG: $($nonOgg.Count))"
+        Write-Note "$gameVersion OGG clips: $($files.Count)"
+    }
     Assert-Check "no maintained built-in Example source in $gameVersion/Sounds" (-not (Test-Path -LiteralPath (Join-Path $root $gameVersion $audioPath)))
 }
 

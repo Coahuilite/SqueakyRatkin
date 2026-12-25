@@ -28,15 +28,15 @@ function Assert-FormalExampleAudio([string]$AudioRoot, [string]$Role) {
     return $keys
 }
 
-function Assert-ExampleAudioMirrors([string]$TemplateRoot, [string]$BuiltInRoot) {
-    $templateRootFull = [IO.Path]::GetFullPath($TemplateRoot).TrimEnd('\', '/')
+function Assert-ExampleAudioMirrors([string]$SourceRoot, [string]$BuiltInRoot) {
+    $sourceRootFull = [IO.Path]::GetFullPath($SourceRoot).TrimEnd('\', '/')
     $builtInRootFull = [IO.Path]::GetFullPath($BuiltInRoot).TrimEnd('\', '/')
-    if ($templateRootFull -eq $builtInRootFull -or $templateRootFull.StartsWith($builtInRootFull + '\', [StringComparison]::OrdinalIgnoreCase) -or $builtInRootFull.StartsWith($templateRootFull + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Template and built-in audio roots must be distinct and neither may be an ancestor of the other.' }
-    $templateKeys = Assert-FormalExampleAudio $TemplateRoot 'Template'
+    if ($sourceRootFull -eq $builtInRootFull -or $sourceRootFull.StartsWith($builtInRootFull + '\', [StringComparison]::OrdinalIgnoreCase) -or $builtInRootFull.StartsWith($sourceRootFull + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Source and built-in audio roots must be distinct and neither may be an ancestor of the other.' }
+    $sourceKeys = Assert-FormalExampleAudio $SourceRoot 'Source'
     $builtInKeys = Assert-FormalExampleAudio $BuiltInRoot 'Built-in mirror'
-    if (@(Compare-Object $templateKeys.Keys $builtInKeys.Keys).Count -ne 0) { throw 'Template and built-in audio keys differ.' }
-    foreach ($key in $templateKeys.Keys) {
-        if ((Get-FileHash -LiteralPath $templateKeys[$key].FullName -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $builtInKeys[$key].FullName -Algorithm SHA256).Hash) { throw "Template/built-in SHA256 mismatch: $key" }
+    if (@(Compare-Object $sourceKeys.Keys $builtInKeys.Keys).Count -ne 0) { throw 'Source and built-in audio keys differ.' }
+    foreach ($key in $sourceKeys.Keys) {
+        if ((Get-FileHash -LiteralPath $sourceKeys[$key].FullName -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $builtInKeys[$key].FullName -Algorithm SHA256).Hash) { throw "Source/built-in SHA256 mismatch: $key" }
     }
 }
 
@@ -56,15 +56,15 @@ while ($stageAncestor.Length -ge $distRoot.Length) {
 }
 $aboutSource = Join-Path $root 'About'
 $loadFoldersSource = Join-Path $root 'LoadFolders.xml'
-$gameVersions = @('1.6', '1.7')
 $extrasSource = Join-Path $root 'Extras\SqueakyRatkinExampleVoices'
 $templateAudio = Join-Path $extrasSource '1.6\Race\Sounds\coahuilite.squeakyratkin.examplevoices\SR_ExampleTemplate_Race'
+$audioSources = [ordered]@{ '1.6' = $templateAudio; '1.7' = Join-Path $root 'Audio\1.7' }
 $audioPath = 'Sounds\coahuilite.squeakyratkin\SR_OfficialExample_Race'
 $requiredFiles = @(
     '1.6/Assemblies/SqueakyRatkin.dll', '1.7/Assemblies/SqueakyRatkin.dll',
     '1.7/Assemblies/UniversalSqueaker.Authoring.dll', '1.7/Assemblies/UniversalSqueaker.Hosting.dll',
     '1.7/UsKernel/UniversalSqueaker.Kernel.dll', '1.7/UsKernel/UsKernelManifest.xml',
-    '1.7/UniversalSqueaker-NOTICE.txt', '1.7/Defs/RatkinVoice.xml'
+    '1.7/UniversalSqueaker-NOTICE.txt', '1.7/AUDIO_RIGHTS.txt', '1.7/Defs/RatkinVoice.xml'
 )
 
 if ($BuildFlavor -in @('steam', 'github')) {
@@ -90,10 +90,10 @@ foreach ($file in $requiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $file) -PathType Leaf)) { throw "Missing package input: $file. Build both game versions before staging." }
 }
 if (-not (Test-Path -LiteralPath $extrasSource -PathType Container)) { throw "Missing Template extras package: $extrasSource" }
-foreach ($gameVersion in $gameVersions) {
-    if (Test-Path -LiteralPath (Join-Path $root $gameVersion $audioPath)) { throw "Unexpected built-in audio source in $gameVersion. The Template must remain the only maintained OGG source." }
+foreach ($gameVersion in $audioSources.Keys) {
+    if (Test-Path -LiteralPath (Join-Path $root $gameVersion $audioPath)) { throw "Unexpected built-in audio source in $gameVersion. Maintain recordings in the version-specific audio source." }
+    Assert-FormalExampleAudio $audioSources[$gameVersion] "RimWorld $gameVersion" | Out-Null
 }
-Assert-FormalExampleAudio $templateAudio 'Template' | Out-Null
 if (Test-Path -LiteralPath $stageDir) { Remove-Item -LiteralPath $stageDir -Recurse -Force }
 $null = New-Item -ItemType Directory -Path $stageDir -Force
 Copy-Item -LiteralPath $aboutSource -Destination (Join-Path $stageDir 'About') -Recurse -Force
@@ -102,13 +102,14 @@ $null = New-Item -ItemType Directory -Path (Join-Path $stageDir 'Extras') -Force
 Copy-Item -LiteralPath $extrasSource -Destination (Join-Path $stageDir 'Extras\SqueakyRatkinExampleVoices') -Recurse -Force
 
 $stagedTemplate = Join-Path $stageDir (Get-RelativePath $root $templateAudio)
-foreach ($gameVersion in $gameVersions) {
+foreach ($gameVersion in $audioSources.Keys) {
     $destination = Join-Path $stageDir $gameVersion
     Copy-Item -LiteralPath (Join-Path $root $gameVersion) -Destination $destination -Recurse -Force -Exclude '.gitignore'
     $stageBuiltInAudio = Join-Path $destination $audioPath
     $null = New-Item -ItemType Directory -Path (Split-Path -Parent $stageBuiltInAudio) -Force
-    Copy-Item -LiteralPath $templateAudio -Destination $stageBuiltInAudio -Recurse -Force
-    Assert-ExampleAudioMirrors $stagedTemplate $stageBuiltInAudio
+    Copy-Item -LiteralPath $audioSources[$gameVersion] -Destination $stageBuiltInAudio -Recurse -Force
+    $reference = if ($gameVersion -eq '1.6') { $stagedTemplate } else { $audioSources[$gameVersion] }
+    Assert-ExampleAudioMirrors $reference $stageBuiltInAudio
 }
 
 $publishedFileId = Join-Path $stageDir 'About\PublishedFileId.txt'
@@ -124,7 +125,7 @@ if (-not [string]::IsNullOrWhiteSpace($VersionLabel)) {
     [System.IO.File]::WriteAllText((Join-Path $stageDir 'version.txt'), $labelContent)
 }
 $fileCount = (Get-ChildItem -LiteralPath $stageDir -Recurse -File | Measure-Object).Count
-Write-Host "[stage-package] Staged $fileCount files to $stageDir; Template and built-in OGG mirrors validated."
+Write-Host "[stage-package] Staged $fileCount files to $stageDir; 1.6 and 1.7 OGG mirrors validated."
 
 if ($CreateZip) {
     $zipPath = Join-Path (Split-Path -Parent $stageDir) "SqueakyRatkin-$BuildFlavor-v$VersionLabel-$CommitLabel.zip"
