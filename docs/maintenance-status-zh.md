@@ -4,13 +4,35 @@
 
 ## 1.0.0 本地候选
 
-### 官方 US 与随包框架冲突
+### 2026-12-29 · Bootstrap 协议 1
 
-在 RimWorld 1.7.5041 rev1065 的隔离环境中，先加载官方 US 0.8.1 再加载 `a52b428` 的 SR，复现 `OfficialPairRejected`、`DiscoveryBuildConflict`（SR 的 `UniversalSqueaker.Authoring.dll`）及 `ManagementUnavailable`。原始报告未确定官方 US 版本。框架发现时就会校验程序集，等到 SR 查询管理权已来不及。现按[接入合同](sr-1.0-zh.md#接入边界)在加载程序集前排除 SR 的嵌入宿主。
+1.7 采用 `a8172d2` 的[接入方式](sr-1.0-zh.md#接入边界)。US 开发分支固定在 [88497eb](https://github.com/Coahuilite/UniversalSqueaker/tree/88497eb7fd013489b44ea0b0560ae3f5ee616a58)，官方产品 0.8.6，Framework 0.8.7。**仅限开发验证**。正式发布仍需上游正式签名包、渠道复核与维护者授权。旧版 1.6 实现和录音未改。
+
+RW Harness M2 Alpha，RimWorld 1.7.5041 rev1065。基线为 Harmony、Core、HAR 和 NewRatkinPlus，无官方 DLC。分龄另启 Biotech。通过实际设置页、原版声音事件记录、宿主绑定与配置回读核实以下结果。
+
+| 场景 | 实测结果 |
+| --- | --- |
+| 独立新装，再读已有地图 | 不进设置即可触发成年 Select，征召与解征召也有对应事件。关闭后选中只剩原版事件，重启仍关。独立配置只保存 `enabled`，默认值可以省略 |
+| 从 `9984362` 整包升级 | 旧版关掉的开关在新宿主中保持关闭，重新勾选后恢复 Select。旧内核另存的配置文件摘要未变 |
+| 官方 US 0.8.6 与 SR 换序 | SR 只进官方域，未提供第二份 Bootstrap。初始未分配，经 US 分配后可见 15 个相关动作，选中记录为 `Dispatched`。换序后分配保留，成年和幼年 Select、幼年 Move 及 Draft 可派发。移除 US 后 SR 仍保持此前独立关闭的状态 |
+| 已发布的官方 US 0.8.2 与 SR 换序 | 新配置需手动分配。只有官方宿主接入，分配后可触发成年与幼年 Select。此组单独保留官方配置，未测试官方配置降级迁移 |
+| Worker 0.8.5 候选与 SR 换序 | 两种顺序均选中 SR 的 0.8.7，两域就绪。关闭 SR 后鼠族静默，人类仍触发 Worker。再启官方 US 0.8.6 时由官方携带框架，Worker 仍独立 |
+| Companion 限制版本为 `[0.8.3, 0.8.4)`，与 SR 换序 | 两种顺序均选中 Companion 的 0.8.3，两域就绪。SR 关闭、重启、再次开启与选中事件一致 |
+| 主菜单切换语言与卸载 | 英语切简中后，独立设置与派发可用。移除 SR 后可读回使用期间另存的地图并再次保存。缺少鼠族本体时 US 给出 `SubjectNotFound`，Worker 仍就绪 |
+
+[US #11](https://github.com/Coahuilite/UniversalSqueaker/issues/11) 所述的跨批次问题在上述同代宿主中没有复现。旧三件套与新 Bootstrap 混载仍在支持范围外。上游[自治宿主往返用例](https://github.com/Coahuilite/UniversalSqueaker/blob/88497eb7fd013489b44ea0b0560ae3f5ee616a58/docs/development/specification/p0-delta.md#自治-sr-卸载与装回-us)要求同装官方 US 时仍由 SR 写入扩展配置。SR 此时只提供内容，也不保存扩展配置，不能用本轮结果证明该用例。
+
+本轮使用空音频设备，仅验证事件。没有逐条复听或复测全部动作。带鼠族本体时，基线已有 3 条依赖补丁错误。切换语言后读档出现身体和头部贴图缺失，去掉 SR 与 US 也有同类错误。未据此判定根因。
+
+干净检出曾模拟获取失败，再从公开提交重新构建。开发包通过 `verify-local -PackDev` 和指定 dev 渠道的元数据复核。去掉条件挂载、换入不同的 Bootstrap 或改动签名候选都会被打包检查拒绝。Steam 和 GitHub 正式打包均拒绝开发签名。
+
+### 旧宿主记录 · 官方 US 与随包框架冲突
+
+在 RimWorld 1.7.5041 rev1065 的隔离环境中，先加载官方 US 0.8.1 再加载 `a52b428` 的 SR，复现 `OfficialPairRejected`、`DiscoveryBuildConflict`（SR 的 `UniversalSqueaker.Authoring.dll`）及 `ManagementUnavailable`。原始报告未确定官方 US 版本。框架发现时就会校验程序集，等到 SR 查询管理权已来不及。当时按[接入合同](sr-1.0-zh.md#接入边界)在加载程序集前排除 SR 的嵌入宿主。
 
 - 保持 US 0.8.1 和其余模组不变，仅替换 SR 开发包后，三条报错消失。设置只显示 US，已有鼠族分配仍有效，选中成年鼠族记录到 SR 的 Select。
 - 官方 US 0.8.2 在 SR 之前和之后加载均只显示 US 设置，均记录到成年 Select。SR 在前且启用 Biotech 时还记录到 Juvenile_Select。
-- 移除 US、无 DLC 时，SR 唯一的开关恢复勾选，成年 Select 正常派发。空音频输出只验证事件。下述 HarmonyMod 和 NewRatkinPlus 基线错误仍在。未验证其他嵌入宿主之间的兼容性。
+- 移除 US、无 DLC 时，SR 唯一的开关恢复勾选，成年 Select 正常派发。空音频输出只验证事件。下述 HarmonyMod 和 NewRatkinPlus 基线错误仍在。该轮未验证其他嵌入宿主之间的兼容性。
 
 ### 分龄录音
 
