@@ -16,7 +16,9 @@ SR 是 Universal Squeaker（US）的语音内容包。保留 `coahuilite.squeaky
 
 ## 实现与配置
 
-[1.7 工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)提供产品版本，构建时获取并校验官方 Framework v0.8.2。单装时 [RatkinVoiceMod](../Source/SqueakyRatkin.1.7/RatkinVoiceMod.cs) 在 US 完成原生音频解析的回调之后应用偏好，使用独立的 RimWorld 设置身份。SR 只保存 `enabled`，默认值可由游戏省略。US 在自己的配置中保存实际包分配。官方管理器和嵌入宿主的分配各自独立。
+[1.7 工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)提供产品版本。当前使用 US 0.8.6 的开发交付包，包含 Bootstrap 协议 1、Framework 0.8.7 及配套 SDK。开发签名仅供本机试验。[接入指南](https://github.com/Coahuilite/UniversalSqueaker/blob/88497eb7fd013489b44ea0b0560ae3f5ee616a58/docs/framework-sdk-zh.md)和[构建说明](../CONTRIBUTING.md#local-test-package--本地测试包)列出来源与限制。
+
+[独立入口](../Source/SqueakyRatkin.1.7/RatkinVoiceMod.cs)沿用 `RatkinVoiceMod`、`RatkinVoiceSettings` 及原来的设置路径。游戏只需保存 `enabled`。键缺省时视为开启，首次启动无需写文件。SR 不读写独立的 US 产品配置，不导入旧内核分配。启用官方 US 后，该产品自行保存分配，SR 不读写独立开关。
 
 [鼠族语音声明](../1.7/Content/Defs/RatkinVoice.xml)使用 US 语音包格式。1.6 继续从旧模板生成打包镜像。1.7 仅从 [Audio/1.7](../Audio/1.7/) 装配通过审听的 Ogg Vorbis，选段来源见[随包权利说明](../1.7/AUDIO_RIGHTS.txt)。
 
@@ -39,9 +41,9 @@ US 根据游戏提供的年龄选择变体。幼年涵盖 `Baby`、`Toddler` 和
 
 ## 接入边界
 
-- 使用[公开嵌入协议](https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.2/docs/voice-packs-zh.md)与[宿主示例](https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.2/docs/examples/EmbeddedHost.cs)。随包提供同批 Framework，保留嵌入清单。官方 US 可选。仅引用 Authoring 和 Hosting，无需修改 US。
-- [LoadFolders.xml](../LoadFolders.xml) 始终挂载 `1.7/Content` 的语音声明和录音。仅当 `coahuilite.universalsqueaker` 未启用时才挂载 `1.7` 的程序集、内核和设置翻译。这样官方 US 启用时只发现自己的框架，避免两个发行批次的 Authoring 或 Hosting 在绑定前触发 `DiscoveryBuildConflict`。若官方 US 启动失败，SR 也不会另起服务。
-- 包名仅用于选择加载目录。独立宿主运行时调用 `UsHost.Attach(content)`，仍以 `IsAccepted`、`IsManaged` 和 `CanWriteSettings` 判断能否应用偏好。
-- SR 仅在独立模式保存一个布尔偏好 `enabled`，缺省为 `true`。服务已接纳、就绪且可写时，在游戏线程通过 `UsHostPacks.SetEnabled` 同步自己的包。偏好改变时再次同步。未分配和主动关闭都可能读作 `Disabled`，所以不从分配结果推断首次启动。无需首次运行标记。
-- 拒绝接入或暂不可写时不越权、不启动第二套服务。排队不代表已经保存或生效。用实际发声和重启后的选择验收。SR 不自建动作、调音、分配或诊断功能。
+- [LoadFolders.xml](../LoadFolders.xml) 始终挂载 `1.7/Content`。仅当 `coahuilite.universalsqueaker` 未启用时才挂载 `1.7/Standalone`。纯内容路径没有 C# 入口、引导器、候选、需求或委托。官方 US 即使未能启动，SR 也不另起服务。保留 0.8.2 能读的 XML 语法，不依赖新字段。
+- 独立运行时只静态引用 `UniversalSqueaker.Bootstrap.dll`，随包 SDK 编入 SR。`UsFramework/Manifest.xml` 保留上游签名候选并加入 SR 需求。使用协议 1 基础目录和快照能力，版本范围为 `[0.8.3, 1.0.0)`。由 Bootstrap 按各宿主的需求选举，SR 不要求自己的候选胜出。
+- 构造时直接调用 `UsHost.Attach(content)`，获准后立即订阅 `UsClient.OnCatalog`。按规范包 ID 和 `SR_OfficialExample_Race` 找到目录项。使用目录提供的目标地址和包键发布第一份 `UsSnapshot`，之后才能检查 `Ready`。不依赖加载队列次数，不轮询，不注册 Harmony 补丁。
+- 开关只改本域的鼠族分配，开启时选择该键，关闭时提交空键列表。`Publish` 内部验证并应用快照，成功才改变偏好。失败保留原值。就绪且有写权时才允许操作。SR 没有接管第三方委托包的管理界面。
+- 其他独立宿主必须使用同代 Bootstrap 和相同的签名信任渠道。旧 Hosting、Authoring 和 UsKernel 不可与新宿主混载。升级时保留设置和目录名，整包替换旧文件。旧引导器先加载时，主菜单换语言可能仍需重启。
 - 新录音按 CC0 筛选，保留作者、来源页与许可依据。试听候选与发行素材分开，保持 1.6 音源不变。

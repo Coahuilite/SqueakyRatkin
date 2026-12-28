@@ -9,6 +9,7 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot 'standalone-payload.ps1')
 
 function Resolve-NormalizedPath([string]$Path) { [System.IO.Path]::GetFullPath($Path) }
 function Get-RelativePath([string]$Root, [string]$Path) { $Path.Substring($Root.Length).TrimStart('\', '/').Replace('\', '/') }
@@ -61,10 +62,12 @@ $templateAudio = Join-Path $extrasSource '1.6\Race\Sounds\coahuilite.squeakyratk
 $audioSources = [ordered]@{ '1.6' = $templateAudio; '1.7' = Join-Path $root 'Audio\1.7' }
 $audioPath = 'Sounds\coahuilite.squeakyratkin\SR_OfficialExample_Race'
 $audioTargets = @{ '1.6' = '1.6'; '1.7' = '1.7/Content' }
-$requiredFiles = @(
-    '1.6/Assemblies/SqueakyRatkin.dll', '1.7/Assemblies/SqueakyRatkin.dll',
-    '1.7/Assemblies/UniversalSqueaker.Authoring.dll', '1.7/Assemblies/UniversalSqueaker.Hosting.dll',
-    '1.7/UsKernel/UniversalSqueaker.Kernel.dll', '1.7/UsKernel/UsKernelManifest.xml',
+$files17 = @(
+    '1.7/Standalone/Assemblies/SqueakyRatkin.dll', '1.7/Standalone/Assemblies/UniversalSqueaker.Bootstrap.dll',
+    '1.7/Standalone/UsFramework/UniversalSqueaker.Framework.dll', '1.7/Standalone/UsFramework/Manifest.xml',
+    '1.7/Standalone/UsFramework/LICENSE',
+    '1.7/Standalone/Languages/ChineseSimplified/Keyed/SqueakyRatkin.xml',
+    '1.7/Standalone/Languages/English/Keyed/SqueakyRatkin.xml',
     '1.7/UniversalSqueaker-NOTICE.txt', '1.7/AUDIO_RIGHTS.txt', '1.7/Content/Defs/RatkinVoice.xml'
 )
 
@@ -87,11 +90,12 @@ if (-not [string]::IsNullOrWhiteSpace($VersionLabel)) {
         throw "About.xml <modVersion> ($($modVersionNode.InnerText.Trim())) does not match package base version ($labelBase) from label ($VersionLabel). Update About.xml or the csproj <Version>."
     }
 }
-foreach ($file in $requiredFiles) {
+foreach ($file in @('1.6/Assemblies/SqueakyRatkin.dll') + $files17) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $file) -PathType Leaf)) { throw "Missing package input: $file. Build both game versions before staging." }
 }
 if (-not (Test-Path -LiteralPath $extrasSource -PathType Container)) { throw "Missing Template extras package: $extrasSource" }
-foreach ($folder in '1.6', '1.7', '1.7/Content') {
+Assert-SrStandalone $root $BuildFlavor (Join-Path $root 'Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj')
+foreach ($folder in '1.6', '1.7', '1.7/Content', '1.7/Standalone') {
     if (Test-Path -LiteralPath (Join-Path $root $folder $audioPath)) { throw "Unexpected built-in audio source in $folder. Maintain recordings in the version-specific audio source." }
 }
 foreach ($gameVersion in $audioSources.Keys) {
@@ -105,9 +109,14 @@ $null = New-Item -ItemType Directory -Path (Join-Path $stageDir 'Extras') -Force
 Copy-Item -LiteralPath $extrasSource -Destination (Join-Path $stageDir 'Extras\SqueakyRatkinExampleVoices') -Recurse -Force
 
 $stagedTemplate = Join-Path $stageDir (Get-RelativePath $root $templateAudio)
+# Old 1.7 builds can leave an entire incompatible loader behind. Only ship the selected payload.
+Copy-Item -LiteralPath (Join-Path $root '1.6') -Destination (Join-Path $stageDir '1.6') -Recurse -Force -Exclude '.gitignore'
+foreach ($file in $files17) {
+    $destination = Join-Path $stageDir $file
+    $null = New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force
+    Copy-Item -LiteralPath (Join-Path $root $file) -Destination $destination
+}
 foreach ($gameVersion in $audioSources.Keys) {
-    $destination = Join-Path $stageDir $gameVersion
-    Copy-Item -LiteralPath (Join-Path $root $gameVersion) -Destination $destination -Recurse -Force -Exclude '.gitignore'
     $stageBuiltInAudio = Join-Path $stageDir $audioTargets[$gameVersion] $audioPath
     $null = New-Item -ItemType Directory -Path (Split-Path -Parent $stageBuiltInAudio) -Force
     Copy-Item -LiteralPath $audioSources[$gameVersion] -Destination $stageBuiltInAudio -Recurse -Force

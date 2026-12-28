@@ -6,8 +6,8 @@
   </v1.6>
   <v1.7>
     <li>/</li>
-    <!-- Only the standalone host supplies a framework. The voice pack always loads. -->
-    <li IfModNotActive="coahuilite.universalsqueaker">1.7</li>
+    <!-- Keep both the standalone host and its candidate out of official US discovery. -->
+    <li IfModNotActive="coahuilite.universalsqueaker">1.7/Standalone</li>
     <li>1.7/Content</li>
   </v1.7>
 </loadFolders>

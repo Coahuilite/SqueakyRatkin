@@ -8,6 +8,7 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot 'standalone-payload.ps1')
 
 # 发布面单一入口（对齐 UniversalSqueaker 的 verify-local / check-pack-readiness / privacy-audit 三命令分工）：
 #   - 日常开发门：scripts/verify-local.ps1（harness + 双 flavor 构建；本脚本默认会调用它）
@@ -31,7 +32,7 @@ $legacyProject = [xml](Get-Content -LiteralPath (Join-Path $root 'Source\Squeaky
 $legacyVersion = $legacyProject.SelectSingleNode('/Project/PropertyGroup/Version').InnerText.Trim()
 $aboutFile = Join-Path $root 'About\About.xml'
 $versionedDir = Join-Path $root '1.7'
-$assembliesDir = Join-Path $versionedDir 'Assemblies'
+$assembliesDir = Join-Path $versionedDir 'Standalone/Assemblies'
 $templateAudioRoot = Join-Path $root 'Extras\SqueakyRatkinExampleVoices\1.6\Race\Sounds\coahuilite.squeakyratkin.examplevoices\SR_ExampleTemplate_Race'
 $audioPath = 'Sounds\coahuilite.squeakyratkin\SR_OfficialExample_Race'
 $failures = New-Object 'System.Collections.Generic.List[string]'
@@ -102,7 +103,7 @@ foreach ($gameVersion in '1.6', '1.7') {
         Write-Note "$gameVersion OGG clips: $($files.Count)"
     }
 }
-foreach ($folder in '1.6', '1.7', '1.7/Content') {
+foreach ($folder in '1.6', '1.7', '1.7/Content', '1.7/Standalone') {
     Assert-Check "no maintained built-in Example source in $folder/Sounds" (-not (Test-Path -LiteralPath (Join-Path $root $folder $audioPath)))
 }
 
@@ -171,7 +172,8 @@ foreach ($candidate in $stageCandidates) {
     $legacyStagePath = Join-Path $stagePath $legacyDll
     Assert-Check "[$flavor] staged 1.6 DLL matches frozen version $legacyVersion" ((Test-Path -LiteralPath $legacyStagePath -PathType Leaf) -and
         (Get-Item -LiteralPath $legacyStagePath).VersionInfo.FileVersion -eq "$legacyVersion.0")
-    $stageDll = Join-Path $stagePath '1.7\Assemblies\SqueakyRatkin.dll'
+    Assert-SrStandalone $stagePath $flavor $projectFile
+    $stageDll = Join-Path $stagePath '1.7/Standalone/Assemblies/SqueakyRatkin.dll'
     Assert-Check "[$flavor] staged DLL exists" (Test-Path -LiteralPath $stageDll -PathType Leaf)
     if (Test-Path -LiteralPath $stageDll -PathType Leaf) {
         Assert-Check "[$flavor] staged DLL FileVersion matches staged About.xml" ((Get-Item -LiteralPath $stageDll).VersionInfo.FileVersion -eq ($stageModVersion + '.0'))
@@ -232,5 +234,6 @@ Write-Host ('[claim] dll.FileVersion=' + $(if ($dllPresent) { (Get-Item -Literal
 Write-Host ('[claim] dll.ProductVersion=' + $infoValue)
 foreach ($snapshot in $stagedSnapshots) { Write-Host ('[claim] staged ' + $snapshot) }
 Write-Host ''
-if ($RequireReleaseMetadata -and $StageFlavor) { Write-Host '[pack-readiness] all release checks passed.' }
+if ($RequireReleaseMetadata -and $StageFlavor -eq 'dev') { Write-Host '[pack-readiness] development package checks passed. Not for release.' }
+elseif ($RequireReleaseMetadata -and $StageFlavor) { Write-Host '[pack-readiness] all release checks passed.' }
 else { Write-Host '[pack-readiness] inspection passed; publishing requires -RequireReleaseMetadata and -StageFlavor.' }

@@ -10,7 +10,9 @@
 | 发布面 | `pwsh scripts/check-pack-readiness.ps1 -RequireReleaseMetadata -StageFlavor steam`（或 `github` / `dev`） | 默认组合 verify-local；指定渠道必须存在且匹配当前版本、DLL 与干净提交，输出 `[claim]` 快照 |
 | 每次 push 前 | `pwsh scripts/privacy-audit.ps1 -FullHistory -PrePush` | 跟踪树/提交信息/历史 blob、身份、干净树、main、待推送提交与 tag 集合 |
 
-首次构建需要下载并校验官方 US Framework v0.8.2。`-NoRestore` 仅影响 NuGet 构建还原，离线前也要缓存 Framework。已有还原缓存、离线构建时前两命令加 `-NoRestore`；浮动版本 `1.6.*` 的隐式 restore 可能失败并污染 assets 文件。CI 显式 restore 后使用 `-NoRestore`。不要在 release 检查已组合 verify-local 后再机械重复；CI 已单独验证时沿用既有 `-SkipVerify` 接线。
+当前 1.7 使用开发候选 US 0.8.6、Framework 0.8.7。新检出先按[开发包说明](../CONTRIBUTING.md#local-test-package--本地测试包)准备嵌入 ZIP，固定上游提交与游戏引用。`dev` 核验只覆盖开发包。正式发包前应改用上游发布的签名 ZIP，在工程中固定真实下载地址与 SHA256，更新随包来源说明，复验开发、Steam 与干净检出的 GitHub 渠道。开发签名不得用于 Steam 或 GitHub Release。
+
+`-NoRestore` 仅影响 NuGet 构建还原，离线前也要缓存 Framework。已有还原缓存、离线构建时前两命令加 `-NoRestore`；浮动版本 `1.6.*` 的隐式 restore 可能失败并污染 assets 文件。CI 显式 restore 后使用 `-NoRestore`。不要在 release 检查已组合 verify-local 后再机械重复；CI 已单独验证时沿用既有 `-SkipVerify` 接线。
 
 每个新 clone 执行一次 `pwsh scripts/install-hooks.ps1`，自动 pre-push hook 运行 `-FullHistory`；已有自定义 hooksPath 时先协调，不覆盖。CI 与 Release CI 使用完整历史 checkout 并运行 `-FullHistory`。发布前仍单独加 `-PrePush` 检查干净树、main 与 tag 集合。
 

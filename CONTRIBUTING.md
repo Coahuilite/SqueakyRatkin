@@ -33,11 +33,18 @@ The Example clips are public-domain material: the project and its contributors c
 
 ## Local test package / 本地测试包
 
-Use PowerShell 7 and .NET 10 SDK. The first build downloads the pinned US Framework archive and checks its SHA256. This command builds both game versions and stages a local copy.
+Use PowerShell 7, Git, Node.js 20+ and the .NET 10 SDK. SR currently targets the development [US 0.8.6 SDK delivery](https://github.com/Coahuilite/UniversalSqueaker/blob/88497eb7fd013489b44ea0b0560ae3f5ee616a58/docs/framework-sdk-zh.md) with Bootstrap protocol 1 and Framework 0.8.7. On a fresh checkout, run these commands in one PowerShell session.
 
 ```powershell
-pwsh scripts/build-dev.ps1
+./scripts/use-us-dev.ps1
+pwsh -NoProfile -File scripts/verify-local.ps1 -PackDev
 ```
+
+The first command fetches the pinned US commit into an ignored checkout and calls its own packer with the same RimWorld 1.7.5041 references as SR. You can supply an absolute local Git repository path via `-Repository`. The upstream packer creates or reuses per-user development signing keys. Keep those private. It sets no machine-wide options. The SR script selects the resulting ZIP and digest only for this session. CI follows this route. For repeated builds in that session, run `pwsh scripts/build-dev.ps1`.
+
+If you already have the paired development ZIPs from that commit, keep them together. Put the framework ZIP at `dist/framework/us-0.8.6-88497eb/UniversalSqueaker.Framework.zip` for the pinned local build, or set both `SR_US_DEV_ZIP` (absolute path) and `SR_US_DEV_SHA256` (trusted SHA256) for another local build. Skip the first command above. Do not use a player ZIP, a previous-generation framework or a mixture of trust channels.
+
+The SDK compiles into `SqueakyRatkin.dll`. The build adds SR's requirement beside the signed candidate. Never ship development builds. Steam and GitHub packaging require a release Bootstrap. Follow the [release runbook](docs/release-runbook-zh.md) once a signed delivery is available.
 
 Manually install/copy `dist/dev/SqueakyRatkin/` to test. The maintained scripts are `stage-package.ps1`, `pack-dev.ps1`, `pack-steam.ps1`, and `pack-github.ps1`; pack scripts do not compile. `<Version>` in `Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj` is the single manually maintained product version.
 

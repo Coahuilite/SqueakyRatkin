@@ -49,7 +49,7 @@
 [h2]下载、指南与反馈[/h2]
 [list]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/releases]GitHub Releases[/url]
-[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.2/docs/voice-packs-zh.md]1.7 US 语音包作者指南（中文）[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/88497eb7fd013489b44ea0b0560ae3f5ee616a58/docs/voice-packs-zh.md]1.7 US 语音包作者指南（中文）[/url]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/issues]GitHub Issues：问题反馈[/url]
 [/list]
 
@@ -98,7 +98,7 @@ Made for NewRatkinPlus. All official DLC are optional. See the Steam dependency 
 [h2]Downloads, guide, and feedback[/h2]
 [list]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/releases]GitHub Releases[/url]
-[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.2/docs/voice-packs-zh.md]1.7 US Voice Pack Guide (Chinese)[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/88497eb7fd013489b44ea0b0560ae3f5ee616a58/docs/voice-packs-zh.md]1.7 US Voice Pack Guide (Chinese)[/url]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/issues]GitHub Issues[/url]
 [/list]
 
@@ -112,4 +112,4 @@ Third-party VoicePack authors should state appropriate licenses for their audio,
 
 ## 文案状态
 
-待维护者审阅和预览。按 Unicode 码点统计，LF 换行，去掉代码围栏和尾换行，中文正文 1358 字符，英文正文 2846 字符。
+待维护者审阅和预览。按 Unicode 码点统计，LF 换行，去掉代码围栏和尾换行，中文正文 1392 字符，英文正文 2880 字符。

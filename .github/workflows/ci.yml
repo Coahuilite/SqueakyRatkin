@@ -45,6 +45,13 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed for project $($_.FullName) (exit $LASTEXITCODE)." }
             }
 
+      - name: Build pinned US development SDK
+        shell: pwsh
+        run: |
+          ./scripts/use-us-dev.ps1
+          "SR_US_DEV_ZIP=$env:SR_US_DEV_ZIP" >> $env:GITHUB_ENV
+          "SR_US_DEV_SHA256=$env:SR_US_DEV_SHA256" >> $env:GITHUB_ENV
+
       # Aligns with the UniversalSqueaker flow: the gates a maintainer would run by hand are the
       # gates CI runs, so a push cannot be green locally and untested on the runner.
       - name: Verify both game versions

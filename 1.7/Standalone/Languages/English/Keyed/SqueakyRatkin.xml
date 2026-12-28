@@ -2,4 +2,5 @@
 <LanguageData>
   <SR_Title>Squeaky Ratkin</SR_Title>
   <SR_EnableVoice>Enable Ratkin voices</SR_EnableVoice>
+  <SR_ChangeFailed>Could not change Ratkin voices. Your previous choice is still in effect.</SR_ChangeFailed>
 </LanguageData>
