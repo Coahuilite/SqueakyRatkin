@@ -1,7 +1,7 @@
 param(
     [string]$ProjectRoot = (Split-Path -Parent $PSScriptRoot),
     [switch]$PackDev,
-    [switch]$PackSteam,
+    [switch]$PackRelease,
     [switch]$NoRestore
 )
 
@@ -55,13 +55,9 @@ Invoke-Check 'fixtures zero-delta (corpus + expected byte-stable vs committed)' 
     'git -C . diff --exit-code -- fixtures/' `
     { git -C $root diff --exit-code -- fixtures/ }
 
-Invoke-Check 'RimWorld 1.6 Dev flavor build (warnings as errors)' `
-    'dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:TreatWarningsAsErrors=true -p:DebugType=None -p:DebugSymbols=false' `
-    { dotnet build $projectFile -c Release -p:TreatWarningsAsErrors=true @buildExtraArgs }
-
-Invoke-Check 'RimWorld 1.6 Steam flavor build (warnings as errors)' `
-    'dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:SqueakyBuildFlavor=Steam -p:TreatWarningsAsErrors=true -p:DebugType=None -p:DebugSymbols=false' `
-    { dotnet build $projectFile -c Release -p:SqueakyBuildFlavor=Steam -p:TreatWarningsAsErrors=true @buildExtraArgs }
+Invoke-Check 'RimWorld 1.6 GitHub flavor build (warnings as errors)' `
+    'dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:SqueakyBuildFlavor=GitHub -p:TreatWarningsAsErrors=true -p:DebugType=None -p:DebugSymbols=false' `
+    { dotnet build $projectFile -c Release -p:SqueakyBuildFlavor=GitHub -p:TreatWarningsAsErrors=true @buildExtraArgs }
 
 Invoke-Check 'RimWorld 1.6 Dev flavor rebuild (restore Assemblies to Dev state)' `
     'dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:TreatWarningsAsErrors=true -p:DebugType=None -p:DebugSymbols=false' `
@@ -71,13 +67,9 @@ Invoke-Check 'ConfigCopyCharacterization (store lifecycle: missing/corrupt/stale
     'dotnet run --project tools/ConfigCopyCharacterization -c Release' `
     { dotnet run --project (Join-Path $root 'tools\ConfigCopyCharacterization') -c Release @restoreArgs }
 
-Invoke-Check 'VoicePack XML ABI consistency lock (samples x validator x author guide)' `
-    'pwsh -NoProfile -File scripts/verify-voicepack-xml-abi.ps1' `
-    { & (Join-Path $PSScriptRoot 'verify-voicepack-xml-abi.ps1') -ProjectRoot $root }
-
 Invoke-Check 'VoicePack scaffold self-test (new-voicepack.ps1 generates valid minimal pack)' `
     'pwsh -NoProfile -File scripts/verify-voicepack-scaffold.ps1' `
-    { & (Join-Path $PSScriptRoot 'verify-voicepack-scaffold.ps1') -ProjectRoot $root }
+    { pwsh -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'verify-voicepack-scaffold.ps1') -ProjectRoot $root }
 
 Invoke-Check 'Synthetic release-gate regression (privacy-audit fixtures)' `
     'pwsh -NoProfile -NonInteractive -File scripts/verify-release-gates.ps1' `
@@ -97,9 +89,6 @@ if ($PackDev) {
     if ($LASTEXITCODE -ne 0) { exit 1 }
 }
 
-if ($PackSteam) {
-    Write-Host '[pack] steam package (Steam flavor build + clean-tree gate)'
-    & (Join-Path $PSScriptRoot 'build-steam.ps1') -ProjectRoot $root
-    if ($LASTEXITCODE -ne 0) { exit 1 }
-    Write-Host '[pack] note: Assemblies are now Steam flavor. Run build-dev.ps1 before local dev work.'
+if ($PackRelease) {
+    & (Join-Path $PSScriptRoot 'pack-release.ps1') -ProjectRoot $root -NoRestore:$NoRestore
 }

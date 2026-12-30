@@ -73,13 +73,7 @@ function Assert-SrCarriers([string]$Root) {
 
 function Assert-SrStandalone([string]$Root, [string]$ProjectRoot = $Root, [switch]$Release) {
     Assert-SrCarriers $Root
-    $folders = [xml](Get-Content -LiteralPath (Join-Path $Root 'LoadFolders.xml') -Raw)
-    $mounts = $folders.SelectSingleNode('/loadFolders/v1.7[count(li)=3]')
-    if (!$mounts -or !$mounts.SelectSingleNode('li[.="1.7/Content" and not(@*)]') -or
-        !$mounts.SelectSingleNode('li[.="1.7/Standalone" and count(@*)=1 and @IfModNotActive="coahuilite.universalsqueaker"]') -or
-        !$mounts.SelectSingleNode('li[.="/" and not(@*)]')) {
-        throw 'RimWorld 1.7 must always load SR content and mount the standalone host only without official US.'
-    }
+    & (Join-Path $PSScriptRoot 'verify-voicepack-xml-abi.ps1') -ProjectRoot $ProjectRoot -PayloadRoot $Root
     $hostRoot = Join-Path $Root '1.7/Standalone'
     $bootstrap = Join-Path $hostRoot 'Assemblies/UniversalSqueaker.Bootstrap.dll'
     $image = Join-Path $hostRoot 'UsFramework/UniversalSqueaker.Framework.dll'

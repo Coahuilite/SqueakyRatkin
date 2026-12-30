@@ -101,13 +101,16 @@ public static class UnitTests
         Check(builtInExcludes, "five-way sync: built-in table 15 mappings without Crying/Giggling (default silence)", ref failures);
 
         bool soundDefsAbsent = true;
-        string soundDefsDir = Path.Combine(root, "1.6", "Defs", "SoundDefs");
-        foreach (string file in Directory.GetFiles(soundDefsDir, "*.xml"))
+        foreach (string folder in new[] { "Common", "1.6" })
         {
-            string text = File.ReadAllText(file);
-            if (text.IndexOf("<defName>SR_Crying</defName>", StringComparison.Ordinal) >= 0
-                || text.IndexOf("<defName>SR_Giggling</defName>", StringComparison.Ordinal) >= 0)
-                soundDefsAbsent = false;
+            string soundDefsDir = Path.Combine(root, folder, "Defs", "SoundDefs");
+            foreach (string file in Directory.EnumerateFiles(soundDefsDir, "*.xml", SearchOption.AllDirectories))
+            {
+                string text = File.ReadAllText(file);
+                if (text.IndexOf("<defName>SR_Crying</defName>", StringComparison.Ordinal) >= 0
+                    || text.IndexOf("<defName>SR_Giggling</defName>", StringComparison.Ordinal) >= 0)
+                    soundDefsAbsent = false;
+            }
         }
         Check(soundDefsAbsent, "five-way sync: no SR_Crying/SR_Giggling SoundDef XML (absence deliberate)", ref failures);
 
