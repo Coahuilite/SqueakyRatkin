@@ -6,7 +6,7 @@ Squeaky Ratkin gives NewRatkinPlus Ratkin short squeaks when you select them, se
 
 ## RimWorld 1.7
 
-Young Ratkin have distinct selection, call, social, recreation and movement sounds. Other actions share recordings across ages. See the [recording credits](1.7/AUDIO_RIGHTS.txt).
+The pack includes 52 Ogg files. Young Ratkin have distinct selection, call, social, recreation and movement sounds. Other actions share recordings across ages. See the [recording credits](Notices/AUDIO_RIGHTS.txt).
 
 - **Standalone** — The bundled Universal Squeaker (US) framework plays Ratkin voices by default on a fresh install. In Mod options, open **Squeaky Ratkin** and clear **Enable Ratkin voices** to turn it off.
 - **With Universal Squeaker** — With US enabled, SR loads only the voice pack. Assign Squeaky Ratkin to Ratkin in US and make sure playback is enabled. Removing US and restarting restores your standalone preference.
@@ -14,12 +14,12 @@ Young Ratkin have distinct selection, call, social, recreation and movement soun
 
 ## RimWorld 1.6
 
-The frozen 0.3.4 runtime retains its settings, diagnostics and VoicePack support. The [example template](Extras/SqueakyRatkinExampleVoices/README.md) and [legacy author guide](.github/skills/squeaky-voicepack-authoring/SKILL.md) apply only to this version.
+The 0.3.4 runtime retains its settings, diagnostics and [third-party VoicePack support](.github/skills/squeaky-voicepack-authoring/SKILL.md). Its 15 built-in actions use 45 level-matched clips, including four additional wounded sounds. All ages share the same sounds on 1.6. The recreation Easter egg is exclusive to 1.7.
 
 ## Installation and development
 
-Install the packaged `SqueakyRatkin` folder in `RimWorld/Mods/` or subscribe through the Workshop. Source checkouts need packaging to populate the audio folders.
+Install the packaged `SqueakyRatkin` folder in `RimWorld/Mods/` or subscribe through the Workshop. Both channels use the same release folder. Build a package before testing a source checkout.
 
-SR 1.0.0 embeds Framework 0.8.7 from [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6). Run `pwsh scripts/verify-local.ps1 -PackDev` to prepare the framework, run the checks and build a local package in `dist/dev/SqueakyRatkin/`. See [build and offline instructions](CONTRIBUTING.md#local-test-package--本地测试包) and [validation status](docs/maintenance-status-zh.md).
+SR 1.0.1 builds with the Universal Squeaker v0.8.7 candidate SDK and Framework 0.8.7. Import the pinned framework ZIP first, then run `pwsh -File scripts/verify-local.ps1 -PackDev` to run the checks and build a local package in `dist/dev/SqueakyRatkin/`. See [build and offline instructions](CONTRIBUTING.md#local-test-package--本地测试包) and [validation status](docs/maintenance-status-zh.md).
 
-Code is licensed under [MPL-2.0](LICENSE). See the [US notice](1.7/UniversalSqueaker-NOTICE.txt) and the [rights and provenance of the public-domain recordings](Extras/SqueakyRatkinExampleVoices/AUDIO_RIGHTS.txt). RimWorld assets are not redistributed.
+Code is licensed under [MPL-2.0](LICENSE). See the [US notice](Notices/UniversalSqueaker-NOTICE.txt) and the [audio rights and credits](Notices/AUDIO_RIGHTS.txt). RimWorld assets are not redistributed.

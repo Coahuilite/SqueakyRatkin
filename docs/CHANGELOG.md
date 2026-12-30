@@ -2,6 +2,12 @@
 
 Keep Unreleased first and preserve the existing published entries, newest first. Replace the Unreleased heading with the actual UTC+8 release time when publishing and keep both languages synchronized. Later Workshop updates are not an Initial Workshop Upload.
 
+## [Unreleased] Version 1.0.1
+
+- Fixed an issue that could leave the Squeaky Ratkin entry blank in Mod options on standalone RimWorld 1.7 installs.
+- RimWorld 1.6 retains the 0.3.4 runtime, settings and third-party VoicePack support. Its built-in pack now uses 45 level-matched clips, including four new wounded sounds. All ages share the same clips, with no recreation Easter egg.
+- Both game versions share one set of audio files. Age and action mappings on 1.7 are unchanged. GitHub and Steam use the same release folder. For manual upgrades, replace the entire folder and keep your settings.
+
 ## [2026-12-31 00:25 UTC+8] Version 1.0.0
 
 - On RimWorld 1.7, fresh standalone installs play Ratkin voices by default. One checkbox turns the pack on or off.
