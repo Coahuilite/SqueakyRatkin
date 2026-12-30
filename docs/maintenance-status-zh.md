@@ -2,19 +2,21 @@
 
 > [SR 1.0.x 合同](sr-1.0-zh.md)另列。本文记录版本状态、待决项和证据边界。历史取舍从 Git 追溯。长期约束见 [架构合同](project-architecture-contract.md)、[设置合同](settings-ui-product-contract-zh.md) 和 [日志协议](logging-protocol.md)。发布步骤见 [runbook](release-runbook-zh.md)。
 
-## 1.0.1 未发布
+## 1.0.1 发布准备
 
-为修复 1.7 单装时模组选项文字消失的问题，1.0.1 使用 US v0.8.7 候选包的 SDK，检查 `UsClient.Resolve` 禁止内联，保留实时写权判断。Framework 仍为 0.8.7。上游正式下载与本地候选是否同一摘要尚未核验，干净 CI 从发布地址取包前需确认。
+为修复 1.7 单装时模组选项文字消失的问题，1.0.1 已固定至公开的 [Universal Squeaker v0.8.7](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.7)（`3c25fd8`）交付的 `UniversalSqueaker.Framework.zip`（SHA-256 `8547c4d8...`），检查 `UsClient.Resolve` 禁止内联，保留实时写权判断。Framework 仍为 0.8.7，Bootstrap 1.0.0.0（`6e88a1ca...`）逐字节不变。
 
 [问题 #46](https://github.com/Coahuilite/SqueakyRatkin/issues/46) 的打包调整让两个版本共用 [Common 音频](sr-1.0-zh.md#共享音频)。1.6 C# 保持冻结，内置包使用 45 条校准录音。1.7 保留 52 个文件及原动作映射。两个渠道复用同一发行目录。
 
 <a name="待验收"></a>
 
-**1.0.1 尚未实机验收。** 以下检查针对本版变化，旧版记录仅供对照。
+### 2026-12-31 · 1.0.1 实机 UI 与双序联测
 
-- 1.7 单装时，反复打开和切换模组选项，待运行时预热后确认标题仍可见、开关可操作且重启后保留。
-- 1.7 启用官方 US 时，确认只由 US 管理分配且播放正常。抽听成年与幼年选中声。
-- 1.6 确认原设置和内置包仍可用，抽听受伤声，检查选中和娱乐的普通录音范围。
+RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065（`--audio null`）上完成 4 轮隔离实机验证（单装 1.0.1 开关/悬停/重开与完整重启读回、`US 0.8.7 + SR 1.0.1 + MK 0.1` 正序与反序加载）：
+
+- 1.7 单装下连续切换开关并反复悬停、重开与重启，ModIcon 与 `"Squeaky Ratkin"` 标题均持久清晰未丢失，设置 XML 正确落盘与读回。
+- 1.7 启用官方 US 时（正序与反序），仅由 US 承载 Bootstrap 与 Framework，SR 以纯内容交接且无重复独立设置项，US/SR/MK 均 0 告警、0 错误。
+- 本轮未覆盖扬声器有声抽听与 RimWorld 1.6 客户端实机（1.6 已通过 4 套离线 harness、挂载视图与 45 条音频门禁）。
 
 ## 1.0.0 本地候选验收
 

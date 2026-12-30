@@ -4,7 +4,7 @@
 
 ## 本地验证与单一发行包
 
-1.7 的 [工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)固定 US v0.8.7 框架 ZIP 的 SHA-256。本地和 CI 使用同一[缓存脚本](../scripts/prepare-us-framework.ps1)。1.0.1 开发使用本地候选 ZIP，[离线导入](../CONTRIBUTING.md#local-test-package--本地测试包)后可构建。干净 CI 需能从上游发布地址取得同摘要文件。NuGet 依赖可提前还原，验证与打包时加 `-NoRestore`。此参数不跳过框架检查。
+1.7 的 [工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)固定公开 [US v0.8.7](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.7) 框架 ZIP 的 SHA-256。本地和 CI 使用同一[缓存脚本](../scripts/prepare-us-framework.ps1)从上游发布地址拉取并核验（亦支持[离线导入](../CONTRIBUTING.md#local-test-package--本地测试包)）。NuGet 依赖可提前还原，验证与打包时加 `-NoRestore`。此参数不跳过框架检查。
 
 在干净的版本提交上运行以下命令。本地打包无需 tag。
 

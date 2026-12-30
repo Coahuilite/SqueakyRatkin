@@ -12,7 +12,7 @@
 
     <FrameworkUrl>https://github.com/Coahuilite/UniversalSqueaker/releases/download/v0.8.7/UniversalSqueaker.Framework.zip</FrameworkUrl>
     <FrameworkZip>../../dist/framework/v0.8.7/UniversalSqueaker.Framework.zip</FrameworkZip>
-    <FrameworkHash>10d6012c97700cd0162002d69db1d6f40bb2df8532b5da828f1ca146d49cb921</FrameworkHash>
+    <FrameworkHash>8547c4d8c0e90c67d92d6c62d24f010501237bd236ee71b52ae9ca6dd7671343</FrameworkHash>
     <UsExtract>$(BaseIntermediateOutputPath)us/$(FrameworkHash)</UsExtract>
     <UsPayload>$(UsExtract)/UniversalSqueaker.Framework</UsPayload>
     <UsImage>$(UsPayload)/1.7/UsFramework/UniversalSqueaker.Framework.dll</UsImage>
