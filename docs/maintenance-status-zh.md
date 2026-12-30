@@ -4,61 +4,26 @@
 
 ## 1.0.0 本地候选
 
-### 2026-12-29 · Bootstrap 协议 1
+RimWorld 1.7 的[独立宿主](sr-1.0-zh.md#接入边界)采用 [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6)（`814ee1f`）正式交付的 Framework 0.8.7、Bootstrap 1.0.0.0（协议 1）和薄 SDK。独立宿主要求 Framework `[0.8.7, 1.0.0)`。启用官方 US 时，SR 只提供语音内容。1.6 沿用冻结的 0.3.4 实现和录音。
 
-1.7 采用 `a8172d2` 的[接入方式](sr-1.0-zh.md#接入边界)。US 开发分支固定在 [88497eb](https://github.com/Coahuilite/UniversalSqueaker/tree/88497eb7fd013489b44ea0b0560ae3f5ee616a58)，官方产品 0.8.6，Framework 0.8.7。**仅限开发验证**。正式发布仍需上游正式签名包、渠道复核与维护者授权。旧版 1.6 实现和录音未改。
+### 待验收
 
-RW Harness M2 Alpha，RimWorld 1.7.5041 rev1065。基线为 Harmony、Core、HAR 和 NewRatkinPlus，无官方 DLC。分龄另启 Biotech。通过实际设置页、原版声音事件记录、宿主绑定与配置回读核实以下结果。
+当前候选尚未实机验证。待 MK 同步封包后，在 RimWorld 1.7 中只验以下两组。均启用 Harmony、Core、HAR 和 NewRatkinPlus。
 
-| 场景 | 实测结果 |
+| 组合 | 验收目标 |
 | --- | --- |
-| 独立新装，再读已有地图 | 不进设置即可触发成年 Select，征召与解征召也有对应事件。关闭后选中只剩原版事件，重启仍关。独立配置只保存 `enabled`，默认值可以省略 |
-| 从 `9984362` 整包升级 | 旧版关掉的开关在新宿主中保持关闭，重新勾选后恢复 Select。旧内核另存的配置文件摘要未变 |
-| 官方 US 0.8.6 与 SR 换序 | SR 只进官方域，未提供第二份 Bootstrap。初始未分配，经 US 分配后可见 15 个相关动作，选中记录为 `Dispatched`。换序后分配保留，成年和幼年 Select、幼年 Move 及 Draft 可派发。移除 US 后 SR 仍保持此前独立关闭的状态 |
-| 已发布的官方 US 0.8.2 与 SR 换序 | 新配置需手动分配。只有官方宿主接入，分配后可触发成年与幼年 Select。此组单独保留官方配置，未测试官方配置降级迁移 |
-| Worker 0.8.5 候选与 SR 换序 | 两种顺序均选中 SR 的 0.8.7，两域就绪。关闭 SR 后鼠族静默，人类仍触发 Worker。再启官方 US 0.8.6 时由官方携带框架，Worker 仍独立 |
-| Companion 限制版本为 `[0.8.3, 0.8.4)`，与 SR 换序 | 两种顺序均选中 Companion 的 0.8.3，两域就绪。SR 关闭、重启、再次开启与选中事件一致 |
-| 主菜单切换语言与卸载 | 英语切简中后，独立设置与派发可用。移除 SR 后可读回使用期间另存的地图并再次保存。缺少鼠族本体时 US 给出 `SubjectNotFound`，Worker 仍就绪 |
+| 单装 SR 1.0.0 自治 | 无官方 DLC，新装不进设置即可听到鼠族 Select。关闭唯一开关后静默，重启仍关闭，再启用后恢复发声。可在已有地图加装，卸载后能读回并另存 |
+| US v0.8.6 + SR 1.0.0 + MK 0.1 联合 | SR 无独立入口，不再提供第二份 Bootstrap。由 US 分配和取消鼠族语音，确认无重复发声、MK 仍正常工作。移除 US 并重启后，SR 恢复先前的独立选择 |
 
-[US #11](https://github.com/Coahuilite/UniversalSqueaker/issues/11) 所述的跨批次问题在上述同代宿主中没有复现。旧三件套与新 Bootstrap 混载仍在支持范围外。上游[自治宿主往返用例](https://github.com/Coahuilite/UniversalSqueaker/blob/88497eb7fd013489b44ea0b0560ae3f5ee616a58/docs/development/specification/p0-delta.md#自治-sr-卸载与装回-us)要求同装官方 US 时仍由 SR 写入扩展配置。SR 此时只提供内容，也不保存扩展配置，不能用本轮结果证明该用例。
+分别记录实际听感和事件证据。SR 1.0.0 尚未发布，也未进行工坊预览或线上渠道核验。
 
-本轮使用空音频设备，仅验证事件。没有逐条复听或复测全部动作。带鼠族本体时，基线已有 3 条依赖补丁错误。切换语言后读档出现身体和头部贴图缺失，去掉 SR 与 US 也有同类错误。未据此判定根因。
+### 历史实测边界
 
-干净检出曾模拟获取失败，再从公开提交重新构建。开发包通过 `verify-local -PackDev` 和指定 dev 渠道的元数据复核。去掉条件挂载、换入不同的 Bootstrap 或改动签名候选都会被打包检查拒绝。Steam 和 GitHub 正式打包均拒绝开发签名。
+此前的实测记录（见 `git show 08b1787:docs/maintenance-status-zh.md`）限于当时的开发包。RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065 中观察到独立开关跨重启保留、官方 US 换序时只加载 SR 内容、移除 US 后恢复原开关，以及卸载 SR 后可以继续读档。其他宿主的选举结果仅适用于当时的版本范围，不覆盖本次 MK 联合验收。
 
-### 旧宿主记录 · 官方 US 与随包框架冲突
+旧宿主曾出现 `OfficialPairRejected`、`DiscoveryBuildConflict` 和 `ManagementUnavailable`。在程序集发现前通过条件挂载排除 SR 独立宿主后，原组合的这些错误消失。对照环境另有 Harmony 和 NewRatkinPlus 补丁报错。切换语言后出现的贴图缺失在去掉 SR 与 US 后仍可见，根因未确认。
 
-在 RimWorld 1.7.5041 rev1065 的隔离环境中，先加载官方 US 0.8.1 再加载 `a52b428` 的 SR，复现 `OfficialPairRejected`、`DiscoveryBuildConflict`（SR 的 `UniversalSqueaker.Authoring.dll`）及 `ManagementUnavailable`。原始报告未确定官方 US 版本。框架发现时就会校验程序集，等到 SR 查询管理权已来不及。当时按[接入合同](sr-1.0-zh.md#接入边界)在加载程序集前排除 SR 的嵌入宿主。
-
-- 保持 US 0.8.1 和其余模组不变，仅替换 SR 开发包后，三条报错消失。设置只显示 US，已有鼠族分配仍有效，选中成年鼠族记录到 SR 的 Select。
-- 官方 US 0.8.2 在 SR 之前和之后加载均只显示 US 设置，均记录到成年 Select。SR 在前且启用 Biotech 时还记录到 Juvenile_Select。
-- 移除 US、无 DLC 时，SR 唯一的开关恢复勾选，成年 Select 正常派发。空音频输出只验证事件。下述 HarmonyMod 和 NewRatkinPlus 基线错误仍在。该轮未验证其他嵌入宿主之间的兼容性。
-
-### 分龄录音
-
-维护者已审听通过。`a2d2738` 的 [1.7 分配](sr-1.0-zh.md#动作分配)使用 52 条录音，1.6 保留原模板。对 1.7 Ogg Vorbis 解码后测得最高真峰值 −2.2 dBTP，与各动作目标的最大瞬时响度偏差为 0.4 LU。试听工作文件未随包分发。
-
-- RimWorld 1.7.5041 rev1065 中，独立模式无 DLC 可触发成年 Select。开启 Biotech 后，原版声音记录分别显示成年 Select、幼年 Juvenile_Select、幼年 Juvenile_Move、共用 Draft 与 Wounded。
-- 先加载官方 US 0.8.2 再加载 SR 时，设置入口仅显示 US，先前的鼠族分配仍有效，成年与儿童的选中事件分别命中对应录音组。
-- 核对的是游戏声音事件。未逐条验证组内随机录音、婴幼儿阶段、呼叫、社交、娱乐和彩蛋，未在真实音频设备上复听。下述依赖报错仍可观察到。
-
-### 分龄前的宿主验证
-
-1.7 实现见 [接入合同](sr-1.0-zh.md)。在 RW Harness 的 RimWorld 1.7.5041 rev1065 私有环境，以 Core、Harmony、HAR、NewRatkinPlus 为基线，无官方 DLC。首次单装使用开发包，重启后使用 `84280de` 暂存包。两者使用相同的 1.7 实现 `d5ffad5`。证据取自原版声音事件记录、模组选项、各自的包分配和实际存读档。
-
-| 操作 | 观察 |
-| --- | --- |
-| 在未安装 SR 的地图存档上加装，首启未打开设置 | 内核已为鼠族分配 SR。选中和征召分别记录到 SR 的 Select 和 Draft 单次声音事件 |
-| 关闭单装开关并重启 | 开关值为 false，内核分配为空。选中同一鼠族只有原版选择声音 |
-| 后加载官方 US v0.8.2 | SR 设置入口消失。US 中识别到鼠族包，初始未分配。通过 US 分配后记录到 SR 的 Select，独立开关仍为 false |
-| 移除 US 后重启 | SR 开关重新出现，保持关闭。重新开启后记录到 SR 的 Select |
-| 卸载 SR | 原版提示模组列表变化，确认继续后能进入安装期间保存的地图并另存。未出现额外的读档错误 |
-
-实机边界如下。
-
-- Harness 使用空音频输出，只核实到游戏派发事件。实际听感、响度、其余动作和其他组合仍未验证。该轮验证发生在分龄录音接入之前。
-- 对照环境已有 HarmonyMod 与 Harness 内置 0Harmony 2.4.2 的 `MethodBodyPatching` 类型加载错误，以及 NewRatkinPlus 的帝国商队补丁报错。征召时另见同一 Harmony 类型错误。实测可继续，不能据此宣称启动无错误。未改动依赖或 US。
-- 1.6 源码、素材和旧合同冻结，沿用既有自动检查。未对本候选进行 1.6 实机试玩。发布和工坊预览尚未进行。
+维护者已审听通过 [1.7 分龄录音](sr-1.0-zh.md#动作分配)。52 条 Ogg Vorbis 解码后的最高真峰值为 −2.2 dBTP，与各动作目标的最大瞬时响度偏差为 0.4 LU。此前实机使用空音频设备，仅观察到声音事件，包括成年和幼年 Select、幼年 Move、共用 Draft 与 Wounded。未逐条验证随机录音或全部动作，无法据此判断实际游戏听感。
 
 ## 已发布版本与渠道
 
@@ -104,7 +69,7 @@ RW Harness M2 Alpha，RimWorld 1.7.5041 rev1065。基线为 Harmony、Core、HAR
 
 ## 迁移与退役
 
-SR 1.0.0 的目标见 [RimWorld 1.7 设计](sr-1.0-zh.md)。保留产品身份，冻结 1.6。1.7 使用 US 公开嵌入方式，官方 US 可选。旧版独立发声、作者 ABI、设置与日志约束限于旧实现。本地验收结果见上文。
+SR 1.0.0 的目标见 [RimWorld 1.7 设计](sr-1.0-zh.md)。保留产品身份，冻结 1.6。1.7 使用 US 公开嵌入方式，官方 US 可选。旧版独立发声、作者 ABI、设置与日志约束限于旧实现。当前候选的验收计划和历史实测边界见上文。
 
 已核实的旧版本事实限于 1.6：comp 不进存档、缺依赖显示模组列表警告、重复 packageId 被忽略、重复 defName 会影响 PackKey。Kiiro 实验线已删除，未经作者许可不得发布或宣传其兼容内容。
 

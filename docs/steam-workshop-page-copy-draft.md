@@ -41,7 +41,7 @@
 
 单装时，新装默认有声。打开模组选项里的「鼠辈啁啾」，就能用「启用鼠族语音」开关控制声音。
 
-装有 Universal Squeaker 时，请在它的语音包页面为鼠族分配 Squeaky Ratkin。鼠辈啁啾会隐藏自己的设置入口。移除 Universal Squeaker 并重启后，单装时的选择会恢复。
+启用 Universal Squeaker 时，请在它的语音包页面为鼠族分配 Squeaky Ratkin。鼠辈啁啾会隐藏自己的设置入口。移除 Universal Squeaker 并重启后，单装时的选择会恢复。
 
 [h2]兼容性[/h2]
 适用于 NewRatkinPlus，无需官方 DLC。依赖见本页 Steam 依赖栏。RimWorld 1.6 保留原有设置和第三方 VoicePack 支持。1.7 不读取旧设置或旧版第三方包。
@@ -49,7 +49,7 @@
 [h2]下载、指南与反馈[/h2]
 [list]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/releases]GitHub Releases[/url]
-[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/88497eb7fd013489b44ea0b0560ae3f5ee616a58/docs/voice-packs-zh.md]1.7 US 语音包作者指南（中文）[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.6/docs/voice-packs-zh.md]1.7 US 语音包作者指南（中文）[/url]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/issues]GitHub Issues：问题反馈[/url]
 [/list]
 
@@ -90,7 +90,7 @@ Young Ratkin have their own selection, call, social, recreation and movement sou
 
 Ratkin voices are on by default for new standalone installs. Open Squeaky Ratkin in Mod options and toggle Enable Ratkin voices to change this.
 
-If you use Universal Squeaker, assign Squeaky Ratkin to Ratkin on its Voice packs page. The separate Squeaky Ratkin settings entry disappears. Removing Universal Squeaker and restarting restores your standalone choice.
+If you enable Universal Squeaker, assign Squeaky Ratkin to Ratkin on its Voice packs page. The separate Squeaky Ratkin settings entry disappears. Removing Universal Squeaker and restarting restores your standalone choice.
 
 [h2]Compatibility[/h2]
 Made for NewRatkinPlus. All official DLC are optional. See the Steam dependency panel for requirements. RimWorld 1.6 retains the original settings and third-party VoicePack support. RimWorld 1.7 ignores legacy settings and packs.
@@ -98,7 +98,7 @@ Made for NewRatkinPlus. All official DLC are optional. See the Steam dependency 
 [h2]Downloads, guide, and feedback[/h2]
 [list]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/releases]GitHub Releases[/url]
-[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/88497eb7fd013489b44ea0b0560ae3f5ee616a58/docs/voice-packs-zh.md]1.7 US Voice Pack Guide (Chinese)[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.6/docs/voice-packs-zh.md]1.7 US Voice Pack Guide (Chinese)[/url]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/issues]GitHub Issues[/url]
 [/list]
 
@@ -112,4 +112,4 @@ Third-party VoicePack authors should state appropriate licenses for their audio,
 
 ## 文案状态
 
-待维护者审阅和预览。按 Unicode 码点统计，LF 换行，去掉代码围栏和尾换行，中文正文 1392 字符，英文正文 2880 字符。
+待维护者审阅和预览。按 Unicode 码点统计，LF 换行，去掉代码围栏和尾换行，中文正文 1358 字符，英文正文 2849 字符。
