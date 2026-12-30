@@ -2,7 +2,7 @@
 
 Keep Unreleased first and preserve the existing published entries, newest first. Replace the Unreleased heading with the actual UTC+8 release time when publishing and keep both languages synchronized. Later Workshop updates are not an Initial Workshop Upload.
 
-## [Unreleased] Version 1.0.0
+## [2026-12-31 00:25 UTC+8] Version 1.0.0
 
 - On RimWorld 1.7, fresh standalone installs play Ratkin voices by default. One checkbox turns the pack on or off.
 - When Universal Squeaker is enabled, SR loads only the voice pack so its bundled framework cannot conflict with US. Manage assignments in US. Removing US restores the standalone preference on restart.

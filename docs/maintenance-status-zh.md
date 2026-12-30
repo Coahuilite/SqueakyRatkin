@@ -6,16 +6,20 @@
 
 RimWorld 1.7 的[独立宿主](sr-1.0-zh.md#接入边界)采用 [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6)（`814ee1f`）正式交付的 Framework 0.8.7、Bootstrap 1.0.0.0（协议 1）和薄 SDK。独立宿主要求 Framework `[0.8.7, 1.0.0)`。启用官方 US 时，SR 只提供语音内容。1.6 沿用冻结的 0.3.4 实现和录音。
 
-### 待验收
+<a name="待验收"></a>
 
-当前候选尚未实机验证。待 MK 同步封包后，在 RimWorld 1.7 中只验以下两组。均启用 Harmony、Core、HAR 和 NewRatkinPlus。
+### 2026-12-30 · 双轮隔离冷启动
 
-| 组合 | 验收目标 |
+RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065 上对 SR 1.0.0（`377a7fa`）进行两轮隔离冷启动。两轮均启用 Harmony、Core、HAR、Ancot Library、NewRatkinPlus 和 Kiiro Race，均返回 `exitCode=0`、`stderr=0`。使用 `--audio null`，仅核对启动、组件挂载与运行域状态。
+
+| 组合 | 实测结果 |
 | --- | --- |
-| 单装 SR 1.0.0 自治 | 无官方 DLC，新装不进设置即可听到鼠族 Select。关闭唯一开关后静默，重启仍关闭，再启用后恢复发声。可在已有地图加装，卸载后能读回并另存 |
-| US v0.8.6 + SR 1.0.0 + MK 0.1 联合 | SR 无独立入口，不再提供第二份 Bootstrap。由 US 分配和取消鼠族语音，确认无重复发声、MK 仍正常工作。移除 US 并重启后，SR 恢复先前的独立选择 |
+| 单装 SR 1.0.0，无官方 US | `SqueakyRatkinModStandalone` 独立引导 Bootstrap 1.0.0.0（SHA-256 前缀 `6e88a1ca`）与 Framework 0.8.7（`5e812bbc`，`range=[0.8.7,1.0.0)`）。`Ratkin` 自动挂载语音组件，独立域 `coahuilite.squeakyratkin` 为 `ready=True`。SR 和 US 均无警告或错误。仅见 NewRatkinPlus 因缺少 Royalty DLC 产生的 3 条既有补丁错误。 |
+| US v0.8.6 + SR 1.0.0 + MK 0.1 | 仅官方 US 载入 Bootstrap 与 Framework 0.8.7。SR 按 `LoadFolders.xml` 仅加载内容，未挂载独立宿主或第二份 Bootstrap。`Ratkin` 和 `Kiiro_Race` 均自动挂载语音组件。官方域 `coahuilite.universalsqueaker` 为 `ready=True`，成员包含 `coahuilite.squeakyratkin`、`coahuilite.universalsqueaker` 和 `saryaki.meowingkiiro`。US、SR、MK 均无新增警告或错误。 |
 
-分别记录实际听感和事件证据。SR 1.0.0 尚未发布，也未进行工坊预览或线上渠道核验。
+### 2026-12-30 至 2026-12-31 · 维护者有声试听
+
+维护者使用 US v0.8.6、SR 1.0.0 和 MK 0.1 三件套候选包，通过真实音频输出确认 **SR 1.0.0 发声正常**，已批准进入 `v1.0.0` 发布流程。结论限于实际试听的场景，尚无全部 15 个动作逐项触发或所有 DLC 组合的验证记录。GitHub 与 Steam 的发布结果待核验。
 
 ### 历史实测边界
 
