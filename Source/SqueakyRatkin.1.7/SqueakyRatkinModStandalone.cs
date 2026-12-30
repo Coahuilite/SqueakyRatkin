@@ -7,14 +7,14 @@ using Verse;
 
 namespace SqueakyRatkin;
 
-public sealed class RatkinVoiceMod : Mod
+public sealed class SqueakyRatkinModStandalone : Mod
 {
     private const string VoiceDef = "SR_OfficialExample_Race";
     private readonly UsClient client;
-    private readonly RatkinVoiceSettings? settings;
+    private readonly SqueakyRatkinSettingsStandalone? settings;
     private UsPack? voice;
 
-    public RatkinVoiceMod(ModContentPack content) : base(content)
+    public SqueakyRatkinModStandalone(ModContentPack content) : base(content)
     {
         client = new UsClient(UsHost.Attach(content));
         if (!client.Accepted)
@@ -23,7 +23,7 @@ public sealed class RatkinVoiceMod : Mod
             return;
         }
 
-        settings = GetSettings<RatkinVoiceSettings>();
+        settings = GetSettings<SqueakyRatkinSettingsStandalone>();
         client.OnCatalog(Configure);
     }
 
@@ -71,7 +71,7 @@ public sealed class RatkinVoiceMod : Mod
     }
 }
 
-public sealed class RatkinVoiceSettings : ModSettings
+public sealed class SqueakyRatkinSettingsStandalone : ModSettings
 {
     public bool Enabled = true;
 

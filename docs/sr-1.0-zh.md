@@ -18,7 +18,7 @@ SR 是 Universal Squeaker（US）的语音内容包。保留 `coahuilite.squeaky
 
 [1.7 工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)提供 SR 产品版本。嵌入包取自 [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6)（`814ee1f`），包含 Framework 0.8.7、Bootstrap 1.0.0.0（协议 1）和配套源码 SDK。构建时按固定 SHA-256 校验 ZIP，再按清单核对 Framework 镜像。详见[接入指南](https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.6/docs/framework-sdk-zh.md)和[构建说明](../CONTRIBUTING.md#local-test-package--本地测试包)。
 
-[独立入口](../Source/SqueakyRatkin.1.7/RatkinVoiceMod.cs)沿用 `RatkinVoiceMod`、`RatkinVoiceSettings` 及原来的设置路径。原生 `ModSettings` 只保存 `enabled`。键缺省时视为开启，首次启动无需写文件。仅在允许编辑且 `Scribe.mode == LoadSaveMode.Inactive` 时写盘。SR 不读写 US 产品配置，不导入旧内核分配。启用官方 US 后，由 US 自行保存分配，SR 不读写独立开关。
+1.7 独立宿主 [`SqueakyRatkinModStandalone`](../Source/SqueakyRatkin.1.7/SqueakyRatkinModStandalone.cs) 通过原生 `ModSettings` 读写 `SqueakyRatkinSettingsStandalone`。设置文件与 1.6 分开，不迁移早期开发包的开关。只保存 `enabled`，缺省时开启，首次启动无需写文件。仅在允许编辑且 `Scribe.mode == LoadSaveMode.Inactive` 时写盘。SR 不读写 US 产品配置，不导入旧内核分配。启用官方 US 后，由 US 自行保存分配，SR 不读写独立开关。
 
 [鼠族语音声明](../1.7/Content/Defs/RatkinVoice.xml)使用 US 语音包格式。1.6 继续从旧模板生成打包镜像。1.7 仅从 [Audio/1.7](../Audio/1.7/) 装配通过审听的 Ogg Vorbis，选段来源见[随包权利说明](../1.7/AUDIO_RIGHTS.txt)。
 
@@ -41,7 +41,7 @@ US 根据游戏提供的年龄选择变体。幼年涵盖 `Baby`、`Toddler` 和
 
 ## 接入边界
 
-- [LoadFolders.xml](../LoadFolders.xml) 始终挂载 `1.7/Content`。仅当 `coahuilite.universalsqueaker` 未启用时才挂载 `1.7/Standalone`。纯内容路径没有 C# 入口、引导器、候选、需求或委托。官方 US 即使未能启动，SR 也不另起服务。保留 US v0.8.2 能读的 XML 语法，不依赖新字段。
+- [LoadFolders.xml](../LoadFolders.xml) 始终挂载 `1.7/Content`。仅当 `coahuilite.universalsqueaker` 未启用时才挂载 `1.7/Standalone`。纯内容路径没有 C# 入口、引导器、候选、需求或委托。官方 US 即使未能启动，SR 也不另起服务。
 - 独立运行时，SR 对 US 的静态引用仅有 `UniversalSqueaker.Bootstrap.dll`。`UsClient.cs`、`Configuration.cs`、`Observations.cs` 编入 `SqueakyRatkin.dll`。`UsFramework/Manifest.xml` 原样保留上游 `Candidate`，加入 SR 的 `Requirement`。Framework 采用首个公开的薄 SDK 基线，兼容范围为 `[0.8.7, 1.0.0)`。Bootstrap 按各宿主的需求选举，SR 不要求自己的候选胜出。
 - 构造时直接调用 `UsHost.Attach(content)`，获准后立即订阅 `UsClient.OnCatalog`。按规范包 ID 和 `SR_OfficialExample_Race` 找到目录项。使用目录提供的目标地址和包键发布第一份 `UsSnapshot`，之后才能检查 `Ready`。不依赖加载队列次数，不轮询，不注册 Harmony 补丁。
 - 开关只改本域的鼠族分配，开启时选择该键，关闭时提交空键列表。`Publish` 内部验证并应用快照，成功才改变偏好。失败保留原值。就绪且有写权时才允许操作。SR 没有接管第三方委托包的管理界面。
