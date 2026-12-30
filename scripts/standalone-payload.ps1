@@ -1,21 +1,36 @@
-# Read the Bootstrap's channel without loading a mod assembly into PowerShell.
-function Get-SrBootstrapChannel([string]$Path) {
+function Get-SrFrameworkSource([string]$ProjectRoot) {
+    $dir = [IO.Path]::GetFullPath((Join-Path $ProjectRoot 'Source/SqueakyRatkin.1.7'))
+    $project = [xml](Get-Content -Raw -LiteralPath (Join-Path $dir 'SqueakyRatkin.csproj'))
+    $properties = $project.Project.PropertyGroup
+    [pscustomobject]@{
+        Path = [IO.Path]::GetFullPath($properties.FrameworkZip, $dir)
+        Sha256 = $properties.FrameworkHash
+        Url = $properties.FrameworkUrl
+    }
+}
+
+function Assert-SrAssembly([string]$Path) {
     $stream = [IO.File]::OpenRead($Path)
     try {
         $pe = [Reflection.PortableExecutable.PEReader]::new($stream)
-        $md = [Reflection.Metadata.PEReaderExtensions]::GetMetadataReader($pe)
-        foreach ($handle in $md.GetAssemblyDefinition().GetCustomAttributes()) {
-            $attribute = $md.GetCustomAttribute($handle)
-            if ($attribute.Constructor.Kind -ne 'MemberReference') { continue }
-            $type = $md.GetMemberReference([Reflection.Metadata.MemberReferenceHandle]$attribute.Constructor).Parent
-            if ($type.Kind -ne 'TypeReference' -or
-                $md.GetString($md.GetTypeReference([Reflection.Metadata.TypeReferenceHandle]$type).Name) -cne 'AssemblyMetadataAttribute') { continue }
-            $reader = $md.GetBlobReader($attribute.Value)
-            if ($reader.ReadUInt16() -eq 1 -and $reader.ReadSerializedString() -ceq 'US.TrustChannel') {
-                return $reader.ReadSerializedString()
+        foreach ($entry in $pe.ReadDebugDirectory()) {
+            if ($entry.Type -in 'CodeView', 'EmbeddedPortablePdb', 'PdbChecksum') {
+                throw "Unexpected PDB data in $(Split-Path -Leaf $Path)."
             }
         }
-        throw 'Missing US.TrustChannel on the Bootstrap assembly.'
+        $md = [Reflection.Metadata.PEReaderExtensions]::GetMetadataReader($pe)
+        $assembly = $md.GetAssemblyDefinition()
+        $name = $md.GetString($assembly.Name)
+        if ($name -cne [IO.Path]::GetFileNameWithoutExtension($Path)) { throw "Unexpected assembly: $name" }
+        if ($name -eq 'UniversalSqueaker.Bootstrap' -and $assembly.Version -ne [version]'1.0.0.0') {
+            throw 'Expected Bootstrap 1.0.0.0.'
+        }
+        foreach ($handle in $md.TypeDefinitions) {
+            $type = $md.GetString($md.GetTypeDefinition($handle).Name)
+            if ($type -cin 'EmbeddedDocument', 'EmbeddedSettings', 'UsAtomicConfigFile', 'UsConfigFormat') {
+                throw "Retired SDK type in $name : $type"
+            }
+        }
     }
     finally {
         if ($null -ne $pe) { $pe.Dispose() }
@@ -23,7 +38,7 @@ function Get-SrBootstrapChannel([string]$Path) {
     }
 }
 
-function Assert-SrStandalone([string]$Root, [string]$Flavor, [string]$Project) {
+function Assert-SrStandalone([string]$Root, [string]$ProjectRoot = $Root) {
     $folders = [xml](Get-Content -LiteralPath (Join-Path $Root 'LoadFolders.xml') -Raw)
     $mounts = $folders.SelectSingleNode('/loadFolders/v1.7[count(li)=3]')
     if (!$mounts -or !$mounts.SelectSingleNode('li[.="1.7/Content" and not(@*)]') -or
@@ -34,28 +49,21 @@ function Assert-SrStandalone([string]$Root, [string]$Flavor, [string]$Project) {
     $hostRoot = Join-Path $Root '1.7/Standalone'
     $bootstrap = Join-Path $hostRoot 'Assemblies/UniversalSqueaker.Bootstrap.dll'
     $image = Join-Path $hostRoot 'UsFramework/UniversalSqueaker.Framework.dll'
-    $manifest = [xml](Get-Content -LiteralPath (Join-Path $hostRoot 'UsFramework/Manifest.xml') -Raw)
-    $requirement = $manifest.SelectSingleNode('/UsFramework[count(*)=2]/Requirement[@packageId="coahuilite.squeakyratkin" and @target="RimWorld17" and @protocol="1"]')
-    $candidate = $manifest.SelectSingleNode('/UsFramework/Candidate[@target="RimWorld17" and @protocol="1" and @signature and @keyId]')
-    if (!$requirement -or !$candidate -or [version]$candidate.version -lt [version]$requirement.min -or
-        [version]$candidate.version -ge [version]$requirement.maxExclusive -or
-        (Get-FileHash -LiteralPath $image -Algorithm SHA256).Hash -ne $candidate.sha256) {
+    $text = Get-Content -LiteralPath (Join-Path $hostRoot 'UsFramework/Manifest.xml') -Raw
+    $manifest = [xml]$text
+    $requirement = $manifest.SelectSingleNode('/UsFramework[count(*)=2]/Requirement[
+        @packageId="coahuilite.squeakyratkin" and @target="RimWorld17" and @protocol="1" and
+        @min="0.8.7" and @maxExclusive="1.0.0" and count(@*)=5 and not(node())]')
+    $candidate = $manifest.SelectSingleNode('/UsFramework/Candidate[@target="RimWorld17" and @protocol="1" and @version="0.8.7"]')
+    if (!$requirement -or !$candidate -or (Get-FileHash -LiteralPath $image -Algorithm SHA256).Hash -ne $candidate.sha256) {
         throw 'Missing or incompatible SR requirement, candidate or Framework image.'
     }
-    $channel = Get-SrBootstrapChannel $bootstrap
-    if ($channel -cnotin 'development', 'release' -or
-        ($Flavor -ne 'dev' -and ($channel -cne 'release' -or $env:SR_US_DEV_ZIP))) {
-        throw "Cannot stage $Flavor with a $channel US Bootstrap. Use a release-signed US delivery."
+
+    $source = Get-SrFrameworkSource $ProjectRoot
+    if ((Get-FileHash -LiteralPath $source.Path -Algorithm SHA256).Hash -ne $source.Sha256) {
+        throw 'US framework archive SHA-256 mismatch.'
     }
-    # Use the same trusted delivery as the build. A matching image digest alone cannot
-    # detect a swapped Bootstrap or a candidate signed for another trust channel.
-    $properties = dotnet msbuild $Project -getProperty:FrameworkZip,FrameworkHash | ConvertFrom-Json
-    if ($LASTEXITCODE -ne 0) { throw 'Failed to resolve the US delivery.' }
-    $zip = [IO.Path]::GetFullPath($properties.Properties.FrameworkZip, (Split-Path -Parent $Project))
-    if ((Get-FileHash -LiteralPath $zip).Hash -ne $properties.Properties.FrameworkHash) {
-        throw 'US archive SHA256 does not match the selected delivery.'
-    }
-    $archive = [IO.Compression.ZipFile]::OpenRead($zip)
+    $archive = [IO.Compression.ZipFile]::OpenRead($source.Path)
     try {
         $prefix = 'UniversalSqueaker.Framework'
         $files = @{
@@ -69,14 +77,21 @@ function Assert-SrStandalone([string]$Root, [string]$Flavor, [string]$Project) {
             finally { $stream.Dispose() }
             if ((Get-FileHash -LiteralPath $files[$file]).Hash -ne $hash) { throw "Unexpected US file: $file" }
         }
-        $original = [xml]::new()
-        $stream = $archive.GetEntry("$prefix/1.7/UsFramework/Manifest.xml").Open()
-        try { $original.Load($stream) }
-        finally { $stream.Dispose() }
-        if ($original.SelectSingleNode('/UsFramework[count(*)=1]/Candidate').OuterXml -cne $candidate.OuterXml) {
-            throw 'The signed US candidate differs from the selected delivery.'
+        $reader = [IO.StreamReader]::new($archive.GetEntry("$prefix/1.7/UsFramework/Manifest.xml").Open())
+        try { $original = $reader.ReadToEnd() }
+        finally { $reader.Dispose() }
+        $pattern = '<Candidate\b[^>]+/>'
+        $candidates = [regex]::Matches($text, $pattern)
+        if ($candidates.Count -ne 1 -or $candidates[0].Value -cne [regex]::Match($original, $pattern).Value -or
+            ([xml]$original).UsFramework.Candidate.OuterXml -cne $candidate.OuterXml) {
+            throw 'US candidate differs from the release archive.'
         }
     }
     finally { $archive.Dispose() }
-    Write-Host "[standalone] Framework $($candidate.version), Bootstrap $channel"
+
+    Assert-SrAssembly (Join-Path $Root '1.6/Assemblies/SqueakyRatkin.dll')
+    Assert-SrAssembly (Join-Path $hostRoot 'Assemblies/SqueakyRatkin.dll')
+    Assert-SrAssembly $bootstrap
+    Assert-SrAssembly $image
+    Write-Host "[standalone] Verified Bootstrap 1.0.0.0 and Framework $($candidate.version)."
 }

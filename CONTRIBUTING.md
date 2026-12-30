@@ -33,19 +33,25 @@ The Example clips are public-domain material: the project and its contributors c
 
 ## Local test package / 本地测试包
 
-Use PowerShell 7, Git, Node.js 20+ and the .NET 10 SDK. SR currently targets the development [US 0.8.6 SDK delivery](https://github.com/Coahuilite/UniversalSqueaker/blob/88497eb7fd013489b44ea0b0560ae3f5ee616a58/docs/framework-sdk-zh.md) with Bootstrap protocol 1 and Framework 0.8.7. On a fresh checkout, run these commands in one PowerShell session.
+Use PowerShell 7, Git and the .NET 10 SDK. Run the following command from the repository root.
 
 ```powershell
-./scripts/use-us-dev.ps1
-pwsh -NoProfile -File scripts/verify-local.ps1 -PackDev
+pwsh scripts/verify-local.ps1 -PackDev
 ```
 
-The first command fetches the pinned US commit into an ignored checkout and calls its own packer with the same RimWorld 1.7.5041 references as SR. You can supply an absolute local Git repository path via `-Repository`. The upstream packer creates or reuses per-user development signing keys. Keep those private. It sets no machine-wide options. The SR script selects the resulting ZIP and digest only for this session. CI follows this route. For repeated builds in that session, run `pwsh scripts/build-dev.ps1`.
+Copy `dist/dev/SqueakyRatkin/` to your test installation. For subsequent builds without the full checks, use `pwsh scripts/build-dev.ps1`.
 
-If you already have the paired development ZIPs from that commit, keep them together. Put the framework ZIP at `dist/framework/us-0.8.6-88497eb/UniversalSqueaker.Framework.zip` for the pinned local build, or set both `SR_US_DEV_ZIP` (absolute path) and `SR_US_DEV_SHA256` (trusted SHA256) for another local build. Skip the first command above. Do not use a player ZIP, a previous-generation framework or a mixture of trust channels.
+The 1.7 host embeds Framework 0.8.7 from [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6) (commit `814ee1f`). It references Bootstrap 1.0.0.0, compiles the three SDK sources into `SqueakyRatkin.dll` and adds its own protocol 1 requirement to the supplied manifest.
 
-The SDK compiles into `SqueakyRatkin.dll`. The build adds SR's requirement beside the signed candidate. Never ship development builds. Steam and GitHub packaging require a release Bootstrap. Follow the [release runbook](docs/release-runbook-zh.md) once a signed delivery is available.
+`verify-local.ps1`, `build-dev.ps1` and `build-steam.ps1` prepare the same archive as CI. They reuse a verified copy in `dist/framework/v0.8.6/UniversalSqueaker.Framework.zip` or download [UniversalSqueaker.Framework.zip](https://github.com/Coahuilite/UniversalSqueaker/releases/download/v0.8.6/UniversalSqueaker.Framework.zip). The cache script and the [1.7 project](Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj) verify the pinned SHA-256.
 
-Manually install/copy `dist/dev/SqueakyRatkin/` to test. The maintained scripts are `stage-package.ps1`, `pack-dev.ps1`, `pack-steam.ps1`, and `pack-github.ps1`; pack scripts do not compile. `<Version>` in `Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj` is the single manually maintained product version.
+For offline use, restore NuGet packages in advance. If you already have the official framework ZIP, supply its path to `-Archive`. This example reads it from the ignored `dist/` directory.
+
+```powershell
+pwsh scripts/prepare-us-framework.ps1 -Archive ./dist/UniversalSqueaker.Framework.zip
+pwsh scripts/verify-local.ps1 -NoRestore -PackDev
+```
+
+The player download `UniversalSqueaker.zip` cannot be used for embedding. The `pack-*.ps1` scripts stage existing builds. Follow the [release runbook](docs/release-runbook-zh.md) for channel-specific builds. The 1.7 project's `<Version>` is the product version.
 
 Code contributions are MPL-2.0. Use the current contracts and [maintenance status](docs/maintenance-status-zh.md) for implementation guidance. Consult release reviews for observations and Git history for earlier decisions. Follow the [project workflow](AGENTS.md) when recording changes.

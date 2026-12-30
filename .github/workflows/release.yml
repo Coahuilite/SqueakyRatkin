@@ -1,13 +1,12 @@
 name: Release
 
-# 推 v* 格式的 tag(如 v1.0.0)触发:构建 GitHub flavor → 打 zip → 发 Release。
 on:
   push:
     tags:
       - 'v*'
 
 permissions:
-  contents: write   # 创建 GitHub Release 需写权限
+  contents: write
 
 jobs:
   release:
@@ -20,8 +19,6 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          # Self-measured: every gate's local evidence was produced on SDK 10.0.204 (no global.json),
-          # so the runner reproduces that machine. Mixing majors over one obj/ fails NETSDK1047.
           dotnet-version: '10.0.x'
 
       - name: Verify release tag
@@ -73,8 +70,10 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed for project $($_.FullName) (exit $LASTEXITCODE)." }
             }
 
-      # Tag-time gates, in the same axe the maintainer's local release check uses: a red gate or a
-      # mislabelled version dies before any release asset exists.
+      - name: Prepare US framework archive
+        shell: pwsh
+        run: ./scripts/prepare-us-framework.ps1
+
       - name: Verify both game versions
         shell: pwsh
         run: ./scripts/verify-local.ps1 -NoRestore
@@ -86,9 +85,10 @@ jobs:
         run: |
           $shortSha = (git rev-parse --short=12 HEAD).Trim()
           $identity = "$env:RELEASE_TAG+$shortSha"
-          dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:SqueakyBuildFlavor=GitHub -p:IncludeSourceRevisionInInformationalVersion=false
+          dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:DebugType=None -p:DebugSymbols=false -p:SqueakyBuildFlavor=GitHub -p:IncludeSourceRevisionInInformationalVersion=false
           if ($LASTEXITCODE -ne 0) { throw 'RimWorld 1.6 build failed.' }
-          dotnet build Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj -c Release -p:InformationalVersion=$identity -p:IncludeSourceRevisionInInformationalVersion=false
+          dotnet build Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj -c Release -p:DebugType=None -p:DebugSymbols=false -p:InformationalVersion=$identity -p:IncludeSourceRevisionInInformationalVersion=false
+          if ($LASTEXITCODE -ne 0) { throw 'RimWorld 1.7 build failed.' }
 
       - name: Pack GitHub release
         shell: pwsh
@@ -108,6 +108,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: dist/github/SqueakyRatkin-${{ github.ref_name }}.zip
-          generate_release_notes: true   # GitHub keeps its automatic PR-based release notes.
+          generate_release_notes: true
           draft: false
-          prerelease: ${{ contains(github.ref_name, '-') }}   # v0.1.0-rc1 等 pre-release tag 自动标记;v0.1.0 正式不含 -
+          prerelease: ${{ contains(github.ref_name, '-') }}

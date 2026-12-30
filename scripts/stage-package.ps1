@@ -18,14 +18,17 @@ function Assert-FormalExampleAudio([string]$AudioRoot, [string]$Role) {
     if (-not (Test-Path -LiteralPath $AudioRoot -PathType Container)) { throw "$Role formal audio root is missing: $AudioRoot" }
     $files = @(Get-ChildItem -LiteralPath $AudioRoot -Recurse -File)
     if (@($files | Where-Object { $_.Extension -ne '.ogg' }).Count -ne 0) { throw "$Role formal audio root contains a non-OGG file." }
-    # OGG counts (total and per action) are reference values, not hard limits; they may change in future releases.
-    # Only structural/safety invariants are enforced here: a non-empty audio set, known action directories, and
-    # unique audio keys.
     if ($files.Count -eq 0) { throw "$Role formal audio root contains no OGG files." }
     $foundActions = @($files | ForEach-Object { (Get-RelativePath $AudioRoot $_.FullName).Split('/')[0] } | Sort-Object -Unique)
     $unknownActions = @($foundActions | Where-Object { $actions -notcontains $_ })
     if ($unknownActions.Count -ne 0) { throw "$Role contains audio under unknown action director(ies): $($unknownActions -join ', '). Allowed actions: $($actions -join ', ')." }
-    $keys = @{}; foreach ($file in $files) { $relative = Get-RelativePath $AudioRoot $file.FullName; $key = (([IO.Path]::GetDirectoryName($relative).Replace('\', '/') + '/' + [IO.Path]::GetFileNameWithoutExtension($relative)).TrimStart('/')); if ($keys.ContainsKey($key)) { throw "$Role has multiple extensions for audio key: $key" }; $keys[$key] = $file }
+    $keys = @{}
+    foreach ($file in $files) {
+        $relative = Get-RelativePath $AudioRoot $file.FullName
+        $key = $relative -replace '\.ogg$', ''
+        if ($keys.ContainsKey($key)) { throw "$Role has duplicate audio key: $key" }
+        $keys[$key] = $file
+    }
     return $keys
 }
 
@@ -76,15 +79,13 @@ if ($BuildFlavor -in @('steam', 'github')) {
     if ($LASTEXITCODE -ne 0 -or $formalStatus.Count -gt 0) { throw 'Formal packaging requires a clean Git working tree.' }
 }
 
-# Version discipline (all channels): the staged About.xml must carry the same product version as
-# the package label derived from the csproj. Fail before staging so no half-built package exists.
 if (-not [string]::IsNullOrWhiteSpace($VersionLabel)) {
     [xml]$aboutXml = Get-Content -LiteralPath (Join-Path $aboutSource 'About.xml') -Raw
     $modVersionNode = $aboutXml.SelectSingleNode('/ModMetaData/modVersion')
     if ($null -eq $modVersionNode -or [string]::IsNullOrWhiteSpace($modVersionNode.InnerText)) {
         throw "About.xml is missing <modVersion>; product version source must stay in sync."
     }
-    # Prerelease labels (0.3.2-pre1) carry the base product version in About/csproj; the label keeps the suffix.
+
     $labelBase = ($VersionLabel -replace '-.*$', '')
     if ($modVersionNode.InnerText.Trim() -ne $labelBase) {
         throw "About.xml <modVersion> ($($modVersionNode.InnerText.Trim())) does not match package base version ($labelBase) from label ($VersionLabel). Update About.xml or the csproj <Version>."
@@ -94,7 +95,7 @@ foreach ($file in @('1.6/Assemblies/SqueakyRatkin.dll') + $files17) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $file) -PathType Leaf)) { throw "Missing package input: $file. Build both game versions before staging." }
 }
 if (-not (Test-Path -LiteralPath $extrasSource -PathType Container)) { throw "Missing Template extras package: $extrasSource" }
-Assert-SrStandalone $root $BuildFlavor (Join-Path $root 'Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj')
+Assert-SrStandalone $root
 foreach ($folder in '1.6', '1.7', '1.7/Content', '1.7/Standalone') {
     if (Test-Path -LiteralPath (Join-Path $root $folder $audioPath)) { throw "Unexpected built-in audio source in $folder. Maintain recordings in the version-specific audio source." }
 }
@@ -109,7 +110,7 @@ $null = New-Item -ItemType Directory -Path (Join-Path $stageDir 'Extras') -Force
 Copy-Item -LiteralPath $extrasSource -Destination (Join-Path $stageDir 'Extras\SqueakyRatkinExampleVoices') -Recurse -Force
 
 $stagedTemplate = Join-Path $stageDir (Get-RelativePath $root $templateAudio)
-# Old 1.7 builds can leave an entire incompatible loader behind. Only ship the selected payload.
+
 Copy-Item -LiteralPath (Join-Path $root '1.6') -Destination (Join-Path $stageDir '1.6') -Recurse -Force -Exclude '.gitignore'
 foreach ($file in $files17) {
     $destination = Join-Path $stageDir $file
@@ -128,16 +129,14 @@ $publishedFileId = Join-Path $stageDir 'About\PublishedFileId.txt'
 if (Test-Path -LiteralPath $publishedFileId) { Remove-Item -LiteralPath $publishedFileId -Force }
 Get-ChildItem -LiteralPath $stageDir -Recurse -File -Filter *.pdb | Remove-Item -Force
 Get-ChildItem -LiteralPath $stageDir -Recurse -File -Filter *.gitkeep | Remove-Item -Force
-# Navigation docs (codemap.md) are repository tooling, not distribution content.
 Get-ChildItem -LiteralPath $stageDir -Recurse -File -Filter 'codemap.md' | Remove-Item -Force
-# Package identity label: lets anyone verify how fresh a distributed package is without
-# inspecting the DLL. Written after all exclusion steps so it is never filtered out.
+
 if (-not [string]::IsNullOrWhiteSpace($VersionLabel)) {
     $labelContent = "SqueakyRatkin $VersionLabel`r`nbuild=$BuildFlavor`r`ncommit=$CommitLabel`r`n"
     [System.IO.File]::WriteAllText((Join-Path $stageDir 'version.txt'), $labelContent)
 }
 $fileCount = (Get-ChildItem -LiteralPath $stageDir -Recurse -File | Measure-Object).Count
-Write-Host "[stage-package] Staged $fileCount files to $stageDir; 1.6 and 1.7 OGG mirrors validated."
+Write-Host "[stage-package] Staged $fileCount files. Verified 1.6 and 1.7 OGG mirrors."
 
 if ($CreateZip) {
     $zipPath = Join-Path (Split-Path -Parent $stageDir) "SqueakyRatkin-$BuildFlavor-v$VersionLabel-$CommitLabel.zip"

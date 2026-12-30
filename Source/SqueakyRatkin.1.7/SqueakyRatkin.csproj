@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk" TreatAsLocalProperty="FrameworkZip;FrameworkHash;FrameworkUrl">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <PlatformTarget>x64</PlatformTarget>
@@ -7,24 +7,25 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
     <OutputPath>../../1.7/Standalone/Assemblies/</OutputPath>
-    <!-- US 0.8.6 is a development build. A separate local build has its own signing keys. -->
-    <FrameworkZip>../../dist/framework/us-0.8.6-88497eb/UniversalSqueaker.Framework.zip</FrameworkZip>
-    <FrameworkHash>cb88947ac70274167a4ac96f229f8324fc1e6e531e743735389ca09a9935268b</FrameworkHash>
-    <FrameworkZip Condition="'$(SR_US_DEV_ZIP)' != ''">$(SR_US_DEV_ZIP)</FrameworkZip>
-    <FrameworkHash Condition="'$(SR_US_DEV_ZIP)' != ''">$(SR_US_DEV_SHA256)</FrameworkHash>
+
+    <FrameworkUrl>https://github.com/Coahuilite/UniversalSqueaker/releases/download/v0.8.6/UniversalSqueaker.Framework.zip</FrameworkUrl>
+    <FrameworkZip>../../dist/framework/v0.8.6/UniversalSqueaker.Framework.zip</FrameworkZip>
+    <FrameworkHash>89a67f73fdb149402a01cc16151be4813cfd14365ba547a1f36850fde5491bf5</FrameworkHash>
     <UsExtract>$(BaseIntermediateOutputPath)us/$(FrameworkHash)</UsExtract>
     <UsPayload>$(UsExtract)/UniversalSqueaker.Framework</UsPayload>
     <UsImage>$(UsPayload)/1.7/UsFramework/UniversalSqueaker.Framework.dll</UsImage>
     <UsManifest>$(UsPayload)/1.7/UsFramework/Manifest.xml</UsManifest>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" GeneratePathProperty="true" />
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
     <Reference Include="UniversalSqueaker.Bootstrap" HintPath="$(UsPayload)/1.7/Assemblies/UniversalSqueaker.Bootstrap.dll" Private="false" />
+    <Compile Include="$(UsPayload)/SDK/Configuration.cs;$(UsPayload)/SDK/Observations.cs;$(UsPayload)/SDK/UsClient.cs"
+             Link="SDK/%(Filename)%(Extension)" />
   </ItemGroup>
   <Target Name="PrepareUniversalSqueaker" BeforeTargets="ResolveAssemblyReferences">
-    <Error Condition="!Exists('$(FrameworkZip)') or '$(FrameworkHash)' == ''"
-           Text="Provide the US 0.8.7 SDK archive and its SHA256. See CONTRIBUTING.md (SR_US_DEV_ZIP and SR_US_DEV_SHA256)." />
+    <Error Condition="!Exists('$(FrameworkZip)')" Text="Run pwsh scripts/prepare-us-framework.ps1 to cache the US v0.8.6 framework archive." />
     <VerifyFileHash File="$(FrameworkZip)" Algorithm="SHA256" Hash="$(FrameworkHash)" />
     <Unzip SourceFiles="$(FrameworkZip)" DestinationFolder="$(UsExtract)" SkipUnchangedFiles="false" />
     <XmlPeek XmlInputPath="$(UsManifest)" Query="/UsFramework[count(*)=1]/Candidate[@target='RimWorld17' and @protocol='1' and @version='0.8.7']/@sha256">
@@ -32,15 +33,11 @@
     </XmlPeek>
     <Error Condition="'$(UsImageHash)' == ''" Text="Expected a candidate-only Framework 0.8.7 delivery, not the player mod." />
     <VerifyFileHash File="$(UsImage)" Algorithm="SHA256" Hash="$(UsImageHash)" />
-    <!-- Collect after extraction so a fresh checkout and an incremental build compile the same SDK. -->
-    <ItemGroup>
-      <Compile Include="$(UsPayload)/SDK/*.cs" Link="SDK/%(Filename)%(Extension)" />
-    </ItemGroup>
   </Target>
   <Target Name="StageStandalone" AfterTargets="Build">
     <PropertyGroup>
       <CandidateManifest>$([System.IO.File]::ReadAllText('$(UsManifest)'))</CandidateManifest>
-      <Requirement>&lt;Requirement packageId="coahuilite.squeakyratkin" target="RimWorld17" protocol="1" min="0.8.3" maxExclusive="1.0.0"/&gt;</Requirement>
+      <Requirement>&lt;Requirement packageId="coahuilite.squeakyratkin" target="RimWorld17" protocol="1" min="0.8.7" maxExclusive="1.0.0"/&gt;</Requirement>
       <HostManifest>$(CandidateManifest.Replace('&lt;UsFramework&gt;', '&lt;UsFramework&gt;&#xA;  $(Requirement)'))</HostManifest>
     </PropertyGroup>
     <Copy SourceFiles="$(UsPayload)/1.7/Assemblies/UniversalSqueaker.Bootstrap.dll" DestinationFolder="$(TargetDir)" />

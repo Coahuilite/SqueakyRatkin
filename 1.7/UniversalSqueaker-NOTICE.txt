@@ -1,13 +1,13 @@
-Universal Squeaker Framework 0.8.7 · Bootstrap protocol 1
+Universal Squeaker v0.8.6 (Framework 0.8.7 · Bootstrap protocol 1)
 Copyright (c) 2026 Coahuilite. All rights reserved.
 
-Standalone includes the Bootstrap and Framework binaries. The US SDK
-sources are compiled into SqueakyRatkin.dll. The signed candidate is
-unchanged. The host supplies its own requirement and settings.
-This development build is for local testing only.
+Standalone includes UniversalSqueaker.Bootstrap.dll (1.0.0.0) and
+UniversalSqueaker.Framework.dll. The SDK sources are compiled into
+SqueakyRatkin.dll. Squeaky Ratkin adds its own Requirement to Manifest.xml.
 
 Mozilla Public License, version 2.0 (see Standalone/UsFramework/LICENSE).
 Corresponding Source Code Form
-https://github.com/Coahuilite/UniversalSqueaker/tree/88497eb7fd013489b44ea0b0560ae3f5ee616a58
+Universal Squeaker v0.8.6 (commit 814ee1f)
+https://github.com/Coahuilite/UniversalSqueaker/tree/v0.8.6
 https://github.com/Coahuilite/SqueakyRatkin
 https://mozilla.org/MPL/2.0/
