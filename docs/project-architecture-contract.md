@@ -1,6 +1,6 @@
 # 鼠辈啁啾架构与兼容合同
 
-> 范围为已发布的 0.3.x 与冻结的 1.6 实现。RimWorld 1.7 新版见 [SR 1.0.0 设计](sr-1.0-zh.md)。
+> 范围为已发布的 0.3.x 与冻结的 1.6 C# 实现。共享音频与 RimWorld 1.7 见 [SR 1.0.x 设计](sr-1.0-zh.md)。
 
 > 2026-09-19 重构。本文规定应保持的行为，自足描述现状；不代表所有行为均已实机验证。当前证据边界、待修复项与待裁决见 [维护状态](maintenance-status-zh.md)。
 
@@ -95,6 +95,6 @@ XML 决定周期动作的 `EachTime` / `RandomOneShot` / `External`、间隔、�
 - `SqueakFallbackProfileStore` 单独持有 `SqueakyRatkin_Profile_<race>.xml`，临时文件 + 原子替换，不调用 `WriteSettings()` 或加入设置 debounce。缺失/损坏/旧版本重建；可用副本的 field-presence delta 与 C# 源合并。
 - 消失 PackKey 保留为 orphan，暂不解析；因 DLC/catalog/target 不可用的 Xenotype 绑定为 dormant。身份恢复后自动恢复，刷新不删除；玩家确认“忘记此目标”才同时删除该目标行为 preset 与异种音源选择。
 - 候选由包声明目标、已存绑定与合格发现信息组成；候选/显示不是音频白名单，HAR-only 提示不直接生成设置目标行。
-- 内置 `SR_OfficialExample_Race` 与外部 `SR_ExampleTemplate_Race` 的 Def、PackKey、目录均独立，无特权权重；Template 的 Biotech 树是 TXT 指引而非可加载包。
-- 唯一手工音频源在 `Extras/SqueakyRatkinExampleVoices/1.6/Race/Sounds/coahuilite.squeakyratkin.examplevoices/SR_ExampleTemplate_Race/`；基线 15 动作目录/41 OGG 可随内容演进。主模组源树不维护 OGG 镜像；stage 脚本镜像实际集合与 SHA-256，不锁总数。镜像/根路径/格式/散列异常须报告，不能擅自“修复”。
+- 内置 `SR_OfficialExample_Race` 与第三方包的 Def、PackKey、目录均独立，无特权权重。可用[脚手架](../scripts/new-voicepack.ps1)生成独立包。
+- 自 1.0.1 起，内置包的 15 个动作使用 [Common 下的共享音频](sr-1.0-zh.md#共享音频)中的 45 条校准录音。1.6 内置包各年龄共用同一组录音，不引用幼年或彩蛋 SoundDef。第三方包的作者 ABI 保持不变。
 - 作者资源根为 `<lowercase packageId>/<PackDef.defName>/<Action>/`，SoundDef 路径与物理 Sounds 树一致。正式 Example 仅 OGG，第三方推荐 OGG Vorbis；WAV 可加载但不据此推荐发布，也不因 WAV 单独拒绝第三方包；不推荐 MP3。项目不仲裁第三方全局音频键碰撞。

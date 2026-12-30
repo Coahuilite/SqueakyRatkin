@@ -6,7 +6,7 @@
 
 ## RimWorld 1.7
 
-幼年鼠族在选中、呼叫、社交、娱乐和移动时有自己的声音。其余动作由各年龄共用录音。详见[动作分配](docs/sr-1.0-zh.md#动作分配)和[录音来源](1.7/AUDIO_RIGHTS.txt)。
+随包提供 52 个 Ogg 文件。幼年鼠族在选中、呼叫、社交、娱乐和移动时有自己的声音。其余动作由各年龄共用录音。详见[动作分配](docs/sr-1.0-zh.md#动作分配)和[录音来源](Notices/AUDIO_RIGHTS.txt)。
 
 - **单装**　随包提供 Universal Squeaker（US）框架。新装默认开启，无需手动分配。想关掉时，在模组选项中打开鼠辈啁啾，取消唯一的勾选即可。
 - **启用官方 US**　SR 只加载语音包。首次使用请在 US 中将 Squeaky Ratkin 分配给鼠族，并确认已开启播放。SR 保留单装时的选择。移除 US 并重启后恢复该选择。
@@ -14,12 +14,12 @@
 
 ## RimWorld 1.6
 
-沿用冻结的 0.3.4 实现，保留原设置、诊断和 VoicePack 支持。[旧模板](Extras/SqueakyRatkinExampleVoices/README.md)和[旧作者指南](.github/skills/squeaky-voicepack-authoring/SKILL.md)仅适用于该版本。
+沿用 0.3.4 运行时，保留原设置、诊断和[第三方 VoicePack 支持](.github/skills/squeaky-voicepack-authoring/SKILL.md)。内置 15 个动作使用 45 条校准录音，含新增的 4 条受伤叫声。各年龄共用录音，娱乐彩蛋仅限 1.7。
 
 ## 安装与开发
 
-通过创意工坊订阅，或将发行包中的 `SqueakyRatkin` 目录放进 `RimWorld/Mods/`。源码需先打包生成音频目录。
+通过创意工坊订阅，或将发行包中的 `SqueakyRatkin` 目录放进 `RimWorld/Mods/`。两个渠道使用同一份发行目录。测试源码前请先构建并打包。
 
-SR 1.0.0 随包提供 [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6) 的 Framework 0.8.7。执行 `pwsh scripts/verify-local.ps1 -PackDev` 会准备框架、运行检查并生成本地测试包 `dist/dev/SqueakyRatkin/`。另见[构建与离线说明](CONTRIBUTING.md#local-test-package--本地测试包)和[实测范围](docs/maintenance-status-zh.md)。
+SR 1.0.1 使用 Universal Squeaker v0.8.7 候选包的 SDK 和 Framework 0.8.7。先导入指定框架 ZIP，再执行 `pwsh -File scripts/verify-local.ps1 -PackDev` 运行检查并生成本地测试包 `dist/dev/SqueakyRatkin/`。另见[构建与离线说明](CONTRIBUTING.md#local-test-package--本地测试包)和[实测范围](docs/maintenance-status-zh.md)。
 
-代码采用 [MPL-2.0](LICENSE)。另见 [US 许可说明](1.7/UniversalSqueaker-NOTICE.txt)和[公共领域录音的来源与权利说明](Extras/SqueakyRatkinExampleVoices/AUDIO_RIGHTS.txt)。不分发 RimWorld 原版资产。
+代码采用 [MPL-2.0](LICENSE)。另见 [US 许可说明](Notices/UniversalSqueaker-NOTICE.txt)和[录音来源与权利说明](Notices/AUDIO_RIGHTS.txt)。不分发 RimWorld 原版资产。

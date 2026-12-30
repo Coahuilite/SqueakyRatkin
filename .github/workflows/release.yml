@@ -70,35 +70,19 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed for project $($_.FullName) (exit $LASTEXITCODE)." }
             }
 
-      - name: Prepare US framework archive
-        shell: pwsh
-        run: ./scripts/prepare-us-framework.ps1
-
       - name: Verify both game versions
         shell: pwsh
         run: ./scripts/verify-local.ps1 -NoRestore
 
-      - name: Build GitHub release flavor
+      - name: Pack release
         shell: pwsh
         env:
           RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          $shortSha = (git rev-parse --short=12 HEAD).Trim()
-          $identity = "$env:RELEASE_TAG+$shortSha"
-          dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:DebugType=None -p:DebugSymbols=false -p:SqueakyBuildFlavor=GitHub -p:IncludeSourceRevisionInInformationalVersion=false
-          if ($LASTEXITCODE -ne 0) { throw 'RimWorld 1.6 build failed.' }
-          dotnet build Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj -c Release -p:DebugType=None -p:DebugSymbols=false -p:InformationalVersion=$identity -p:IncludeSourceRevisionInInformationalVersion=false
-          if ($LASTEXITCODE -ne 0) { throw 'RimWorld 1.7 build failed.' }
+        run: ./scripts/pack-release.ps1 -NoRestore -Version $env:RELEASE_TAG
 
-      - name: Pack GitHub release
+      - name: Check staged files and release ZIP
         shell: pwsh
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: ./scripts/pack-github.ps1 -Version $env:RELEASE_TAG
-
-      - name: Pack-readiness (GitHub candidate)
-        shell: pwsh
-        run: ./scripts/check-pack-readiness.ps1 -SkipVerify -RequireReleaseMetadata -StageFlavor github
+        run: ./scripts/check-pack-readiness.ps1 -SkipVerify -RequireReleaseMetadata -StageFlavor release
 
       - name: Privacy audit (complete reachable history)
         shell: pwsh
@@ -107,7 +91,8 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/github/SqueakyRatkin-${{ github.ref_name }}.zip
+          fail_on_unmatched_files: true
+          files: dist/release/SqueakyRatkin-${{ github.ref_name }}.zip
           generate_release_notes: true
           draft: false
           prerelease: ${{ contains(github.ref_name, '-') }}

@@ -1,0 +1,52 @@
+Squeaky Ratkin / RimWorld 1.6 and 1.7 recordings
+
+The project's code remains licensed under MPL-2.0. The recordings in Common/Sounds
+are separate from that code license.
+
+Original SR recordings
+
+The 41 clips named after actions are level-adjusted versions of the Ogg Vorbis
+recordings designated by the maintainer on 2026-07-29. The tail of wounded_03.ogg
+has been shortened.
+
+These clips are public-domain material. The project and its contributors claim no copyright or
+related rights in them. They may be used, copied, modified, and redistributed.
+
+This statement does not warrant the clips' provenance or legal status in every jurisdiction. Each
+user is responsible for confirming the status applicable to their own use and jurisdiction.
+
+Freesound recordings
+
+The following edits use CC0 1.0 material from Freesound.
+https://creativecommons.org/publicdomain/zero/1.0/
+Times refer to the selected regions of the source previews, in seconds.
+Selections are trimmed, filtered and level-adjusted as appropriate.
+
+Breviceps
+https://freesound.org/people/Breviceps/sounds/583078/
+S04.ogg  0.100 - 1.650
+
+egomassive
+https://freesound.org/people/egomassive/sounds/536753/
+S10.ogg  0.103 - 0.379
+
+Reitanna
+https://freesound.org/people/Reitanna/sounds/217767/
+N11.ogg  4.370 - 4.950
+N08.ogg  10.100 - 10.570
+
+shyguy014
+https://freesound.org/people/shyguy014/sounds/463789/
+N01.ogg  2.450 - 2.940
+N05.ogg  11.730 - 12.310
+
+Sycoraxi
+https://freesound.org/people/Sycoraxi/sounds/134791/
+S03.ogg  1.020 - 1.800
+
+Zabuhailo
+https://freesound.org/people/Zabuhailo/sounds/143125/
+Y04.ogg  8.455 - 8.795
+Y01.ogg  6.335 - 6.625
+Y02.ogg  7.305 - 7.635
+Y03.ogg  7.785 - 8.155

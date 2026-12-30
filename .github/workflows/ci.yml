@@ -36,10 +36,6 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed for project $($_.FullName) (exit $LASTEXITCODE)." }
             }
 
-      - name: Prepare US framework archive
-        shell: pwsh
-        run: ./scripts/prepare-us-framework.ps1
-
       - name: Verify both game versions
         shell: pwsh
         run: ./scripts/verify-local.ps1 -NoRestore
@@ -48,16 +44,19 @@ jobs:
         shell: pwsh
         run: ./scripts/privacy-audit.ps1 -FullHistory
 
-      - name: Pack (commit-hash named dev snapshot)
-        if: github.event_name == 'push'
-        run: |
-          ./scripts/pack-dev.ps1
-          Compress-Archive -Path dist/dev/SqueakyRatkin -DestinationPath dist/dev/SqueakyRatkin-dev-${{ github.sha }}.zip -Force
+      - name: Pack release candidate
+        shell: pwsh
+        run: ./scripts/pack-release.ps1 -NoRestore
 
-      - name: Upload dev artifact
+      - name: Check staged files and release ZIP
+        shell: pwsh
+        run: ./scripts/check-pack-readiness.ps1 -SkipVerify -RequireReleaseMetadata -StageFlavor release
+
+      - name: Upload candidate
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
-          name: SqueakyRatkin-dev-${{ github.sha }}
-          path: dist/dev/*.zip
+          name: SqueakyRatkin-candidate-${{ github.sha }}
+          path: dist/release/SqueakyRatkin-v*.zip
+          if-no-files-found: error
           retention-days: 14

@@ -1,12 +1,26 @@
 # SR 维护状态与待裁决
 
-> [SR 1.0.0 目标](sr-1.0-zh.md)另列，尚未发布。本文记录版本状态、待决项和证据边界。历史取舍从 Git 追溯。长期约束见 [架构合同](project-architecture-contract.md)、[设置合同](settings-ui-product-contract-zh.md) 和 [日志协议](logging-protocol.md)。发布步骤见 [runbook](release-runbook-zh.md)。
+> [SR 1.0.x 合同](sr-1.0-zh.md)另列。本文记录版本状态、待决项和证据边界。历史取舍从 Git 追溯。长期约束见 [架构合同](project-architecture-contract.md)、[设置合同](settings-ui-product-contract-zh.md) 和 [日志协议](logging-protocol.md)。发布步骤见 [runbook](release-runbook-zh.md)。
 
-## 1.0.0 本地候选
+## 1.0.1 发布准备
 
-RimWorld 1.7 的[独立宿主](sr-1.0-zh.md#接入边界)采用 [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6)（`814ee1f`）正式交付的 Framework 0.8.7、Bootstrap 1.0.0.0（协议 1）和薄 SDK。独立宿主要求 Framework `[0.8.7, 1.0.0)`。启用官方 US 时，SR 只提供语音内容。1.6 沿用冻结的 0.3.4 实现和录音。
+为修复 1.7 单装时模组选项文字消失的问题，1.0.1 已固定至公开的 [Universal Squeaker v0.8.7](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.7)（`3c25fd8`）交付的 `UniversalSqueaker.Framework.zip`（SHA-256 `8547c4d8...`），检查 `UsClient.Resolve` 禁止内联，保留实时写权判断。Framework 仍为 0.8.7，Bootstrap 1.0.0.0（`6e88a1ca...`）逐字节不变。
+
+[问题 #46](https://github.com/Coahuilite/SqueakyRatkin/issues/46) 的打包调整让两个版本共用 [Common 音频](sr-1.0-zh.md#共享音频)。1.6 C# 保持冻结，内置包使用 45 条校准录音。1.7 保留 52 个文件及原动作映射。两个渠道复用同一发行目录。
 
 <a name="待验收"></a>
+
+### 2026-12-31 · 1.0.1 实机 UI 与双序联测
+
+RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065（`--audio null`）上完成 4 轮隔离实机验证（单装 1.0.1 开关/悬停/重开与完整重启读回、`US 0.8.7 + SR 1.0.1 + MK 0.1` 正序与反序加载）：
+
+- 1.7 单装下连续切换开关并反复悬停、重开与重启，ModIcon 与 `"Squeaky Ratkin"` 标题均持久清晰未丢失，设置 XML 正确落盘与读回。
+- 1.7 启用官方 US 时（正序与反序），仅由 US 承载 Bootstrap 与 Framework，SR 以纯内容交接且无重复独立设置项，US/SR/MK 均 0 告警、0 错误。
+- 本轮未覆盖扬声器有声抽听与 RimWorld 1.6 客户端实机（1.6 已通过 4 套离线 harness、挂载视图与 45 条音频门禁）。
+
+## 1.0.0 本地候选验收
+
+RimWorld 1.7 的[独立宿主](sr-1.0-zh.md#接入边界)采用 [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6)（`814ee1f`）正式交付的 Framework 0.8.7、Bootstrap 1.0.0.0（协议 1）和薄 SDK。独立宿主要求 Framework `[0.8.7, 1.0.0)`。启用官方 US 时，SR 只提供语音内容。1.6 沿用冻结的 0.3.4 实现和录音。
 
 ### 2026-12-30 · 双轮隔离冷启动
 
@@ -29,11 +43,11 @@ RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065 上对 SR 1.0.0（`377a7fa`）
 
 维护者已审听通过 [1.7 分龄录音](sr-1.0-zh.md#动作分配)。52 条 Ogg Vorbis 解码后的最高真峰值为 −2.2 dBTP，与各动作目标的最大瞬时响度偏差为 0.4 LU。此前实机使用空音频设备，仅观察到声音事件，包括成年和幼年 Select、幼年 Move、共用 Draft 与 Wounded。未逐条验证随机录音或全部动作，无法据此判断实际游戏听感。
 
-## 已发布版本与渠道
+## 0.3.x 历史版本与渠道
 
 | 面 | 当前口径 | 证据边界 |
 | --- | --- | --- |
-| 当前版本 | **0.3.4**：2026-10-14 已在 GitHub 与 Steam 发布；运行时行为不变 | 两个渠道的发布观察均见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)；Steam 玩家侧二进制未下载核验 |
+| 正式版本 | **0.3.4**：2026-10-14 已在 GitHub 与 Steam 发布；运行时行为不变 | 两个渠道的发布观察均见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)；Steam 玩家侧二进制未下载核验 |
 | 维护版本 | **0.3.4-tagfix1**：GitHub prerelease 已发布；维护者报告已完成 Steam 工坊更新，无功能改动，支持 1.6 / 1.7 不变 | 沿用既有游戏验收，未进行本版本新游戏测试；agent 未独立观察 Steam 页面，详见 [本次记录](release_review/release-0.3.4-tagfix1-review-zh.md) |
 | 游戏支持 | RimWorld **1.6 / 1.7**，显式共用根目录和 `1.6/` 内容；继续以 net472 / 1.6 引用编译 | 共享目录不代表逐功能、逐 DLC 或逐模组组合均已验收 |
 | GitHub Release | **v0.3.4** 正式版与 **v0.3.4-tagfix1** prerelease 均已发布 | Release CI 与公开资产下载核验见 [本次记录](release_review/release-0.3.4-tagfix1-review-zh.md)；Release notes 由 GitHub 根据 PR 自动生成 |
@@ -73,7 +87,7 @@ RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065 上对 SR 1.0.0（`377a7fa`）
 
 ## 迁移与退役
 
-SR 1.0.0 的目标见 [RimWorld 1.7 设计](sr-1.0-zh.md)。保留产品身份，冻结 1.6。1.7 使用 US 公开嵌入方式，官方 US 可选。旧版独立发声、作者 ABI、设置与日志约束限于旧实现。当前候选的验收计划和历史实测边界见上文。
+SR 1.0.x 的目标见 [RimWorld 1.7 设计](sr-1.0-zh.md)。保留产品身份，冻结 1.6 C#。1.7 使用 US 公开嵌入方式，官方 US 可选。旧版独立发声、作者 ABI、设置与日志约束限于旧实现。当前候选的验收计划和历史实测边界见上文。
 
 已核实的旧版本事实限于 1.6：comp 不进存档、缺依赖显示模组列表警告、重复 packageId 被忽略、重复 defName 会影响 PackKey。Kiiro 实验线已删除，未经作者许可不得发布或宣传其兼容内容。
 

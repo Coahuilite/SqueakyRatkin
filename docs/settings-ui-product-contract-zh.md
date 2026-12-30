@@ -1,6 +1,6 @@
 # 设置 UI 产品合同
 
-> 范围为已发布的 0.3.x 与冻结的 1.6 实现。RimWorld 1.7 新版见 [SR 1.0.0 设计](sr-1.0-zh.md)。
+> 范围为已发布的 0.3.x 与冻结的 1.6 C# 实现。共享音频与 RimWorld 1.7 见 [SR 1.0.x 设计](sr-1.0-zh.md)。
 
 > 2026-09-19 重构。本文规定设置体验与验收边界，自足描述现状；运行时见 [架构合同](project-architecture-contract.md)。
 
@@ -21,7 +21,7 @@ Biotech 下按精确 `XenotypeDef.defName` 建 preset，缺字段继承全局；
 
 ## 排障与布局
 
-排障工具编译进 Dev/GitHub/Steam 全部 flavor。Developer menu DebugAction 仍要求 Dev Mode 与活动地图；成功派发悬浮字只受记录开关及 Pawn 在地图内控制。其他 live overlay 与相机指示器保留自身 Dev Mode/地图门；指示器读取真实 `Find.Camera.transform.position.y` 与 `orthographicSize`，不得从 RootSize 推算。ModSettings 音频 preview 无需 Dev Mode。详细日志开关独立，见 [日志协议](logging-protocol.md)。
+所有 1.6 构建均包含排障工具。Developer menu DebugAction 仍要求 Dev Mode 与活动地图；成功派发悬浮字只受记录开关及 Pawn 在地图内控制。其他 live overlay 与相机指示器保留自身 Dev Mode/地图门；指示器读取真实 `Find.Camera.transform.position.y` 与 `orthographicSize`，不得从 RootSize 推算。ModSettings 音频 preview 无需 Dev Mode。详细日志开关独立，见 [日志协议](logging-protocol.md)。
 
 布局按实际宽高选择 normal/narrow/low-height，先 **Measure → Arrange → Draw**；测量无写设置等副作用。窄宽表单堆叠，低高度缩 viewport；前两页各一个主 scroll，第三页宽屏 master/detail 分别拥有明确滚动边界，窄屏列表/编辑分步且每步一个主 scroll。内容/折叠变化后夹紧位置。
 

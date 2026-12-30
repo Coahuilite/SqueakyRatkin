@@ -1,6 +1,6 @@
 # srdiag 日志协议
 
-> 范围为已发布的 0.3.x 与冻结的 1.6 实现。RimWorld 1.7 新版见 [SR 1.0.0 设计](sr-1.0-zh.md)。
+> 范围为已发布的 0.3.x 与冻结的 1.6 C# 实现。共享音频与 RimWorld 1.7 见 [SR 1.0.x 设计](sr-1.0-zh.md)。
 
 > 2026-09-19 按现行源码重构，自足描述现状：这是兼容/解析合同和已知偏差记录，不是游戏实测证据。实现为 [SqueakLogProtocol.cs](../Source/SqueakyRatkin/Logging/SqueakLogProtocol.cs)，字节期望在 [日志 harness](../tools/SqueakLogCharacterization/Program.cs)。
 
@@ -12,7 +12,7 @@ Daily 在非详细模式仍输出人读句；DevOnly 则不输出。Info/Warning
 
 | `SqueakDevLoggingMode` | 详细模式 |
 | --- | --- |
-| Auto | Dev flavor 开，GitHub/Steam 关 |
+| Auto | Dev flavor 开，GitHub/Steam 关。自 1.0.1 起，统一发行包的 1.6 DLL 固定使用 GitHub flavor |
 | Enabled | 全 flavor 开 |
 | Disabled | 全 flavor 关 |
 
