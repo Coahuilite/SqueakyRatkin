@@ -16,7 +16,6 @@ public sealed class RatkinVoiceMod : Mod
 
     public RatkinVoiceMod(ModContentPack content) : base(content)
     {
-        // This assembly is mounted only without the official US product.
         client = new UsClient(UsHost.Attach(content));
         if (!client.Accepted)
         {
@@ -25,7 +24,6 @@ public sealed class RatkinVoiceMod : Mod
         }
 
         settings = GetSettings<RatkinVoiceSettings>();
-        // The first publication makes our domain ready. Waiting for Ready here would deadlock it.
         client.OnCatalog(Configure);
     }
 
@@ -37,7 +35,6 @@ public sealed class RatkinVoiceMod : Mod
 
     private bool Publish(UsPack pack, bool enabled)
     {
-        // Use the catalog's canonical key and exact target. An empty row deselects this pack.
         var selection = new UsSelection
         {
             Family = pack.Family, Namespace = pack.Namespace, Target = pack.Target, Child = pack.Child,
@@ -70,7 +67,7 @@ public sealed class RatkinVoiceMod : Mod
 
     public override void WriteSettings()
     {
-        if (CanEdit) base.WriteSettings();
+        if (CanEdit && Scribe.mode == LoadSaveMode.Inactive) base.WriteSettings();
     }
 }
 
