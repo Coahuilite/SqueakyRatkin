@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using RimWorld;
 using UniversalSqueaker.Hosting;
@@ -13,6 +14,7 @@ public sealed class SqueakyRatkinModStandalone : Mod
     private readonly UsClient client;
     private readonly SqueakyRatkinSettingsStandalone? settings;
     private UsPack? voice;
+    private bool reportedMissingVoice;
 
     public SqueakyRatkinModStandalone(ModContentPack content) : base(content)
     {
@@ -24,13 +26,27 @@ public sealed class SqueakyRatkinModStandalone : Mod
         }
 
         settings = GetSettings<SqueakyRatkinSettingsStandalone>();
-        client.OnCatalog(Configure);
+        try
+        {
+            client.OnCatalog(Configure);
+        }
+        catch (Exception ex)
+        {
+            voice = null;
+            Log.Warning($"[Squeaky Ratkin] CatalogRegistrationFailed: {ex.GetType().Name}");
+        }
     }
 
     private void Configure(UsCatalog catalog)
     {
         voice = catalog.Packs.FirstOrDefault(p => p.PackageId == client.PackageId && p.DefName == VoiceDef);
-        if (voice != null && settings != null) Publish(voice, settings.Enabled);
+        if (voice == null)
+        {
+            if (!reportedMissingVoice) Log.Warning($"[Squeaky Ratkin] VoicePackMissing: {VoiceDef}");
+            reportedMissingVoice = true;
+            return;
+        }
+        if (settings != null) Publish(voice, settings.Enabled);
     }
 
     private bool Publish(UsPack pack, bool enabled)

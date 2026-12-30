@@ -9,7 +9,7 @@ function Get-SrFrameworkSource([string]$ProjectRoot) {
     }
 }
 
-function Assert-SrAssembly([string]$Path) {
+function Assert-SrAssembly([string]$Path, [switch]$Standalone, [switch]$LegacyRelease) {
     $stream = [IO.File]::OpenRead($Path)
     try {
         $pe = [Reflection.PortableExecutable.PEReader]::new($stream)
@@ -22,15 +22,39 @@ function Assert-SrAssembly([string]$Path) {
         $assembly = $md.GetAssemblyDefinition()
         $name = $md.GetString($assembly.Name)
         if ($name -cne [IO.Path]::GetFileNameWithoutExtension($Path)) { throw "Unexpected assembly: $name" }
-        if ($name -eq 'UniversalSqueaker.Bootstrap' -and $assembly.Version -ne [version]'1.0.0.0') {
-            throw 'Expected Bootstrap 1.0.0.0.'
+        if ($name -eq 'UniversalSqueaker.Bootstrap' -and ($assembly.Version -ne [version]'1.0.0.0' -or
+            (Get-FileHash -LiteralPath $Path).Hash -ne '6e88a1ca259543d422b9767e4d39cd3e71b09d803410996ff6d4fbd5ba8fe4bc')) {
+            throw 'Expected the frozen Bootstrap 1.0.0.0 binary.'
         }
+        $hasResolver = $false
+        $flavor = $null
         foreach ($handle in $md.TypeDefinitions) {
-            $type = $md.GetString($md.GetTypeDefinition($handle).Name)
+            $definition = $md.GetTypeDefinition($handle)
+            $type = $md.GetString($definition.Name)
             if ($type -cin 'EmbeddedDocument', 'EmbeddedSettings', 'UsAtomicConfigFile', 'UsConfigFormat') {
                 throw "Retired SDK type in $name : $type"
             }
+            if ($Standalone -and $type -ceq 'UsClient' -and $md.GetString($definition.Namespace) -ceq 'UniversalSqueaker.Sdk') {
+                foreach ($methodHandle in $definition.GetMethods()) {
+                    $method = $md.GetMethodDefinition($methodHandle)
+                    if ($md.GetString($method.Name) -cne 'Resolve') { continue }
+                    if (!($method.ImplAttributes -band [Reflection.MethodImplAttributes]::NoInlining)) {
+                        throw 'UsClient.Resolve must be marked NoInlining.'
+                    }
+                    $hasResolver = $true
+                }
+            }
+            if ($LegacyRelease -and $type -ceq 'SqueakyRatkinMod' -and $md.GetString($definition.Namespace) -ceq 'SqueakyRatkin') {
+                foreach ($fieldHandle in $definition.GetFields()) {
+                    $field = $md.GetFieldDefinition($fieldHandle)
+                    if ($md.GetString($field.Name) -cne 'BuildFlavor') { continue }
+                    $constant = $md.GetConstant($field.GetDefaultValue())
+                    $flavor = [Text.Encoding]::Unicode.GetString($md.GetBlobBytes($constant.Value))
+                }
+            }
         }
+        if ($Standalone -and !$hasResolver) { throw 'Missing UniversalSqueaker.Sdk.UsClient.Resolve.' }
+        if ($LegacyRelease -and $flavor -cne 'github') { throw 'RimWorld 1.6 requires the GitHub build flavor for release.' }
     }
     finally {
         if ($null -ne $pe) { $pe.Dispose() }
@@ -38,7 +62,17 @@ function Assert-SrAssembly([string]$Path) {
     }
 }
 
-function Assert-SrStandalone([string]$Root, [string]$ProjectRoot = $Root) {
+function Assert-SrCarriers([string]$Root) {
+    foreach ($folder in '1.7/Assemblies', '1.7/UsKernel') {
+        $path = Join-Path $Root $folder
+        if ((Test-Path -LiteralPath $path) -and (Get-ChildItem -LiteralPath $path -Recurse -File -Force)) {
+            throw "Retired payload under $folder."
+        }
+    }
+}
+
+function Assert-SrStandalone([string]$Root, [string]$ProjectRoot = $Root, [switch]$Release) {
+    Assert-SrCarriers $Root
     $folders = [xml](Get-Content -LiteralPath (Join-Path $Root 'LoadFolders.xml') -Raw)
     $mounts = $folders.SelectSingleNode('/loadFolders/v1.7[count(li)=3]')
     if (!$mounts -or !$mounts.SelectSingleNode('li[.="1.7/Content" and not(@*)]') -or
@@ -89,9 +123,9 @@ function Assert-SrStandalone([string]$Root, [string]$ProjectRoot = $Root) {
     }
     finally { $archive.Dispose() }
 
-    Assert-SrAssembly (Join-Path $Root '1.6/Assemblies/SqueakyRatkin.dll')
-    Assert-SrAssembly (Join-Path $hostRoot 'Assemblies/SqueakyRatkin.dll')
+    Assert-SrAssembly (Join-Path $Root '1.6/Assemblies/SqueakyRatkin.dll') -LegacyRelease:$Release
+    Assert-SrAssembly (Join-Path $hostRoot 'Assemblies/SqueakyRatkin.dll') -Standalone
     Assert-SrAssembly $bootstrap
     Assert-SrAssembly $image
-    Write-Host "[standalone] Verified Bootstrap 1.0.0.0 and Framework $($candidate.version)."
+    Write-Host "[standalone] Verified UsClient.Resolve NoInlining, frozen Bootstrap 1.0.0.0 and Framework $($candidate.version)."
 }
