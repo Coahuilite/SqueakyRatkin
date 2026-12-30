@@ -88,7 +88,7 @@ Invoke-Check 'RimWorld 1.7 embedded host build (warnings as errors)' `
     { dotnet build (Join-Path $root 'Source\SqueakyRatkin.1.7\SqueakyRatkin.csproj') -c Release -p:TreatWarningsAsErrors=true @buildExtraArgs }
 
 . (Join-Path $PSScriptRoot 'standalone-payload.ps1')
-Assert-SrStandalone $root
+Assert-SrStandalone $root $root
 Write-Host '[verify] all checks passed.'
 
 if ($PackDev) {

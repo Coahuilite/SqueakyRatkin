@@ -95,7 +95,7 @@ foreach ($file in @('1.6/Assemblies/SqueakyRatkin.dll') + $files17) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $file) -PathType Leaf)) { throw "Missing package input: $file. Build both game versions before staging." }
 }
 if (-not (Test-Path -LiteralPath $extrasSource -PathType Container)) { throw "Missing Template extras package: $extrasSource" }
-Assert-SrStandalone $root
+Assert-SrStandalone $root $root
 foreach ($folder in '1.6', '1.7', '1.7/Content', '1.7/Standalone') {
     if (Test-Path -LiteralPath (Join-Path $root $folder $audioPath)) { throw "Unexpected built-in audio source in $folder. Maintain recordings in the version-specific audio source." }
 }
