@@ -6,22 +6,10 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-function Resolve-NormalizedPath {
-    param([Parameter(Mandatory = $true)][string]$Path)
-
-    return [System.IO.Path]::GetFullPath($Path)
-}
-
-$root = Resolve-NormalizedPath -Path $ProjectRoot
+$root = [IO.Path]::GetFullPath($ProjectRoot)
 $stageDir = Join-Path $root "dist\github\SqueakyRatkin"
 $zipDir = Join-Path $root "dist\github"
 
-try {
-    $null = Get-Command -Name git -CommandType Application -ErrorAction Stop
-}
-catch {
-    throw "Git is required to create the package label, but was not found on PATH."
-}
 $shortCommitOutput = @(& git -C $root rev-parse --short HEAD 2>$null)
 if ($LASTEXITCODE -ne 0 -or $shortCommitOutput.Count -ne 1) {
     throw "Failed to determine the current Git commit for package labeling."
@@ -43,5 +31,5 @@ if (Test-Path -LiteralPath $zipPath) {
 Compress-Archive -Path $stageDir -DestinationPath $zipPath -Force
 
 $fileCount = (Get-ChildItem -LiteralPath $stageDir -Recurse -File | Measure-Object).Count
-Write-Host "[pack-github] Staged $fileCount files to $stageDir"
-Write-Host "[pack-github] Created $zipPath"
+Write-Host "[pack-github] Staged $fileCount files"
+Write-Host "[pack-github] Created SqueakyRatkin-$Version.zip SHA256=$((Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash)"

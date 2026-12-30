@@ -14,7 +14,7 @@ function Resolve-NormalizedPath {
 $root = Resolve-NormalizedPath -Path $ProjectRoot
 $devDir = Join-Path $root "dist\dev"
 $stageDir = Join-Path $root "dist\dev\SqueakyRatkin"
-$projectFile = Join-Path $root "Source\SqueakyRatkin\SqueakyRatkin.csproj"
+$projectFile = Join-Path $root "Source\SqueakyRatkin.1.7\SqueakyRatkin.csproj"
 
 [xml]$projectXml = Get-Content -LiteralPath $projectFile -Raw
 $versionNode = $projectXml.SelectSingleNode("/Project/PropertyGroup/Version")

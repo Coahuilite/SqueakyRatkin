@@ -1,8 +1,35 @@
 # SR 维护状态与待裁决
 
-> 2026-10-14 更新。当前状态与证据边界集中于本文；行动见 [TODO](../TODO.md)，长期约束见 [架构合同](project-architecture-contract.md)、[设置合同](settings-ui-product-contract-zh.md) 和 [日志协议](logging-protocol.md)。发布步骤见 [runbook](release-runbook-zh.md)。
+> [SR 1.0.0 目标](sr-1.0-zh.md)另列，尚未发布。本文记录版本状态、待决项和证据边界。历史取舍从 Git 追溯。长期约束见 [架构合同](project-architecture-contract.md)、[设置合同](settings-ui-product-contract-zh.md) 和 [日志协议](logging-protocol.md)。发布步骤见 [runbook](release-runbook-zh.md)。
 
-## 当前版本与渠道
+## 1.0.0 本地候选
+
+RimWorld 1.7 的[独立宿主](sr-1.0-zh.md#接入边界)采用 [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6)（`814ee1f`）正式交付的 Framework 0.8.7、Bootstrap 1.0.0.0（协议 1）和薄 SDK。独立宿主要求 Framework `[0.8.7, 1.0.0)`。启用官方 US 时，SR 只提供语音内容。1.6 沿用冻结的 0.3.4 实现和录音。
+
+<a name="待验收"></a>
+
+### 2026-12-30 · 双轮隔离冷启动
+
+RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065 上对 SR 1.0.0（`377a7fa`）进行两轮隔离冷启动。两轮均启用 Harmony、Core、HAR、Ancot Library、NewRatkinPlus 和 Kiiro Race，均返回 `exitCode=0`、`stderr=0`。使用 `--audio null`，仅核对启动、组件挂载与运行域状态。
+
+| 组合 | 实测结果 |
+| --- | --- |
+| 单装 SR 1.0.0，无官方 US | `SqueakyRatkinModStandalone` 独立引导 Bootstrap 1.0.0.0（SHA-256 前缀 `6e88a1ca`）与 Framework 0.8.7（`5e812bbc`，`range=[0.8.7,1.0.0)`）。`Ratkin` 自动挂载语音组件，独立域 `coahuilite.squeakyratkin` 为 `ready=True`。SR 和 US 均无警告或错误。仅见 NewRatkinPlus 因缺少 Royalty DLC 产生的 3 条既有补丁错误。 |
+| US v0.8.6 + SR 1.0.0 + MK 0.1 | 仅官方 US 载入 Bootstrap 与 Framework 0.8.7。SR 按 `LoadFolders.xml` 仅加载内容，未挂载独立宿主或第二份 Bootstrap。`Ratkin` 和 `Kiiro_Race` 均自动挂载语音组件。官方域 `coahuilite.universalsqueaker` 为 `ready=True`，成员包含 `coahuilite.squeakyratkin`、`coahuilite.universalsqueaker` 和 `saryaki.meowingkiiro`。US、SR、MK 均无新增警告或错误。 |
+
+### 2026-12-30 至 2026-12-31 · 维护者有声试听
+
+维护者使用 US v0.8.6、SR 1.0.0 和 MK 0.1 三件套候选包，通过真实音频输出确认 **SR 1.0.0 发声正常**，已批准进入 `v1.0.0` 发布流程。结论限于实际试听的场景，尚无全部 15 个动作逐项触发或所有 DLC 组合的验证记录。GitHub 与 Steam 的发布结果待核验。
+
+### 历史实测边界
+
+此前的实测记录（见 `git show 08b1787:docs/maintenance-status-zh.md`）限于当时的开发包。RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065 中观察到独立开关跨重启保留、官方 US 换序时只加载 SR 内容、移除 US 后恢复原开关，以及卸载 SR 后可以继续读档。其他宿主的选举结果仅适用于当时的版本范围，不覆盖本次 MK 联合验收。
+
+旧宿主曾出现 `OfficialPairRejected`、`DiscoveryBuildConflict` 和 `ManagementUnavailable`。在程序集发现前通过条件挂载排除 SR 独立宿主后，原组合的这些错误消失。对照环境另有 Harmony 和 NewRatkinPlus 补丁报错。切换语言后出现的贴图缺失在去掉 SR 与 US 后仍可见，根因未确认。
+
+维护者已审听通过 [1.7 分龄录音](sr-1.0-zh.md#动作分配)。52 条 Ogg Vorbis 解码后的最高真峰值为 −2.2 dBTP，与各动作目标的最大瞬时响度偏差为 0.4 LU。此前实机使用空音频设备，仅观察到声音事件，包括成年和幼年 Select、幼年 Move、共用 Draft 与 Wounded。未逐条验证随机录音或全部动作，无法据此判断实际游戏听感。
+
+## 已发布版本与渠道
 
 | 面 | 当前口径 | 证据边界 |
 | --- | --- | --- |
@@ -20,7 +47,7 @@
 
 0.3.3 撤回重发、R6 修正、资产核验及一次性的实机流程特例只在原发布记录中保留。0.3.1 没有独立正式发布记录；0.3.2 仅有 `v0.3.2-pre1`，相关功能随 0.3.3 正式发布。历史 CHANGELOG 正文与发布记录不重写。
 
-## RimWorld 1.7 兼容性证据
+## RimWorld 1.7 兼容性证据（0.3.x）
 
 2026-10-13 的检查对象是 **Steam 0.3.3** 与 **RimWorld 1.7.4977 rev926 / Waylith**。维护者试玩未发现问题；只读日志检查确认两次会话均完成启动、读取原设置，并有 `Move`、`Call`、`Select` 成功派发，未发现 SR 警告或错误。仅记录归纳结论，不保存个人路径、日志原文或 pawn 数据。
 
@@ -34,7 +61,7 @@
 
 维护者于 2026-10-14 使用 Steam 0.3.4 在 RimWorld **1.6.4871** 测试，未发现问题。最新只读 `Player.log` 无 SR 失败；另有两条原版 `PrefsData` XML 未知窗口位置字段错误，来源未确认。游戏已切回 1.6。本次 1.7 证据仍仅为 1.7.4977 上运行 0.3.3；没有 0.3.4 的新 1.7 实测。
 
-## 保留的未决项
+## 旧版遗留问题
 
 | 项 | 当前边界 |
 | --- | --- |
@@ -46,14 +73,7 @@
 
 ## 迁移与退役
 
-2026-09-19 已接受的裁定继续有效：
-
-- SR 与 US 共存期间各自装配、各自发声，双 comp / 双响是预期；legacy 独立版同样适用。无“必须单响”的 U1 硬门。
-- SR 1.0 对 Universal Squeaker **硬依赖**；FerriteLib 由 US 传递，SR 不单独声明。Def 类型与命名归属按 US 约定。
-- 设置**不自动导入**：提醒玩家保留音源与调音选择，切换后在 US 重选。
-- 退役公告放在 3A 声明之后，不写具体时间；待 US 上架条件确认且维护者批准后单独更新。当前不由旧记录推定 US 是否已经上架。
-
-仍需裁决：`coahuilite.squeakyratkin` 的继承归属；legacy 的 Workshop/GitHub 渠道与跨游戏版本维护承诺；是否有过渡版及其发布时机；共存、内容化、legacy 与双向卸载的切换验收。退役公告不包含在当前页面草稿中，待启用条件满足时另行准备并审阅。
+SR 1.0.0 的目标见 [RimWorld 1.7 设计](sr-1.0-zh.md)。保留产品身份，冻结 1.6。1.7 使用 US 公开嵌入方式，官方 US 可选。旧版独立发声、作者 ABI、设置与日志约束限于旧实现。当前候选的验收计划和历史实测边界见上文。
 
 已核实的旧版本事实限于 1.6：comp 不进存档、缺依赖显示模组列表警告、重复 packageId 被忽略、重复 defName 会影响 PackKey。Kiiro 实验线已删除，未经作者许可不得发布或宣传其兼容内容。
 

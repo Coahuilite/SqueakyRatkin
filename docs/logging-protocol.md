@@ -1,5 +1,7 @@
 # srdiag 日志协议
 
+> 范围为已发布的 0.3.x 与冻结的 1.6 实现。RimWorld 1.7 新版见 [SR 1.0.0 设计](sr-1.0-zh.md)。
+
 > 2026-09-19 按现行源码重构，自足描述现状：这是兼容/解析合同和已知偏差记录，不是游戏实测证据。实现为 [SqueakLogProtocol.cs](../Source/SqueakyRatkin/Logging/SqueakLogProtocol.cs)，字节期望在 [日志 harness](../tools/SqueakLogCharacterization/Program.cs)。
 
 ## 门面、开关与会话

@@ -10,7 +10,8 @@
 #   test     测试
 #
 # 原子提交原则:一个 commit 只做一件事。
-# 提交进 dev 分支;PR 合 main 时用 squash merge。
+# 从 main 建版本分支，经 PR 合入 main。
+# 正文记录触发原因、当前取舍、实际执行的验证及结果、未验证范围。
 #
 # 示例:
 #   feat: 新增 Sleep 动作的吱叫触发

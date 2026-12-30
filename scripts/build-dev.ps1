@@ -5,15 +5,17 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-# One-step local dev package: build with the Dev flavor (csproj default), then stage + zip.
-# Flavor is guaranteed by construction - pack-dev never sees a foreign-flavor DLL from this entry.
 $root = [System.IO.Path]::GetFullPath($ProjectRoot)
 $projectFile = Join-Path $root 'Source\SqueakyRatkin\SqueakyRatkin.csproj'
+& (Join-Path $PSScriptRoot 'prepare-us-framework.ps1') -ProjectRoot $root
 
-& dotnet build $projectFile -c Release
+& dotnet build $projectFile -c Release -p:DebugType=None -p:DebugSymbols=false
 if ($LASTEXITCODE -ne 0) {
     throw "Dev flavor build failed."
 }
+
+& dotnet build (Join-Path $root 'Source\SqueakyRatkin.1.7\SqueakyRatkin.csproj') -c Release -p:DebugType=None -p:DebugSymbols=false
+if ($LASTEXITCODE -ne 0) { throw 'RimWorld 1.7 build failed.' }
 
 & (Join-Path $PSScriptRoot 'pack-dev.ps1') -ProjectRoot $root
 if ($LASTEXITCODE -ne 0) {

@@ -2,6 +2,15 @@
 
 Keep Unreleased first and preserve the existing published entries, newest first. Replace the Unreleased heading with the actual UTC+8 release time when publishing and keep both languages synchronized. Later Workshop updates are not an Initial Workshop Upload.
 
+## [2026-12-31 00:25 UTC+8] Version 1.0.0
+
+- On RimWorld 1.7, fresh standalone installs play Ratkin voices by default. One checkbox turns the pack on or off.
+- When Universal Squeaker is enabled, SR loads only the voice pack so its bundled framework cannot conflict with US. Manage assignments in US. Removing US restores the standalone preference on restart.
+- Standalone SR now shares the US Bootstrap with compatible embedded hosts. For a manual upgrade, replace the entire SR folder and keep its name and your settings.
+- RimWorld 1.7 retires the old SR voice engine, settings pages, diagnostics and third-party VoicePack format. Legacy settings remain untouched.
+- On 1.7, young Ratkin have separate clips for selection, calls, social interactions, recreation and movement. Wounded Ratkin draw from an expanded pool. The recordings have been level-matched by action and the trailing noise in wounded_03 has been trimmed.
+- RimWorld 1.6 keeps its 0.3.4 runtime and original recordings.
+
 ## [2026-10-14 19:50 UTC+8] Version 0.3.4-tagfix1
 
 - Released solely to update Steam Workshop tags. No gameplay changes.

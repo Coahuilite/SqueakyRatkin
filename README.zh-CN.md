@@ -2,50 +2,24 @@
 
 [English](./README.md) | **中文**
 
-鼠辈啁啾为 NewRatkinPlus 鼠族 pawn 加入可选的一次性啁啾声。本文描述当前功能范围，不是发布声明；唯一人工维护的产品版本是 `Source/SqueakyRatkin/SqueakyRatkin.csproj` 的 `<Version>`（见「开发、打包与版本」）。
+选中鼠族、派它们去工作或下令征召时，你可能会听到短促的啁啾。请启用 Harmony、Humanoid Alien Races、NewRatkinPlus 和鼠辈啁啾。无需官方 DLC。
 
-## 依赖与 No-DLC 基线
+## RimWorld 1.7
 
-- RimWorld 1.6 或 1.7、Harmony、HAR、NewRatkinPlus（`Solaris.RatkinRaceMod`）。
-- Core 加上述依赖是强制基线；所有官方 DLC（含 Biotech）均为可选。无 Biotech 时，全局设置、适用动作、心情调制、Race 包与原版回退仍可用。
+幼年鼠族在选中、呼叫、社交、娱乐和移动时有自己的声音。其余动作由各年龄共用录音。详见[动作分配](docs/sr-1.0-zh.md#动作分配)和[录音来源](1.7/AUDIO_RIGHTS.txt)。
 
-将已发布的 Steam/Release 包安装到 `RimWorld/Mods/` 并启用依赖。运行时边界见 [`docs/project-architecture-contract.md`](./docs/project-architecture-contract.md)。
+- **单装**　随包提供 Universal Squeaker（US）框架。新装默认开启，无需手动分配。想关掉时，在模组选项中打开鼠辈啁啾，取消唯一的勾选即可。
+- **启用官方 US**　SR 只加载语音包。首次使用请在 US 中将 Squeaky Ratkin 分配给鼠族，并确认已开启播放。SR 保留单装时的选择。移除 US 并重启后恢复该选择。
+- **从旧版升级**　手动安装时请整体替换 SR 目录，保留设置。合并目录可能留下重复的语音定义。1.7 不读取旧版设置，不再支持旧第三方 VoicePack。SR 不再提供调音和诊断面板。制作新包请读 [US 作者指南](https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.6/docs/voice-packs-zh.md)。
 
-两个游戏版本共用 `1.6/` 内容与程序集。1.7 的运行证据和未验证范围见 [`docs/maintenance-status-zh.md`](./docs/maintenance-status-zh.md)；支持声明不代表所有模组组合均已测试。
+## RimWorld 1.6
 
-## 音频与 VoicePack
+沿用冻结的 0.3.4 实现，保留原设置、诊断和 VoicePack 支持。[旧模板](Extras/SqueakyRatkinExampleVoices/README.md)和[旧作者指南](.github/skills/squeaky-voicepack-authoring/SKILL.md)仅适用于该版本。
 
-固定 17 个动作是 `Call`、`Eat`、`Sleep`、`Wounded`、`Select`、`Move`、`Social`、`Joy`、`Death`、`Draft`、`Undraft`、`Attack`、`Work`、`Equip`、`MentalBreak`、`Crying`、`Giggling`。`Crying`/`Giggling` 是 append-only 序数 15/16；未由 VoicePack 声明时默认静默。
+## 安装与开发
 
-音频使用玩家主动选择的独立 VoicePack：**Off** 仅内置 fallback；**Fallback** 按 Xenotype pack → Race pack → pack 自带 fallback → 内置 profile → 无声回退；**Remix** 让当前可播放的 Xenotype、Race、已声明 pack fallback、内置 profile tier 等权（未声明 pack fallback 的动作保留既有 Xenotype/Race/内置抽取）。Xenotype 目标只能是精确且区分大小写的 `XenotypeDef.defName`，并且是可选增量。
+通过创意工坊订阅，或将发行包中的 `SqueakyRatkin` 目录放进 `RimWorld/Mods/`。源码需先打包生成音频目录。
 
-主包内置普通 Race-only `SR_OfficialExample_Race`：作为当前参考基准，现有 15 个 SoundDef、41 个 OGG，分布为 Attack 3、Call 4、Death 2、Draft 3、Eat 2、Equip 2、Joy 3、MentalBreak 1、Move 3、Select 3、Sleep 3、Social 3、Undraft 3、Work 3、Wounded 3。这是有随包 Example 音频的 15 个动作，不是 17 动作运行时 ABI：`Crying`/`Giggling` 有意没有内置音频。这些数量只是当前 Example 参考基准而非固定合同，未来版本允许变化。它 No-DLC 可用；0.2.3 起新装默认启用（从未调整过音源策略的旧配置自动迁移一次），与第三方 VoicePack 同权重规则，可随时在设置中关闭。`Extras/SqueakyRatkinExampleVoices/` 是可直接启用的独立 Race-only Template，拥有自己的 package ID、PackDef、Catalog 身份和资源根。Template 是 Example 音频的唯一维护源，staging 将其镜像到内置 Example。
+SR 1.0.0 随包提供 [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6) 的 Framework 0.8.7。执行 `pwsh scripts/verify-local.ps1 -PackDev` 会准备框架、运行检查并生成本地测试包 `dist/dev/SqueakyRatkin/`。另见[构建与离线说明](CONTRIBUTING.md#local-test-package--本地测试包)和[实测范围](docs/maintenance-status-zh.md)。
 
-Example 音频是 MPL-2.0 代码许可证之外的公共领域素材。项目与贡献者不对其主张版权或相关权利；可使用、复制、修改和再分发。权利状态及有限的来源/法域免责声明见 [`AUDIO_RIGHTS.txt`](./Extras/SqueakyRatkinExampleVoices/AUDIO_RIGHTS.txt)。请从 [`.github/skills/squeaky-voicepack-authoring/SKILL.md`](./.github/skills/squeaky-voicepack-authoring/SKILL.md) 和 [`Extras/SqueakyRatkinExampleVoices/README.md`](./Extras/SqueakyRatkinExampleVoices/README.md) 开始；自定义音频必须是独立 VoicePack，绝不安装进主模目录。
-
-## 设置与诊断
-
-设置即时生效，使用合并保存并在关窗时 flush。普通状态有三页；连续点击版本七次后解锁“开发与诊断”第四页。UI/capability 合同见 [`docs/settings-ui-product-contract-zh.md`](./docs/settings-ui-product-contract-zh.md)。详细诊断日志独立于 RimWorld 开发者模式；稳定的人类/机器日志协议见 [`docs/logging-protocol.md`](./docs/logging-protocol.md)。
-
-## 开发、打包与版本
-
-唯一人工维护的产品版本是 `Source/SqueakyRatkin/SqueakyRatkin.csproj` 的 `<Version>`；`About/About.xml <modVersion>` 跟随它。构建不会安装到 RimWorld。
-
-```powershell
-dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:SqueakyBuildFlavor=Dev
-pwsh scripts/pack-dev.ps1
-```
-
-它会生成 `dist/dev/SqueakyRatkin/`，供开发者手动安装测试。打包脚本只 stage 已有构建，不会编译：Dev 用于本地测试，Steam 用于创意工坊 staging，GitHub 发布包由 tag/release CI 流程生成。维护者发布规则见 [`AGENTS.md`](./AGENTS.md)。标准验证是一条命令：
-
-```powershell
-pwsh scripts/verify-local.ps1
-```
-
-它一次跑 12 项：内核纯度门 + 扩展断言 + 双份语料字节回放（0.3.0 冻结 + 17 动作/彩蛋语料）、设置 fixture 9 场景字节门、ConfigCopy store 生命周期 harness、双 flavor 日志协议、`fixtures/` 零 delta 门、Dev + Steam + Dev 三 flavor 构建（warnings-as-errors）、VoicePack XML ABI 一致性锁、VoicePack 脚手架自检，以及针对合成发布门脚本的回归用例；加 `-PackDev`/`-PackSteam` 追加打包（Steam 要求干净树）。发布面复核与 push 前隐私门是另两条命令，见 [`docs/release-runbook-zh.md`](./docs/release-runbook-zh.md)。裸构建：
-
-```text
-dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj
-```
-
-代码采用 [MPL-2.0](./LICENSE)。原版资产只通过 Def/path 引用，绝不重新分发。贡献说明见 [`CONTRIBUTING.md`](./CONTRIBUTING.md)。
+代码采用 [MPL-2.0](LICENSE)。另见 [US 许可说明](1.7/UniversalSqueaker-NOTICE.txt)和[公共领域录音的来源与权利说明](Extras/SqueakyRatkinExampleVoices/AUDIO_RIGHTS.txt)。不分发 RimWorld 原版资产。

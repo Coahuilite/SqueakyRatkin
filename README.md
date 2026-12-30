@@ -2,51 +2,24 @@
 
 **English** | [中文](./README.zh-CN.md)
 
-Squeaky Ratkin adds optional one-shot squeaks to NewRatkinPlus Ratkin pawns. This README describes the current feature set and is not a release announcement; the single manually maintained version is `<Version>` in `Source/SqueakyRatkin/SqueakyRatkin.csproj` (see Development, packaging, and versioning).
+Squeaky Ratkin gives NewRatkinPlus Ratkin short squeaks when you select them, send them to work or draft them. Enable Harmony, Humanoid Alien Races, NewRatkinPlus and Squeaky Ratkin. No official DLC is required.
 
-## Requirements and No-DLC baseline
+## RimWorld 1.7
 
-- RimWorld 1.6 or 1.7, Harmony, HAR, and NewRatkinPlus (`Solaris.RatkinRaceMod`).
-- Core + those dependencies is the required baseline; all official DLC, including Biotech, are optional. Without Biotech, global settings, applicable actions, mood modulation, Race packs, and Vanilla fallback still work.
+Young Ratkin have distinct selection, call, social, recreation and movement sounds. Other actions share recordings across ages. See the [recording credits](1.7/AUDIO_RIGHTS.txt).
 
-Install a published Steam/Release package into `RimWorld/Mods/` and enable its dependencies. See [`docs/project-architecture-contract.md`](./docs/project-architecture-contract.md) for runtime boundaries.
+- **Standalone** — The bundled Universal Squeaker (US) framework plays Ratkin voices by default on a fresh install. In Mod options, open **Squeaky Ratkin** and clear **Enable Ratkin voices** to turn it off.
+- **With Universal Squeaker** — With US enabled, SR loads only the voice pack. Assign Squeaky Ratkin to Ratkin in US and make sure playback is enabled. Removing US and restarting restores your standalone preference.
+- **Upgrading** — For manual installs, replace the entire SR folder. Merging folders can leave duplicate voice definitions. Keep your settings. Legacy SR settings and third-party VoicePacks are no longer read on 1.7. For new packs see the [US author guide](https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.6/docs/voice-packs-zh.md). SR has no separate tuning or diagnostics panel on 1.7.
 
-Both game versions load the shared `1.6/` content and assembly. The 1.7 runtime evidence and remaining validation limits are recorded in [`docs/maintenance-status-zh.md`](./docs/maintenance-status-zh.md); a support declaration does not mean every mod-stack combination has been tested.
+## RimWorld 1.6
 
-## Audio and VoicePacks
+The frozen 0.3.4 runtime retains its settings, diagnostics and VoicePack support. The [example template](Extras/SqueakyRatkinExampleVoices/README.md) and [legacy author guide](.github/skills/squeaky-voicepack-authoring/SKILL.md) apply only to this version.
 
-The fixed 17 actions are `Call`, `Eat`, `Sleep`, `Wounded`, `Select`, `Move`, `Social`, `Joy`, `Death`, `Draft`, `Undraft`, `Attack`, `Work`, `Equip`, `MentalBreak`, `Crying`, and `Giggling`. `Crying`/`Giggling` are append-only ordinals 15/16 and default to silence unless a VoicePack declares them.
+## Installation and development
 
-Audio uses opt-in independent VoicePacks: **Off** plays the built-in fallback only; **Fallback** resolves Xenotype pack → Race pack → pack fallback → built-in fallback → silence; **Remix** weights the currently playable Xenotype, Race, declared pack-fallback, and built-in-fallback tiers equally (with the established Xenotype/Race/built-in draw shape when no pack fallback is declared). A Xenotype target is the exact, case-sensitive `XenotypeDef.defName` and is optional.
+Install the packaged `SqueakyRatkin` folder in `RimWorld/Mods/` or subscribe through the Workshop. Source checkouts need packaging to populate the audio folders.
 
-The main package includes the ordinary Race-only `SR_OfficialExample_Race`; as a current reference baseline it has 15 SoundDefs and 41 OGG clips: Attack 3, Call 4, Death 2, Draft 3, Eat 2, Equip 2, Joy 3, MentalBreak 1, Move 3, Select 3, Sleep 3, Social 3, Undraft 3, Work 3, and Wounded 3. These are the shipped Example-audio actions, not the 17-action runtime ABI: `Crying`/`Giggling` deliberately have no built-in audio. Counts are a current Example baseline rather than a fixed contract and may vary in future releases. It is No-DLC. Since 0.2.3 it is enabled by default on fresh installs (pristine-default old configs migrate once), shares the same weighting rules as third-party packs, and can be disabled in settings at any time. `Extras/SqueakyRatkinExampleVoices/` is a separate directly enableable Race-only Template with its own package ID, PackDef, catalog identity, and resource root.
+SR 1.0.0 embeds Framework 0.8.7 from [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6). Run `pwsh scripts/verify-local.ps1 -PackDev` to prepare the framework, run the checks and build a local package in `dist/dev/SqueakyRatkin/`. See [build and offline instructions](CONTRIBUTING.md#local-test-package--本地测试包) and [validation status](docs/maintenance-status-zh.md).
 
-The Example clips are public-domain material outside the MPL-2.0 code license. The project and contributors claim no copyright or related rights in them; they may be used, copied, modified, and redistributed. See [`AUDIO_RIGHTS.txt`](./Extras/SqueakyRatkinExampleVoices/AUDIO_RIGHTS.txt) for the limited provenance/status disclaimer. Start with [`.github/skills/squeaky-voicepack-authoring/SKILL.md`](./.github/skills/squeaky-voicepack-authoring/SKILL.md) and [`Extras/SqueakyRatkinExampleVoices/README.md`](./Extras/SqueakyRatkinExampleVoices/README.md); custom audio is an independent VoicePack, never an installation into the main mod.
-
-## Settings and diagnostics
-
-Settings are immediate with a coalesced save and close flush. There are three regular pages plus a seven-click-unlocked Developer & Diagnostics page. The UI and capability contract is [`docs/settings-ui-product-contract-zh.md`](./docs/settings-ui-product-contract-zh.md). Detailed diagnostic logging is independent of RimWorld Dev Mode; its stable machine/human protocol is [`docs/logging-protocol.md`](./docs/logging-protocol.md).
-
-## Development, packaging, and versioning
-
-The only manually maintained product version is `<Version>` in `Source/SqueakyRatkin/SqueakyRatkin.csproj`; `About/About.xml <modVersion>` follows it. Builds do not install into RimWorld.
-
-```powershell
-dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:SqueakyBuildFlavor=Dev
-pwsh scripts/pack-dev.ps1
-```
-
-This stages `dist/dev/SqueakyRatkin/` for manual local testing. Packaging scripts stage existing builds and do not compile: Dev is for local testing, Steam is for Workshop staging, and GitHub release packages are produced by the tag/release CI path. Maintainer release rules are in [`AGENTS.md`](./AGENTS.md). Standard verification is one command:
-
-```powershell
-pwsh scripts/verify-local.ps1
-```
-
-It runs 12 checks in one pass: the kernel purity gate with extended asserts and dual corpus byte replay (frozen 0.3.0 plus the 17-action/egg corpus), the settings fixture 9-scenario byte gate, the ConfigCopy store-lifecycle harness, the log protocol in both flavors, the `fixtures/` zero-delta gate, Dev + Steam + Dev flavor builds with warnings-as-errors, the VoicePack XML ABI consistency lock, the VoicePack scaffold self-test, and synthetic regression cases for the combined release-gate script; add `-PackDev` or `-PackSteam` to also stage the package (Steam requires a clean working tree). The release-facing check and the pre-push privacy gate are two more commands, described in [`docs/release-runbook-zh.md`](./docs/release-runbook-zh.md). Bare build:
-
-```text
-dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj
-```
-
-
-Code is licensed under [MPL-2.0](./LICENSE). Vanilla assets are referenced only by Def/path and are never redistributed. Contributions: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+Code is licensed under [MPL-2.0](LICENSE). See the [US notice](1.7/UniversalSqueaker-NOTICE.txt) and the [rights and provenance of the public-domain recordings](Extras/SqueakyRatkinExampleVoices/AUDIO_RIGHTS.txt). RimWorld assets are not redistributed.

@@ -6,6 +6,8 @@
   </v1.6>
   <v1.7>
     <li>/</li>
-    <li>1.6</li>
+    <!-- Keep both the standalone host and its candidate out of official US discovery. -->
+    <li IfModNotActive="coahuilite.universalsqueaker">1.7/Standalone</li>
+    <li>1.7/Content</li>
   </v1.7>
 </loadFolders>

@@ -1,6 +1,12 @@
 # 贡献指南 · Contributing
 
-This project accepts code and audio contributions. Current contracts are [`docs/project-architecture-contract.md`](./docs/project-architecture-contract.md), [`docs/settings-ui-product-contract-zh.md`](./docs/settings-ui-product-contract-zh.md), and the author guide [`.github/skills/squeaky-voicepack-authoring/SKILL.md`](./.github/skills/squeaky-voicepack-authoring/SKILL.md).
+For SR 1.0.0 on RimWorld 1.7, follow the [US consumer design](docs/sr-1.0-zh.md). For new audio, provide the source URL, creator and CC0 evidence. Keep review copies out of distribution. The 1.6 implementation and its audio baseline are frozen.
+
+For 1.7, keep approved Ogg Vorbis files under `Audio/1.7/<Action>/` and the recording credits in `1.7/AUDIO_RIGHTS.txt`. Use separate folders for age variants and Easter eggs so a normal `AudioGrain_Folder` cannot draw from the wrong pool. Reuse an existing SoundDef when two actions share a clip. Check decoded peaks after encoding.
+
+## Legacy 0.3.x reference
+
+The audio and code notes below document the frozen 1.6 implementation. Its contracts are [`docs/project-architecture-contract.md`](./docs/project-architecture-contract.md), [`docs/settings-ui-product-contract-zh.md`](./docs/settings-ui-product-contract-zh.md), and the author guide [`.github/skills/squeaky-voicepack-authoring/SKILL.md`](./.github/skills/squeaky-voicepack-authoring/SKILL.md).
 
 ## Audio / 音频
 
@@ -27,13 +33,25 @@ The Example clips are public-domain material: the project and its contributors c
 
 ## Local test package / 本地测试包
 
-Build the Dev flavor, then stage only—builds never deploy to RimWorld:
+Use PowerShell 7, Git and the .NET 10 SDK. Run the following command from the repository root.
 
 ```powershell
-dotnet build Source/SqueakyRatkin/SqueakyRatkin.csproj -c Release -p:SqueakyBuildFlavor=Dev
-pwsh scripts/pack-dev.ps1
+pwsh scripts/verify-local.ps1 -PackDev
 ```
 
-Manually install/copy `dist/dev/SqueakyRatkin/` to test. The maintained scripts are `stage-package.ps1`, `pack-dev.ps1`, `pack-steam.ps1`, and `pack-github.ps1`; pack scripts do not compile. `<Version>` in the csproj is the single manually maintained product version.
+Copy `dist/dev/SqueakyRatkin/` to your test installation. For subsequent builds without the full checks, use `pwsh scripts/build-dev.ps1`.
 
-Code contributions are MPL-2.0. Historical release reviews and `OBLIVIONIS.md` record past evidence; use the current contracts and maintenance status for implementation guidance.
+The 1.7 host embeds Framework 0.8.7 from [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6) (commit `814ee1f`). It references Bootstrap 1.0.0.0, compiles the three SDK sources into `SqueakyRatkin.dll` and adds its own protocol 1 requirement to the supplied manifest.
+
+`verify-local.ps1`, `build-dev.ps1` and `build-steam.ps1` prepare the same archive as CI. They reuse a verified copy in `dist/framework/v0.8.6/UniversalSqueaker.Framework.zip` or download [UniversalSqueaker.Framework.zip](https://github.com/Coahuilite/UniversalSqueaker/releases/download/v0.8.6/UniversalSqueaker.Framework.zip). The cache script and the [1.7 project](Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj) verify the pinned SHA-256.
+
+For offline use, restore NuGet packages in advance. If you already have the official framework ZIP, supply its path to `-Archive`. This example reads it from the ignored `dist/` directory.
+
+```powershell
+pwsh scripts/prepare-us-framework.ps1 -Archive ./dist/UniversalSqueaker.Framework.zip
+pwsh scripts/verify-local.ps1 -NoRestore -PackDev
+```
+
+The player download `UniversalSqueaker.zip` cannot be used for embedding. The `pack-*.ps1` scripts stage existing builds. Follow the [release runbook](docs/release-runbook-zh.md) for channel-specific builds. The 1.7 project's `<Version>` is the product version.
+
+Code contributions are MPL-2.0. Use the current contracts and [maintenance status](docs/maintenance-status-zh.md) for implementation guidance. Consult release reviews for observations and Git history for earlier decisions. Follow the [project workflow](AGENTS.md) when recording changes.
