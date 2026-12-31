@@ -9,7 +9,7 @@ Squeaky Ratkin gives NewRatkinPlus Ratkin short squeaks when you select them, se
 The pack includes 52 Ogg files. Young Ratkin have distinct selection, call, social, recreation and movement sounds. Other actions share recordings across ages. See the [recording credits](Notices/AUDIO_RIGHTS.txt).
 
 - **Standalone** — The bundled Universal Squeaker (US) framework plays Ratkin voices by default on a fresh install. In Mod options, open **Squeaky Ratkin** and clear **Enable Ratkin voices** to turn it off.
-- **With Universal Squeaker** — With US enabled, SR loads only the voice pack. Assign Squeaky Ratkin to Ratkin in US and make sure playback is enabled. Removing US and restarting restores your standalone preference.
+- **With Universal Squeaker** — The standalone switch is disabled. Choose **Open US Voices** in Squeaky Ratkin settings. In **Voice packs**, search for **Ratkin** and click **Assign** beside **Squeaky Ratkin**. Disabling US and restarting restores your standalone preference.
 - **Upgrading** — For manual installs, replace the entire SR folder. Merging folders can leave duplicate voice definitions. Keep your settings. Legacy SR settings and third-party VoicePacks are no longer read on 1.7. For new packs see the [US author guide](https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.6/docs/voice-packs-zh.md). SR has no separate tuning or diagnostics panel on 1.7.
 
 ## RimWorld 1.6

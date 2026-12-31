@@ -115,6 +115,7 @@ function Test-LegacyPack($Pack) {
 
 function Test-UsPack($Pack) {
     Assert-True ($Pack.LocalName -ceq 'UniversalSqueaker.UsVoicePackDef' -and $Pack.declaration.subject -ceq 'Ratkin') 'Invalid US pack.'
+    Assert-True ($Pack.label -ceq 'Squeaky Ratkin') 'Missing English pack name.'
     $sounds = $Pack.SelectNodes('declaration/sounds/*')
     Assert-SameItems @($exampleKeys | Where-Object { $_ -notin $ageActions }) @($sounds.LocalName) 'US all-age keys'
     foreach ($sound in $sounds) {
@@ -145,13 +146,27 @@ $coreFolders = @(
     'Pawn/Animal/Boomrat/Boomrat_Call', 'Pawn/Animal/Boomrat/Boomrat_Death',
     'Pawn/Animal/Eating/Rodent', 'Pawn/Animal/GuineaPig/Call', 'Pawn/Animal/GuineaPig/Death'
 )
+function Test-VoiceSettings {
+    $languages = Join-Path $payload '1.7/Languages'
+    $injected = [xml](Get-Content -Raw -LiteralPath (Join-Path $languages 'ChineseSimplified/DefInjected/UniversalSqueaker.UsVoicePackDef/RatkinVoice.xml'))
+    $label = $injected.SelectSingleNode("/LanguageData/$packName.label").InnerText
+    Assert-True ($label.Contains('鼠辈啁啾') -and $label.Contains('Squeaky Ratkin')) 'Expected both search terms in the Chinese pack label.'
+    $keys = 'SR_Title','SR_EnableVoice','SR_ChangeFailed','SR_OptionalUs','SR_FindUs','SR_StandaloneSwitch','SR_Managed','SR_OpenUs','SR_Assign','SR_Unavailable','SR_Restore'
+    foreach ($language in 'English','ChineseSimplified') {
+        $strings = [xml](Get-Content -Raw -LiteralPath (Join-Path $languages "$language/Keyed/SqueakyRatkin.xml"))
+        $translated = @($strings.SelectNodes('/LanguageData/*[normalize-space()]') | ForEach-Object { $_.LocalName })
+        Assert-SameItems $keys $translated "$language settings"
+    }
+}
 [xml]$load = Get-Content -Raw -LiteralPath (Join-Path $payload 'LoadFolders.xml')
 function Test-View([string]$Version, [bool]$WithUs, [string]$ExpectedFolders) {
     $folders = foreach ($item in $load.SelectNodes("/loadFolders/v$Version/li")) {
         if ($item.Attributes.Count) {
-            Assert-True ($item.InnerText -ceq '1.7/Standalone' -and $item.Attributes.Count -eq 1 -and
-                $item.GetAttribute('IfModNotActive') -ceq 'coahuilite.universalsqueaker') 'Unexpected mount condition.'
-            if ($WithUs) { continue }
+            $managed = $item.InnerText -ceq '1.7/Managed'
+            $attribute = if ($managed) { 'IfModActive' } else { 'IfModNotActive' }
+            Assert-True (($managed -or $item.InnerText -ceq '1.7/Standalone') -and $item.Attributes.Count -eq 1 -and
+                $item.GetAttribute($attribute) -ceq 'coahuilite.universalsqueaker') 'Unexpected mount condition.'
+            if ($WithUs -ne $managed) { continue }
         }
         $item.InnerText
     }
@@ -204,8 +219,9 @@ function Test-View([string]$Version, [bool]$WithUs, [string]$ExpectedFolders) {
 Test-ClipInventory
 $clipCounts = Test-SharedSounds
 Test-View '1.6' $false '/,Common,1.6'
-Test-View '1.7' $true  '/,Common,1.7'
+Test-View '1.7' $true  '/,Common,1.7/Managed,1.7'
 Test-View '1.7' $false '/,Common,1.7/Standalone,1.7'
+Test-VoiceSettings
 
 $validatorPath = Join-Path $root 'Source\SqueakyRatkin\SqueakVoicePackModels.cs'
 $validatorText = [System.IO.File]::ReadAllText($validatorPath)

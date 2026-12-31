@@ -19,6 +19,8 @@
     <UsManifest>$(UsPayload)/1.7/UsFramework/Manifest.xml</UsManifest>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../SqueakyRatkin.Managed/SqueakyRatkin.Managed.csproj"
+                      ReferenceOutputAssembly="false" Private="false" AdditionalProperties="Version=$(Version)" />
     <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
     <Reference Include="UniversalSqueaker.Bootstrap" HintPath="$(UsPayload)/1.7/Assemblies/UniversalSqueaker.Bootstrap.dll" Private="false" />
     <Compile Include="$(UsPayload)/SDK/Configuration.cs;$(UsPayload)/SDK/Observations.cs;$(UsPayload)/SDK/UsClient.cs"

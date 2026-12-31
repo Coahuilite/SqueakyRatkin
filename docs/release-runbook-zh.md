@@ -15,7 +15,7 @@ pwsh -File scripts/check-pack-readiness.ps1 -RequireReleaseMetadata -StageFlavor
 pwsh -File scripts/privacy-audit.ps1 -FullHistory -PrePush
 ```
 
-- `verify-local.ps1` 构建两个版本，运行四组 1.6 harness、脚手架和回归检查。按 [LoadFolders.xml](../LoadFolders.xml) 验证 1.6、1.7 纯内容及独立宿主视图，核对共享音频与 SoundDef。加 `-PackRelease` 可接着生成默认版本的发行包。日常试玩用 `-PackDev`，复核开发包时指定 `-StageFlavor dev`。
+- `verify-local.ps1` 构建两个版本，运行四组 1.6 harness、脚手架和回归检查。按 [LoadFolders.xml](../LoadFolders.xml) 验证 1.6、1.7 交接（仅设置入口和语音内容）及独立宿主视图，核对共享音频与 SoundDef。加 `-PackRelease` 可接着生成默认版本的发行包。日常试玩用 `-PackDev`，复核开发包时指定 `-StageFlavor dev`。
 - [pack-release.ps1](../scripts/pack-release.ps1) 重新编译并装配。省略 `-Version` 时使用工程版本。两版均传入 `-p:DebugType=None -p:DebugSymbols=false`。1.6 的冻结代码仅认旧渠道标志，内部固定使用 `-p:SqueakyBuildFlavor=GitHub`，避免落入 Dev。对外 `version.txt` 统一标记 `build=release`。
 - 唯一发行目录为 `dist/release/SqueakyRatkin/`。ZIP 为 `dist/release/SqueakyRatkin-v1.0.1.zip`，顶层保留 `SqueakyRatkin/`。readiness 核对版本、提交、目录与 ZIP 内容、4 份 DLL、1.6 非 Dev 构建、`LICENSE` 和 `Notices/`。`-RequireReleaseMetadata` 仅用于 `-StageFlavor release`。默认运行本地验证，已对同一提交完成验证时可加 `-SkipVerify`。CI 在 PR 和 push 时都打包复核，push 时另上传同一候选 ZIP。
 - [宿主检查](../scripts/standalone-payload.ps1) 核对条件挂载、冻结的 Bootstrap 1.0.0.0（协议 1）、Framework 0.8.7 候选及需求范围 `[0.8.7, 1.0.0)`、SDK 的 `UsClient.Resolve` 禁止内联、PE 调试信息和退役类型。仓库与暂存目录均不得残留 `1.7/Assemblies` 或 `1.7/UsKernel` 下的文件。自动检查不覆盖[实机体验](maintenance-status-zh.md#待验收)或渠道观察。

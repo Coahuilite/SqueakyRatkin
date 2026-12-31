@@ -22,6 +22,19 @@ function Assert-SrAssembly([string]$Path, [switch]$Standalone, [switch]$LegacyRe
         $assembly = $md.GetAssemblyDefinition()
         $name = $md.GetString($assembly.Name)
         if ($name -cne [IO.Path]::GetFileNameWithoutExtension($Path)) { throw "Unexpected assembly: $name" }
+        if ($name -ceq 'SqueakyRatkin.Managed') {
+            # A native launcher must not carry the host, its SDK or settings persistence.
+            foreach ($handle in $md.AssemblyReferences) {
+                $dependency = $md.GetString($md.GetAssemblyReference($handle).Name)
+                if ($dependency -match '^(UniversalSqueaker|SqueakyRatkin)') { throw "Managed launcher references $dependency." }
+            }
+            $members = foreach ($handle in $md.MemberReferences) { $md.GetString($md.GetMemberReference($handle).Name) }
+            $types = foreach ($handle in $md.TypeReferences) { $md.GetString($md.GetTypeReference($handle).Name) }
+            if ('Dialog_ModSettings' -cnotin $types -or 'get_ModHandles' -cnotin $members -or
+                'GetSettings' -cin $members -or 'WriteSettings' -cin $members -or 'ModSettings' -cin $types) {
+                throw 'Expected a settings launcher without its own settings store.'
+            }
+        }
         if ($name -eq 'UniversalSqueaker.Bootstrap' -and ($assembly.Version -ne [version]'1.0.0.0' -or
             (Get-FileHash -LiteralPath $Path).Hash -ne '6e88a1ca259543d422b9767e4d39cd3e71b09d803410996ff6d4fbd5ba8fe4bc')) {
             throw 'Expected the frozen Bootstrap 1.0.0.0 binary.'
@@ -118,6 +131,7 @@ function Assert-SrStandalone([string]$Root, [string]$ProjectRoot = $Root, [switc
     finally { $archive.Dispose() }
 
     Assert-SrAssembly (Join-Path $Root '1.6/Assemblies/SqueakyRatkin.dll') -LegacyRelease:$Release
+    Assert-SrAssembly (Join-Path $Root '1.7/Managed/Assemblies/SqueakyRatkin.Managed.dll')
     Assert-SrAssembly (Join-Path $hostRoot 'Assemblies/SqueakyRatkin.dll') -Standalone
     Assert-SrAssembly $bootstrap
     Assert-SrAssembly $image
