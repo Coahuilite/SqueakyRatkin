@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SR_Title>鼠辈啁啾</SR_Title>
+  <SR_EnableVoice>启用鼠族语音</SR_EnableVoice>
+  <SR_ChangeFailed>鼠族语音切换失败，已保留原来的选择。</SR_ChangeFailed>
+  <SR_StandaloneOn>已开启。单装即可发声，无需分配声音包。</SR_StandaloneOn>
+  <SR_StandaloneOff>已关闭。勾选上方开关即可恢复，无需另装语音模组。</SR_StandaloneOff>
+  <SR_OptionalHeading>Universal Squeaker（可选）</SR_OptionalHeading>
+  <SR_OptionalUs>可以调节音量和回应频率，也可以关闭特定动作的叫声。</SR_OptionalUs>
+  <SR_AfterInstall>启用后，打开「选项 → US 语音 → 声音包分配」。\n为鼠族（Ratkin）分配「鼠辈啁啾」。</SR_AfterInstall>
+  <SR_FindUs>在创意工坊搜索 Universal Squeaker</SR_FindUs>
+  <SR_StandaloneSwitch>独立开关已停用</SR_StandaloneSwitch>
+  <SR_Managed>鼠族语音由 Universal Squeaker 管理</SR_Managed>
+  <SR_Restore>停用 US 并重启游戏后，独立开关会恢复原来的选择。</SR_Restore>
+  <SR_OpenUs>打开 Universal Squeaker 设置面板</SR_OpenUs>
+  <SR_AssignHeading>分配声音包后，鼠族才会发声</SR_AssignHeading>
+  <SR_Assigned>如果已显示「已分配」，无需重复操作。</SR_Assigned>
+  <SR_Search>在「声音包分配」中搜索「{0}」。</SR_Search>
+  <SR_Assign>找到鼠族（Ratkin），若未分配，点击「{0}」。</SR_Assign>
+  <SR_AssignButton>分配</SR_AssignButton>
+  <SR_Unavailable>无法打开设置面板。请在「选项」中查找「US 语音」，或检查 Universal Squeaker 是否已正常加载。</SR_Unavailable>
+</LanguageData>

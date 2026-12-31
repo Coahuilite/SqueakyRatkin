@@ -477,6 +477,7 @@ try {
     }
     $binaries = @($allTracked | Where-Object { $_ -match $binaryExtPattern })
     foreach ($builtDll in @('1.6/Assemblies/SqueakyRatkin.dll', '1.7/Standalone/Assemblies/SqueakyRatkin.dll',
+        '1.7/Managed/Assemblies/SqueakyRatkin.Managed.dll',
         '1.7/Standalone/Assemblies/UniversalSqueaker.Bootstrap.dll', '1.7/Standalone/UsFramework/UniversalSqueaker.Framework.dll')) {
         if ($allTracked -notcontains $builtDll -and (Test-Path -LiteralPath (Join-Path $root $builtDll) -PathType Leaf)) { $binaries += $builtDll }
     }

@@ -70,11 +70,9 @@ public sealed class SqueakyRatkinModStandalone : Mod
     public override void DoSettingsWindowContents(Rect inRect)
     {
         if (!CanEdit || settings == null || voice == null) return;
-        var listing = new Listing_Standard();
-        listing.Begin(inRect);
         bool enabled = settings.Enabled;
-        listing.CheckboxLabeled("SR_EnableVoice".Translate(), ref enabled);
-        listing.End();
+        bool search = VoiceSettingsView.Draw(inRect, ref enabled, managed: false);
+        if (search) Application.OpenURL("https://steamcommunity.com/workshop/browse/?appid=294100&searchtext=Universal%20Squeaker");
         if (enabled == settings.Enabled) return;
 
         if (Publish(voice, enabled)) settings.Enabled = enabled;

@@ -35,11 +35,15 @@ function Assert-ReleaseArchive([string]$Directory, [string]$Tag, [IO.FileInfo[]]
 function Assert-BuildVersions([string]$Directory) {
     $legacy = (Get-Item -LiteralPath (Join-Path $Directory '1.6/Assemblies/SqueakyRatkin.dll')).VersionInfo
     $hostInfo = (Get-Item -LiteralPath (Join-Path $Directory '1.7/Standalone/Assemblies/SqueakyRatkin.dll')).VersionInfo
+    $managed = (Get-Item -LiteralPath (Join-Path $Directory '1.7/Managed/Assemblies/SqueakyRatkin.Managed.dll')).VersionInfo
     if ($legacy.FileVersion -ne "$legacyVersion.0" -or $legacy.ProductVersion -notlike "*$legacyVersion*") {
         throw "Expected frozen RimWorld 1.6 version $legacyVersion."
     }
     if ($hostInfo.FileVersion -ne "$version.0" -or $hostInfo.ProductVersion -notlike "*$version*") {
         throw "Expected RimWorld 1.7 version $version."
+    }
+    if ($managed.FileVersion -cne $hostInfo.FileVersion -or $managed.ProductVersion -cne $hostInfo.ProductVersion) {
+        throw 'Managed settings launcher and standalone versions differ.'
     }
     return $hostInfo.ProductVersion
 }
@@ -76,7 +80,7 @@ $product = Assert-BuildVersions $stage
 $files = @(Get-ChildItem -Force -Recurse -File -LiteralPath $stage)
 $paths = @($files | ForEach-Object { [IO.Path]::GetRelativePath($stage, $_.FullName).Replace('\', '/') })
 $expected = @(Get-SrPackageFiles $root)
-if ((Compare-Object ($expected + 'version.txt') $paths -CaseSensitive) -or @($paths -like '*.dll').Count -ne 4) {
+if ((Compare-Object ($expected + 'version.txt') $paths -CaseSensitive) -or @($paths -like '*.dll').Count -ne 5) {
     throw 'Staged file list differs from the allowlist.'
 }
 foreach ($path in $expected) {
