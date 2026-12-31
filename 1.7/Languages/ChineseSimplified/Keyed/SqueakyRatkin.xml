@@ -3,12 +3,12 @@
   <SR_Title>鼠辈啁啾</SR_Title>
   <SR_EnableVoice>启用鼠族语音</SR_EnableVoice>
   <SR_ChangeFailed>鼠族语音切换失败，已保留原来的选择。</SR_ChangeFailed>
-  <SR_OptionalUs>单装时用上面的开关即可。想调节音量、回应频率或关闭某个动作的叫声？可以选装 Universal Squeaker。</SR_OptionalUs>
+  <SR_OptionalUs>单装时用上面的开关即可。选装 Universal Squeaker 后，还可以调节音量和回应频率，或关闭特定动作的叫声。</SR_OptionalUs>
   <SR_FindUs>在创意工坊搜索 Universal Squeaker</SR_FindUs>
   <SR_StandaloneSwitch>启用鼠族语音（仅限独立模式）</SR_StandaloneSwitch>
   <SR_Managed>鼠族语音由 Universal Squeaker 管理，独立开关暂时停用。</SR_Managed>
   <SR_Restore>停用 Universal Squeaker 并重启游戏后，独立开关会恢复原来的选择。</SR_Restore>
-  <SR_OpenUs>打开 US 语音</SR_OpenUs>
+  <SR_OpenUs>打开 Universal Squeaker 设置面板</SR_OpenUs>
   <SR_Assign>首次使用 US 时，先分配声音包才有声音。在「选项 → US 语音 → 声音包分配」搜索「鼠辈啁啾」，核对鼠族（Ratkin）后点「分配」。</SR_Assign>
   <SR_Unavailable>暂时无法打开 US 语音。请检查 Universal Squeaker 是否已正常加载。</SR_Unavailable>
 </LanguageData>

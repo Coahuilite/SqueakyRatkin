@@ -12,6 +12,7 @@ function Get-SrPackageFiles([string]$Root) {
     '1.6/Defs/SoundDefs/SqueakyRatkin_SoundDefs.xml'
     '1.6/Patches/Ratkin_AddSqueakComp.xml'
     '1.7/Defs/RatkinVoice.xml'
+    '1.7/Textures/UI/SqueakyRatkin/RottyPointing.png'
     '1.7/Managed/Assemblies/SqueakyRatkin.Managed.dll'
     '1.7/Languages/ChineseSimplified/DefInjected/UniversalSqueaker.UsVoicePackDef/RatkinVoice.xml'
     '1.7/Standalone/Assemblies/SqueakyRatkin.dll'

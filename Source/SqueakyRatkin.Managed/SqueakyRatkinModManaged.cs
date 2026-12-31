@@ -15,20 +15,8 @@ public sealed class SqueakyRatkinModManaged(ModContentPack content) : Mod(conten
 
     public override void DoSettingsWindowContents(Rect inRect)
     {
-        var listing = new Listing_Standard();
-        listing.Begin(inRect);
         bool standalone = false;
-        Widgets.CheckboxLabeled(listing.GetRect(30f), "SR_StandaloneSwitch".Translate(), ref standalone, disabled: true);
-        listing.GapLine();
-        listing.Label("SR_Managed".Translate());
-        listing.Label("SR_Assign".Translate());
-        listing.Gap();
-        bool open = listing.ButtonText("SR_OpenUs".Translate(), widthPct: 0.4f);
-        if (unavailable) listing.Label("SR_Unavailable".Translate());
-        listing.Gap();
-        listing.Label("SR_Restore".Translate());
-        listing.End();
-        if (!open) return;
+        if (!VoiceSettingsView.Draw(inRect, ref standalone, managed: true, unavailable)) return;
 
         // Resolve on click so both load orders and language reloads use the current mod handle.
         var us = LoadedModManager.ModHandles.FirstOrDefault(mod =>

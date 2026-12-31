@@ -4,11 +4,11 @@
   <SR_EnableVoice>Enable Ratkin voices</SR_EnableVoice>
   <SR_ChangeFailed>Could not change Ratkin voices. Your previous choice is still in effect.</SR_ChangeFailed>
   <SR_OptionalUs>Playing standalone? The switch above is all you need. Add Universal Squeaker to adjust volume and response frequency or turn off sounds for specific actions.</SR_OptionalUs>
-  <SR_FindUs>Find Universal Squeaker on Steam Workshop</SR_FindUs>
+  <SR_FindUs>Search Workshop for Universal Squeaker</SR_FindUs>
   <SR_StandaloneSwitch>Enable Ratkin voices (standalone only)</SR_StandaloneSwitch>
   <SR_Managed>Universal Squeaker manages Ratkin voices, so the standalone switch is disabled.</SR_Managed>
   <SR_Restore>Disable Universal Squeaker and restart RimWorld to restore your previous standalone choice.</SR_Restore>
-  <SR_OpenUs>Open US Voices</SR_OpenUs>
+  <SR_OpenUs>Open Universal Squeaker Settings Panel</SR_OpenUs>
   <SR_Assign>With US, Ratkin stay silent until you assign their pack. In Options → US Voices → Voice packs, search for Ratkin and click Assign beside Squeaky Ratkin.</SR_Assign>
   <SR_Unavailable>US Voices is unavailable. Check that Universal Squeaker loaded correctly.</SR_Unavailable>
 </LanguageData>

@@ -35,7 +35,7 @@
 启用 US 后，独立开关会暂时停用。首次使用时，需要在 US 里手动分配声音包，鼠族才会发声。
 
 [olist]
-[*]在「鼠辈啁啾」里点[b]打开 US 语音[/b]。也可以点主菜单的 [b]Universal Squeaker[/b] 或选项里的 [b]US 语音[/b]。
+[*]在「鼠辈啁啾」里点[b]打开 Universal Squeaker 设置面板[/b]。也可以点主菜单的 [b]Universal Squeaker[/b] 或选项里的 [b]US 语音[/b]。
 [*]在[b]声音包分配[/b]里搜索「鼠辈啁啾」或 Ratkin。找到鼠族（Ratkin）和「鼠辈啁啾」对应的那一行，点[b]分配[/b]。
 [*]回到游戏，选中一名清醒、未倒地且受你控制的鼠族。还没听见？先检查 US 的播放开关和音量，再打开[b]为什么没响？[/b]，点[b]刷新[/b]查看记录。
 [/olist]
@@ -94,7 +94,7 @@ And here is an adorable little Ratkin... or perhaps not so adorable, but who doe
 US takes over voice management and disables the standalone switch. Your Ratkin stay silent until you assign their pack in US.
 
 [olist]
-[*]In Squeaky Ratkin settings, click [b]Open US Voices[/b]. You can also open [b]Universal Squeaker[/b] on the main menu or [b]US Voices[/b] in Options.
+[*]In Squeaky Ratkin settings, click [b]Open Universal Squeaker Settings Panel[/b]. You can also open [b]Universal Squeaker[/b] on the main menu or [b]US Voices[/b] in Options.
 [*]Under [b]Voice packs[/b], search for Ratkin. Find the row that pairs Ratkin with Squeaky Ratkin and click [b]Assign[/b].
 [*]In game, select an awake Ratkin colonist under your control who isn't downed. Still quiet? Check US playback and volume, then open [b]Why no sound?[/b] and click [b]Refresh[/b].
 [/olist]

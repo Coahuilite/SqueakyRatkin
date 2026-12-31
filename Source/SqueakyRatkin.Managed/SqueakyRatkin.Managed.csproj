@@ -10,6 +10,7 @@
     <OutputPath>../../1.7/Managed/Assemblies/</OutputPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../SqueakyRatkin.1.7/VoiceSettingsView.cs" Link="VoiceSettingsView.cs" />
     <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
   </ItemGroup>
 </Project>
