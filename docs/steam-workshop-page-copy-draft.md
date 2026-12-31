@@ -1,6 +1,6 @@
 # Workshop 页面文案维护源
 
-> 1.7 引导改版草稿，尚未发布。正文暂沿用当前版本号，发布前按实际交付版本核对。历史页面证据见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)。游戏内 Update 不会自动替换既有页面正文。
+> 1.0.2 工坊候选文案，尚未发布。历史页面证据见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)。游戏内 Update 不会自动替换既有页面正文。
 
 两个正文 BBCode 区块可分别粘贴；更新说明维护于 [英文 CHANGELOG](CHANGELOG.md) 与 [中文 CHANGELOG](CHANGELOG.zh-CN.md)，本次 Change Notes 由维护者在游戏内手工录入，不在本文件重复或外部同步。
 
@@ -16,10 +16,10 @@
 
 ```bbcode
 [h2]⚠ 3A 大作声明[/h2]
-本模组由 AI 规划、AI 编程、AI 维护，并由人类维护者审查、测试、打包和发布。
+本模组由 AI 规划、AI 编程、AI 维护，并由人类维护者审查、测试、打包和发布。设置页中的罗蒂插图以 NewRatkinPlus 的叙事者原画为参考，由 AI 辅助重绘。她怀中的物件直接取自该原画。
 
 [h1]鼠辈啁啾[/h1]
-[b]模组版本：[/b]1.0.1
+[b]模组版本：[/b]1.0.2
 [b]适用版本：[/b]RimWorld 1.6 / 1.7
 
 鼠族当然不是不会说话。
@@ -36,7 +36,7 @@
 
 [olist]
 [*]在「鼠辈啁啾」里点[b]打开 Universal Squeaker 设置面板[/b]。也可以点主菜单的 [b]Universal Squeaker[/b] 或选项里的 [b]US 语音[/b]。
-[*]在[b]声音包分配[/b]里搜索「鼠辈啁啾」或 Ratkin。找到鼠族（Ratkin）和「鼠辈啁啾」对应的那一行，点[b]分配[/b]。
+[*]在[b]声音包分配[/b]里搜索「鼠辈啁啾」。找到鼠族（Ratkin）对应的那一行，若未分配，点[b]分配[/b]。若已显示「已分配」，可跳过这一步。
 [*]回到游戏，选中一名清醒、未倒地且受你控制的鼠族。还没听见？先检查 US 的播放开关和音量，再打开[b]为什么没响？[/b]，点[b]刷新[/b]查看记录。
 [/olist]
 
@@ -75,10 +75,10 @@
 
 ```bbcode
 [h2]⚠ AI-Generated Work Disclosure[/h2]
-This mod was planned, programmed, and maintained by AI, and is reviewed, tested, packaged, and published by a human maintainer.
+AI helps plan, program, and maintain this mod. A human maintainer reviews, tests, packages, and publishes it. The AI-assisted illustration of Rotty Milden in the settings panel is based on her NewRatkinPlus storyteller portrait. The item in her arms comes directly from that portrait.
 
 [h1]Squeaky Ratkin[/h1]
-[b]Mod version:[/b] 1.0.1
+[b]Mod version:[/b] 1.0.2
 [b]Game version:[/b] RimWorld 1.6 / 1.7
 
 It is not that Ratkin cannot speak.
@@ -95,7 +95,7 @@ US takes over voice management and disables the standalone switch. Your Ratkin s
 
 [olist]
 [*]In Squeaky Ratkin settings, click [b]Open Universal Squeaker Settings Panel[/b]. You can also open [b]Universal Squeaker[/b] on the main menu or [b]US Voices[/b] in Options.
-[*]Under [b]Voice packs[/b], search for Ratkin. Find the row that pairs Ratkin with Squeaky Ratkin and click [b]Assign[/b].
+[*]Under [b]Voice packs[/b], search for [b]Squeaky Ratkin[/b]. If the Ratkin row is unassigned, click [b]Assign[/b]. If it already says [b]Assigned[/b], skip this step.
 [*]In game, select an awake Ratkin colonist under your control who isn't downed. Still quiet? Check US playback and volume, then open [b]Why no sound?[/b] and click [b]Refresh[/b].
 [/olist]
 
@@ -132,4 +132,4 @@ Third-party VoicePack authors should state appropriate licenses for their audio,
 
 ## 文案状态
 
-待维护者审阅和预览。按 Unicode 码点统计，LF 换行，去掉代码围栏和尾换行，中文正文 1957 字符，英文正文 3959 字符。
+待维护者审阅和预览。按 Unicode 码点统计，LF 换行，去掉代码围栏和尾换行，中文正文 2041 字符，英文正文 4185 字符。
