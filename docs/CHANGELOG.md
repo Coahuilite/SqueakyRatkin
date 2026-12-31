@@ -2,7 +2,7 @@
 
 Keep Unreleased first and preserve the existing published entries, newest first. Replace the Unreleased heading with the actual UTC+8 release time when publishing and keep both languages synchronized. Later Workshop updates are not an Initial Workshop Upload.
 
-## Unreleased
+## [2027-01-01 07:38 UTC+8] Version 1.0.2
 
 - On RimWorld 1.7, you can now open Universal Squeaker (US) settings directly from Squeaky Ratkin when US is enabled. Search for **Squeaky Ratkin** in **Voice packs**. If the Ratkin row is unassigned, click **Assign**.
 - Playing standalone? The voice switch still works on its own. The optional Workshop button helps you find Universal Squeaker.

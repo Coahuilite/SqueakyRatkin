@@ -2,6 +2,10 @@
 
 > [SR 1.0.x 合同](sr-1.0-zh.md)另列。本文记录版本状态、待决项和证据边界。历史取舍从 Git 追溯。长期约束见 [架构合同](project-architecture-contract.md)、[设置合同](settings-ui-product-contract-zh.md) 和 [日志协议](logging-protocol.md)。发布步骤见 [runbook](release-runbook-zh.md)。
 
+## 1.0.2 已发布至 GitHub
+
+[正式资产与实机核对记录](release_review/release-1.0.2-review-zh.md)已归档。Steam 上传副本已核验，等待维护者在游戏内更新既有条目。
+
 ## 1.0.1 发布准备
 
 为修复 1.7 单装时模组选项文字消失的问题，1.0.1 已固定至公开的 [Universal Squeaker v0.8.7](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.7)（`3c25fd8`）交付的 `UniversalSqueaker.Framework.zip`（SHA-256 `8547c4d8...`），检查 `UsClient.Resolve` 禁止内联，保留实时写权判断。Framework 仍为 0.8.7，Bootstrap 1.0.0.0（`6e88a1ca...`）逐字节不变。
