@@ -3,12 +3,20 @@
   <SR_Title>Squeaky Ratkin</SR_Title>
   <SR_EnableVoice>Enable Ratkin voices</SR_EnableVoice>
   <SR_ChangeFailed>Could not change Ratkin voices. Your previous choice is still in effect.</SR_ChangeFailed>
-  <SR_OptionalUs>Playing standalone? The switch above is all you need. Add Universal Squeaker to adjust volume and response frequency or turn off sounds for specific actions.</SR_OptionalUs>
+  <SR_StandaloneOn>Voices are on. No extra setup or pack assignment needed.</SR_StandaloneOn>
+  <SR_StandaloneOff>Voices are off. Check the box above to turn them back on.</SR_StandaloneOff>
+  <SR_OptionalHeading>Universal Squeaker (optional)</SR_OptionalHeading>
+  <SR_OptionalUs>Adjust volume and response frequency or turn off sounds for specific actions.</SR_OptionalUs>
+  <SR_AfterInstall>After enabling US, go to Options → US Voices → Voice packs.\nAssign Squeaky Ratkin to Ratkin.</SR_AfterInstall>
   <SR_FindUs>Search Workshop for Universal Squeaker</SR_FindUs>
-  <SR_StandaloneSwitch>Enable Ratkin voices (standalone only)</SR_StandaloneSwitch>
-  <SR_Managed>Universal Squeaker manages Ratkin voices, so the standalone switch is disabled.</SR_Managed>
-  <SR_Restore>Disable Universal Squeaker and restart RimWorld to restore your previous standalone choice.</SR_Restore>
+  <SR_StandaloneSwitch>Standalone switch disabled</SR_StandaloneSwitch>
+  <SR_Managed>Universal Squeaker manages Ratkin voices</SR_Managed>
+  <SR_Restore>Disabling US and restarting RimWorld restores your previous standalone setting.</SR_Restore>
   <SR_OpenUs>Open Universal Squeaker Settings Panel</SR_OpenUs>
-  <SR_Assign>With US, Ratkin stay silent until you assign their pack. In Options → US Voices → Voice packs, search for Ratkin and click Assign beside Squeaky Ratkin.</SR_Assign>
-  <SR_Unavailable>US Voices is unavailable. Check that Universal Squeaker loaded correctly.</SR_Unavailable>
+  <SR_AssignHeading>Assign a pack to hear Ratkin voices</SR_AssignHeading>
+  <SR_Assigned>If the pack already says Assigned, you’re all set.</SR_Assigned>
+  <SR_Search>In Voice packs, search for {0}.</SR_Search>
+  <SR_Assign>If Ratkin is unassigned, click {0} in its row.</SR_Assign>
+  <SR_AssignButton>Assign</SR_AssignButton>
+  <SR_Unavailable>Could not open the panel. Look for US Voices in Options or check that Universal Squeaker loaded correctly.</SR_Unavailable>
 </LanguageData>

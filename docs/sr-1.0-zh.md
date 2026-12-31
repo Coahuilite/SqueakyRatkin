@@ -16,6 +16,8 @@ SR 是 Universal Squeaker（US）的语音内容包。保留 `coahuilite.squeaky
 
 两个模式共用[设置页布局](../Source/SqueakyRatkin.1.7/VoiceSettingsView.cs)。罗蒂和头顶的小白鼠向左指，罗蒂指尖与纵向居中的按钮对齐。单装时按钮在创意工坊搜索 Universal Squeaker，接管时直接打开其设置面板。插图缺失时仍保留文字和按钮，不弹窗。
 
+单装页优先展示可用的语音开关及其状态，US 标为可选。接管页先标明管理方，停用的独立开关不显示红叉，以免被误读为当前语音状态。按钮下按操作顺序突出搜索词和「分配」。SR 不查询 US 分配记录，已分配的玩家可跳过提示。恢复独立设置的说明放在操作区外。
+
 [引导插图](../1.7/Textures/UI/SqueakyRatkin/RottyPointing.png)以 Ratkin 的叙事者 Rotty Milden 为原型重绘。手持物直接取自 Ratkin 的 `Storyteller/RK_STORY.png`，保留原有轮廓和明暗。替换插图时按指尖相对画布高度校准 `FingerY`。
 
 ## 实现与配置

@@ -151,11 +151,16 @@ function Test-VoiceSettings {
     $injected = [xml](Get-Content -Raw -LiteralPath (Join-Path $languages 'ChineseSimplified/DefInjected/UniversalSqueaker.UsVoicePackDef/RatkinVoice.xml'))
     $label = $injected.SelectSingleNode("/LanguageData/$packName.label").InnerText
     Assert-True ($label.Contains('鼠辈啁啾') -and $label.Contains('Squeaky Ratkin')) 'Expected both search terms in the Chinese pack label.'
-    $keys = 'SR_Title','SR_EnableVoice','SR_ChangeFailed','SR_OptionalUs','SR_FindUs','SR_StandaloneSwitch','SR_Managed','SR_OpenUs','SR_Assign','SR_Unavailable','SR_Restore'
+    $keys = 'SR_Title','SR_EnableVoice','SR_ChangeFailed','SR_StandaloneOn','SR_StandaloneOff',
+        'SR_OptionalHeading','SR_OptionalUs','SR_AfterInstall','SR_FindUs','SR_StandaloneSwitch',
+        'SR_Managed','SR_OpenUs','SR_AssignHeading','SR_Assigned','SR_Search','SR_Assign','SR_AssignButton','SR_Unavailable','SR_Restore'
     foreach ($language in 'English','ChineseSimplified') {
         $strings = [xml](Get-Content -Raw -LiteralPath (Join-Path $languages "$language/Keyed/SqueakyRatkin.xml"))
         $translated = @($strings.SelectNodes('/LanguageData/*[normalize-space()]') | ForEach-Object { $_.LocalName })
         Assert-SameItems $keys $translated "$language settings"
+        foreach ($step in 'SR_Search', 'SR_Assign') {
+            Assert-True ($strings.LanguageData.$step.Contains('{0}')) "$language $step must identify the exact search term or action."
+        }
     }
 }
 [xml]$load = Get-Content -Raw -LiteralPath (Join-Path $payload 'LoadFolders.xml')
