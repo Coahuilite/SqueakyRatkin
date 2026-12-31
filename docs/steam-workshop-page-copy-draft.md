@@ -1,6 +1,6 @@
 # Workshop 页面文案维护源
 
-> SR 1.0.1 待审稿，尚未发布。历史页面证据见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)。游戏内 Update 不会自动替换既有页面正文。
+> 1.7 引导改版草稿，尚未发布。正文暂沿用当前版本号，发布前按实际交付版本核对。历史页面证据见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)。游戏内 Update 不会自动替换既有页面正文。
 
 两个正文 BBCode 区块可分别粘贴；更新说明维护于 [英文 CHANGELOG](CHANGELOG.md) 与 [中文 CHANGELOG](CHANGELOG.zh-CN.md)，本次 Change Notes 由维护者在游戏内手工录入，不在本文件重复或外部同步。
 
@@ -28,6 +28,20 @@
 
 这里还有一只可爱的鼠鼠……或者不可爱，但谁不喜欢鼠鼠呢？
 
+[h2]RimWorld 1.7[/h2]
+[b]无需另装声音框架。[/b]新装默认开启，在「Mod选项 → 鼠辈啁啾」里可以开关鼠族语音。想调音量、回应频率或关闭某个动作的叫声，可以选装 [url=https://steamcommunity.com/workshop/browse/?appid=294100&searchtext=Universal+Squeaker]Universal Squeaker[/url]（US）。
+
+[b]装了 US 后，鼠鼠突然不叫了？[/b]
+启用 US 后，独立开关会暂时停用。首次使用时，需要在 US 里手动分配声音包，鼠族才会发声。
+
+[olist]
+[*]在「鼠辈啁啾」里点[b]打开 US 语音[/b]。也可以点主菜单的 [b]Universal Squeaker[/b] 或选项里的 [b]US 语音[/b]。
+[*]在[b]声音包分配[/b]里搜索「鼠辈啁啾」或 Ratkin。找到鼠族（Ratkin）和「鼠辈啁啾」对应的那一行，点[b]分配[/b]。
+[*]回到游戏，选中一名清醒、未倒地且受你控制的鼠族。还没听见？先检查 US 的播放开关和音量，再打开[b]为什么没响？[/b]，点[b]刷新[/b]查看记录。
+[/olist]
+
+无需重装或删除设置。停用 US 并重启游戏后，单装时的选择会恢复。
+
 [h2]不同动作，各有节奏[/h2]
 [list]
 [*][b]日常与状态：[/b]Call、Eat、Sleep、Wounded。
@@ -36,20 +50,16 @@
 [*][b]危险与转折：[/b]Attack、MentalBreak、Death。
 [/list]
 
-[h2]RimWorld 1.7[/h2]
-幼年鼠族在选中、呼叫、社交、娱乐和移动时有自己的声音。其余动作由各年龄共用录音。
-
-单装时，新装默认有声。打开模组选项里的「鼠辈啁啾」，就能用「启用鼠族语音」开关控制声音。
-
-启用 Universal Squeaker 时，请在它的语音包页面为鼠族分配 Squeaky Ratkin。鼠辈啁啾会隐藏自己的设置入口。移除 Universal Squeaker 并重启后，单装时的选择会恢复。
+在 RimWorld 1.7 中，幼年鼠族在选中、呼叫、社交、娱乐和移动时有自己的声音，其余动作由各年龄共用录音。开启彩蛋音效后，成年鼠族玩得开心时，偶尔会漏出一声格外圆润的神秘吱叫——大概是哪位远房毛球亲戚来串了门。
 
 [h2]兼容性[/h2]
-适用于 NewRatkinPlus，无需官方 DLC。依赖见本页 Steam 依赖栏。RimWorld 1.6 保留原有设置和第三方 VoicePack 支持。内置包使用校准录音，增加受伤叫声，各年龄共用录音，无娱乐彩蛋。1.7 不读取旧设置或旧版第三方包。
+适用于 NewRatkinPlus，无需官方 DLC。依赖见本页 Steam 依赖栏。RimWorld 1.6 保留原有设置和第三方 VoicePack 支持，内置包改用校准录音并增加受伤叫声（各年龄共用录音，无娱乐彩蛋）。1.7 不读取旧设置或旧版第三方包。
 
 [h2]下载、指南与反馈[/h2]
 [list]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/releases]GitHub Releases[/url]
-[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.6/docs/voice-packs-zh.md]1.7 US 语音包作者指南（中文）[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/main/docs/player-guide-zh.md]US 玩家指南与排障[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.7/docs/voice-packs-zh.md]语音包作者指南（中文）[/url]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/issues]GitHub Issues：问题反馈[/url]
 [/list]
 
@@ -58,7 +68,7 @@
 
 第三方 VoicePack 作者应为自己的音频、文本及其他内容声明适当许可，只发布有权分发的素材。
 
-[i]躲避泰南耀斑的鼠鼠们正在窃窃私语。[/i]
+[i]要是鼠窝里偶尔传出几声格外圆润的响动，嘘——别给《仇恨吱书》添新页。[/i]
 ```
 
 ## English BBCode
@@ -77,6 +87,20 @@ Squeaky Ratkin adds optional, action-based sound feedback to NewRatkinPlus Ratki
 
 And here is an adorable little Ratkin... or perhaps not so adorable, but who does not like Ratkin?
 
+[h2]RimWorld 1.7[/h2]
+[b]Squeaky Ratkin works without a separate voice framework.[/b] Voices are on by default for new installs. You can turn them off in Mod options → Squeaky Ratkin. For volume, response frequency and individual action switches, you can also install [url=https://steamcommunity.com/workshop/browse/?appid=294100&searchtext=Universal+Squeaker]Universal Squeaker[/url] (US).
+
+[b]Did your Ratkin go quiet after you enabled US?[/b]
+US takes over voice management and disables the standalone switch. Your Ratkin stay silent until you assign their pack in US.
+
+[olist]
+[*]In Squeaky Ratkin settings, click [b]Open US Voices[/b]. You can also open [b]Universal Squeaker[/b] on the main menu or [b]US Voices[/b] in Options.
+[*]Under [b]Voice packs[/b], search for Ratkin. Find the row that pairs Ratkin with Squeaky Ratkin and click [b]Assign[/b].
+[*]In game, select an awake Ratkin colonist under your control who isn't downed. Still quiet? Check US playback and volume, then open [b]Why no sound?[/b] and click [b]Refresh[/b].
+[/olist]
+
+There’s no need to reinstall or delete your settings. Disabling US and restarting RimWorld restores your standalone choice.
+
 [h2]Different actions, different rhythms[/h2]
 [list]
 [*][b]Daily life and condition:[/b] Call, Eat, Sleep, and Wounded.
@@ -85,31 +109,27 @@ And here is an adorable little Ratkin... or perhaps not so adorable, but who doe
 [*][b]Danger and turning points:[/b] Attack, MentalBreak, and Death.
 [/list]
 
-[h2]RimWorld 1.7[/h2]
-Young Ratkin have their own selection, call, social, recreation and movement sounds. All ages share recordings for the other actions.
-
-Ratkin voices are on by default for new standalone installs. Open Squeaky Ratkin in Mod options and toggle Enable Ratkin voices to change this.
-
-If you enable Universal Squeaker, assign Squeaky Ratkin to Ratkin on its Voice packs page. The separate Squeaky Ratkin settings entry disappears. Removing Universal Squeaker and restarting restores your standalone choice.
+In RimWorld 1.7, young Ratkin have their own selection, call, social, recreation, and movement sounds. All ages share recordings for the other actions. With Easter eggs enabled, adult Ratkin at play may occasionally let out an unusually round, mysteriously upbeat wheek—perhaps a distant furry cousin stopped by.
 
 [h2]Compatibility[/h2]
-Made for NewRatkinPlus. All official DLC are optional. See the Steam dependency panel for requirements. RimWorld 1.6 retains the original settings and third-party VoicePack support. Its built-in pack uses level-matched clips with more wounded sounds. All ages share the same recordings on 1.6, with no recreation Easter egg. RimWorld 1.7 ignores legacy settings and packs.
+Made for NewRatkinPlus. All official DLC are optional. See the Steam dependency panel for requirements. RimWorld 1.6 retains the original settings and third-party VoicePack support. Its built-in pack now uses level-matched clips with more wounded sounds (shared across ages, no recreation Easter egg). RimWorld 1.7 ignores legacy settings and packs.
 
 [h2]Downloads, guide, and feedback[/h2]
 [list]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/releases]GitHub Releases[/url]
-[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.6/docs/voice-packs-zh.md]1.7 US Voice Pack Guide (Chinese)[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/main/docs/player-guide.md]US player guide and troubleshooting[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.7/docs/voice-packs-zh.md]Voice pack author guide (Chinese)[/url]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/issues]GitHub Issues[/url]
 [/list]
 
 [h2]License and audio rights[/h2]
-The code is licensed under MPL-2.0. Recordings include public-domain clips and CC0 material from Freesound. The project and contributors claim no copyright or related rights in the public-domain clips. See Notices/AUDIO_RIGHTS.txt in the package for sources, credits and terms. RimWorld assets are not redistributed.
+The code is licensed under MPL-2.0. Recordings include public-domain clips and CC0 material from Freesound. The project and contributors claim no copyright or related rights in the public-domain clips. See Notices/AUDIO_RIGHTS.txt in the package for sources, credits, and terms. RimWorld assets are not redistributed.
 
 Third-party VoicePack authors should state appropriate licenses for their audio, text, and other content and distribute only material they have the right to share.
 
-[i]The Ratkin are whispering among themselves after dodging Tynan's modpocalypse.[/i]
+[i]Should an unusually round whistle echo from the burrow, keep quiet—no need to give The Book of Squeakudges another page.[/i]
 ```
 
 ## 文案状态
 
-待维护者审阅和预览。按 Unicode 码点统计，LF 换行，去掉代码围栏和尾换行，中文正文 1366 字符，英文正文 2847 字符。
+待维护者审阅和预览。按 Unicode 码点统计，LF 换行，去掉代码围栏和尾换行，中文正文 1957 字符，英文正文 3959 字符。
