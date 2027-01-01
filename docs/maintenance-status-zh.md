@@ -2,6 +2,10 @@
 
 > [SR 1.0.x 合同](sr-1.0-zh.md)另列。本文记录版本状态、待决项和证据边界。历史取舍从 Git 追溯。长期约束见 [架构合同](project-architecture-contract.md)、[设置合同](settings-ui-product-contract-zh.md) 和 [日志协议](logging-protocol.md)。发布步骤见 [runbook](release-runbook-zh.md)。
 
+## 1.0.3 独立宿主修复候选
+
+1.7 单装随包提供 Framework 0.8.8。官方 US 启用时不加载这份副本，需更新官方 US。今后遇到框架修复，分别检查两种模式实际加载的版本。验证持续静音时，在隔离环境延后原生音频池就绪，开局前只恢复原生资源，再核对独立开关、绑定和幼年选中声候选。正常冷启动无法覆盖首次绑定被拒后的恢复。
+
 ## 1.0.2 已发布至 GitHub 和 Steam
 
 [正式资产与实机核对记录](release_review/release-1.0.2-review-zh.md)已归档。维护者已确认 Steam 上传成功。工坊中英正文已与[维护稿](steam-workshop-page-copy-draft.md)核对。更新说明与正文分开维护。

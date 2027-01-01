@@ -4,21 +4,21 @@
 
 ## 本地验证与单一发行包
 
-1.7 的 [工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)固定公开 [US v0.8.7](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.7) 框架 ZIP 的 SHA-256。本地和 CI 使用同一[缓存脚本](../scripts/prepare-us-framework.ps1)从上游发布地址拉取并核验（亦支持[离线导入](../CONTRIBUTING.md#local-test-package--本地测试包)）。NuGet 依赖可提前还原，验证与打包时加 `-NoRestore`。此参数不跳过框架检查。
+1.7 的 [工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)固定公开 [US v0.8.8](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.8) 框架 ZIP 的 SHA-256。本地和 CI 使用同一[缓存脚本](../scripts/prepare-us-framework.ps1)从上游发布地址拉取并核验（亦支持[离线导入](../CONTRIBUTING.md#local-test-package--本地测试包)）。NuGet 依赖可提前还原，验证与打包时加 `-NoRestore`。此参数不跳过框架检查。
 
 在干净的版本提交上运行以下命令。本地打包无需 tag。
 
 ```powershell
 pwsh -File scripts/verify-local.ps1
-pwsh -File scripts/pack-release.ps1 -Version v1.0.2
+pwsh -File scripts/pack-release.ps1 -Version v1.0.3
 pwsh -File scripts/check-pack-readiness.ps1 -RequireReleaseMetadata -StageFlavor release
 pwsh -File scripts/privacy-audit.ps1 -FullHistory -PrePush
 ```
 
 - `verify-local.ps1` 构建两个版本，运行四组 1.6 harness、脚手架和回归检查。按 [LoadFolders.xml](../LoadFolders.xml) 验证 1.6、1.7 交接（仅设置入口和语音内容）及独立宿主视图，核对共享音频与 SoundDef。加 `-PackRelease` 可接着生成默认版本的发行包。日常试玩用 `-PackDev`，复核开发包时指定 `-StageFlavor dev`。
 - [pack-release.ps1](../scripts/pack-release.ps1) 重新编译并装配。省略 `-Version` 时使用工程版本。两版均传入 `-p:DebugType=None -p:DebugSymbols=false`。1.6 的冻结代码仅认旧渠道标志，内部固定使用 `-p:SqueakyBuildFlavor=GitHub`，避免落入 Dev。对外 `version.txt` 统一标记 `build=release`。
-- 唯一发行目录为 `dist/release/SqueakyRatkin/`。ZIP 为 `dist/release/SqueakyRatkin-v1.0.2.zip`，顶层保留 `SqueakyRatkin/`。readiness 核对版本、提交、目录与 ZIP 内容、5 份 DLL、1.6 非 Dev 构建、`LICENSE` 和 `Notices/`。`-RequireReleaseMetadata` 仅用于 `-StageFlavor release`。默认运行本地验证，已对同一提交完成验证时可加 `-SkipVerify`。CI 在 PR 和 push 时都打包复核，push 时另上传同一候选 ZIP。
-- [宿主检查](../scripts/standalone-payload.ps1) 核对条件挂载、冻结的 Bootstrap 1.0.0.0（协议 1）、Framework 0.8.7 候选及需求范围 `[0.8.7, 1.0.0)`、SDK 的 `UsClient.Resolve` 禁止内联、PE 调试信息和退役类型。仓库与暂存目录均不得残留 `1.7/Assemblies` 或 `1.7/UsKernel` 下的文件。自动检查不覆盖[实机体验](maintenance-status-zh.md#待验收)或渠道观察。
+- 唯一发行目录为 `dist/release/SqueakyRatkin/`。ZIP 为 `dist/release/SqueakyRatkin-v1.0.3.zip`，顶层保留 `SqueakyRatkin/`。readiness 核对版本、提交、目录与 ZIP 内容、5 份 DLL、1.6 非 Dev 构建、`LICENSE` 和 `Notices/`。`-RequireReleaseMetadata` 仅用于 `-StageFlavor release`。默认运行本地验证，已对同一提交完成验证时可加 `-SkipVerify`。CI 在 PR 和 push 时都打包复核，push 时另上传同一候选 ZIP。
+- [宿主检查](../scripts/standalone-payload.ps1) 核对条件挂载、冻结的 Bootstrap 1.0.0.0（协议 1）、Framework 0.8.8 候选及需求范围 `[0.8.7, 1.0.0)`、SDK 的 `UsClient.Resolve` 禁止内联、PE 调试信息和退役类型。仓库与暂存目录均不得残留 `1.7/Assemblies` 或 `1.7/UsKernel` 下的文件。自动检查不覆盖[实机体验](maintenance-status-zh.md#待验收)或渠道观察。
 - 每次 push 前运行完整隐私命令，覆盖跟踪树、可达历史、身份、干净树、main、待推送提交与 tag 集合。每个新 clone 执行一次 `pwsh -File scripts/install-hooks.ps1`，已有自定义 hooksPath 时先协调。自动 pre-push hook、CI 和 Release CI 运行 `-FullHistory`，发布前仍单独加 `-PrePush`。
 
 ## 发布顺序

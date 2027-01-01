@@ -2,6 +2,11 @@
 
 Keep Unreleased first and preserve the existing published entries, newest first. Replace the Unreleased heading with the actual UTC+8 release time when publishing and keep both languages synchronized. Later Workshop updates are not an Initial Workshop Upload.
 
+## [Unreleased] Version 1.0.3
+
+- Fixed a RimWorld 1.7 issue where Ratkin could stay silent if their sounds finished loading late. Standalone players can update Squeaky Ratkin and restart the game. Your voice switch setting is preserved.
+- If Universal Squeaker manages your voices, update it to 0.8.8 or later as well. Existing assignments are preserved. RimWorld 1.6 is unchanged.
+
 ## [2027-01-01 07:38 UTC+8] Version 1.0.2
 
 - On RimWorld 1.7, you can now open Universal Squeaker (US) settings directly from Squeaky Ratkin when US is enabled. Search for **Squeaky Ratkin** in **Voice packs**. If the Ratkin row is unassigned, click **Assign**.

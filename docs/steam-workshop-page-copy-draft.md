@@ -1,6 +1,6 @@
 # Workshop 页面文案维护源
 
-> 1.0.2 工坊文案维护稿。中英正文的核对范围见 [1.0.2 发布记录](release_review/release-1.0.2-review-zh.md)。历史页面证据见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)。游戏内 Update 不会自动替换既有页面正文。
+> 1.0.3 工坊文案维护稿。中英正文的核对范围见 [1.0.2 发布记录](release_review/release-1.0.2-review-zh.md)。历史页面证据见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)。游戏内 Update 不会自动替换既有页面正文。
 
 两个正文 BBCode 区块可分别粘贴；更新说明维护于 [英文 CHANGELOG](CHANGELOG.md) 与 [中文 CHANGELOG](CHANGELOG.zh-CN.md)，本次 Change Notes 由维护者在游戏内手工录入，不在本文件重复或外部同步。
 
@@ -19,7 +19,7 @@
 本模组由 AI 规划、AI 编程、AI 维护，并由人类维护者审查、测试、打包和发布。设置页中的罗蒂插图以 NewRatkinPlus 的叙事者原画为参考，由 AI 辅助重绘。她怀中的物件直接取自该原画。
 
 [h1]鼠辈啁啾[/h1]
-[b]模组版本：[/b]1.0.2
+[b]模组版本：[/b]1.0.3
 [b]适用版本：[/b]RimWorld 1.6 / 1.7
 
 鼠族当然不是不会说话。
@@ -59,7 +59,7 @@
 [list]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/releases]GitHub Releases[/url]
 [*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/main/docs/player-guide-zh.md]US 玩家指南与排障[/url]
-[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.7/docs/voice-packs-zh.md]语音包作者指南（中文）[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.8/docs/voice-packs-zh.md]语音包作者指南（中文）[/url]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/issues]GitHub Issues：问题反馈[/url]
 [/list]
 
@@ -78,7 +78,7 @@
 AI helps plan, program, and maintain this mod. A human maintainer reviews, tests, packages, and publishes it. The AI-assisted illustration of Rotty Milden in the settings panel is based on her NewRatkinPlus storyteller portrait. The item in her arms comes directly from that portrait.
 
 [h1]Squeaky Ratkin[/h1]
-[b]Mod version:[/b] 1.0.2
+[b]Mod version:[/b] 1.0.3
 [b]Game version:[/b] RimWorld 1.6 / 1.7
 
 It is not that Ratkin cannot speak.
@@ -118,7 +118,7 @@ Made for NewRatkinPlus. All official DLC are optional. See the Steam dependency 
 [list]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/releases]GitHub Releases[/url]
 [*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/main/docs/player-guide.md]US player guide and troubleshooting[/url]
-[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.7/docs/voice-packs-zh.md]Voice pack author guide (Chinese)[/url]
+[*][url=https://github.com/Coahuilite/UniversalSqueaker/blob/v0.8.8/docs/voice-packs-zh.md]Voice pack author guide (Chinese)[/url]
 [*][url=https://github.com/Coahuilite/SqueakyRatkin/issues]GitHub Issues[/url]
 [/list]
 
