@@ -20,14 +20,14 @@ For a third-party 1.6 pack, use [new-voicepack.ps1](scripts/new-voicepack.ps1) a
 
 Use PowerShell 7, Git and the .NET 10 SDK. The [1.7 project](Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj) sets the product version and pins the SHA-256 of `UniversalSqueaker.Framework.zip`. The host references Bootstrap 1.0.0.0, compiles three SDK sources into `SqueakyRatkin.dll` and adds a protocol 1 requirement for Framework `[0.8.7, 1.0.0)`.
 
-SR 1.0.1 uses the US v0.8.7 release candidate. To seed the cache, place the matching framework archive in the ignored `dist/` directory and run these commands from the repository root.
+The standalone host uses the published US v0.8.8 framework archive. To seed the cache, place the matching framework archive in the ignored `dist/` directory and run these commands from the repository root.
 
 ```powershell
 pwsh -File scripts/prepare-us-framework.ps1 -Archive ./dist/UniversalSqueaker.Framework.zip
 pwsh -File scripts/verify-local.ps1 -PackDev
 ```
 
-Local builds and CI reuse `dist/framework/v0.8.7/UniversalSqueaker.Framework.zip` after verification. Without a valid cache or local import, preparation requests the [v0.8.7 framework asset](https://github.com/Coahuilite/UniversalSqueaker/releases/download/v0.8.7/UniversalSqueaker.Framework.zip). This requires a published asset matching the pin. The player ZIP cannot supply the SDK. For offline use also restore NuGet packages in advance and add `-NoRestore` to the verification command.
+Local builds and CI reuse `dist/framework/v0.8.8/UniversalSqueaker.Framework.zip` after verification. Without a valid cache or local import, preparation requests the [v0.8.8 framework asset](https://github.com/Coahuilite/UniversalSqueaker/releases/download/v0.8.8/UniversalSqueaker.Framework.zip). This requires a published asset matching the pin. The player ZIP cannot supply the SDK. For offline use also restore NuGet packages in advance and add `-NoRestore` to the verification command.
 
 Copy `dist/dev/SqueakyRatkin/` to your test installation. For subsequent builds without the full checks, use `pwsh -File scripts/build-dev.ps1`. Follow the [release runbook](docs/release-runbook-zh.md) for the single package shared by Steam and GitHub.
 

@@ -20,6 +20,6 @@
 
 通过创意工坊订阅，或将发行包中的 `SqueakyRatkin` 目录放进 `RimWorld/Mods/`。两个渠道使用同一份发行目录。测试源码前请先构建并打包。
 
-SR 1.0.1 使用 Universal Squeaker v0.8.7 候选包的 SDK 和 Framework 0.8.7。先导入指定框架 ZIP，再执行 `pwsh -File scripts/verify-local.ps1 -PackDev` 运行检查并生成本地测试包 `dist/dev/SqueakyRatkin/`。另见[构建与离线说明](CONTRIBUTING.md#local-test-package--本地测试包)和[实测范围](docs/maintenance-status-zh.md)。
+RimWorld 1.7 的独立宿主使用 [Universal Squeaker v0.8.8 正式版](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.8)提供的 SDK 和 Framework。先导入指定框架 ZIP，再执行 `pwsh -File scripts/verify-local.ps1 -PackDev` 运行检查并生成本地测试包 `dist/dev/SqueakyRatkin/`。另见[构建与离线说明](CONTRIBUTING.md#local-test-package--本地测试包)和[实测范围](docs/maintenance-status-zh.md)。
 
 代码采用 [MPL-2.0](LICENSE)。另见 [US 许可说明](Notices/UniversalSqueaker-NOTICE.txt)和[录音来源与权利说明](Notices/AUDIO_RIGHTS.txt)。不分发 RimWorld 原版资产。

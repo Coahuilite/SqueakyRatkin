@@ -2,15 +2,36 @@
 
 > [SR 1.0.x 合同](sr-1.0-zh.md)另列。本文记录版本状态、待决项和证据边界。历史取舍从 Git 追溯。长期约束见 [架构合同](project-architecture-contract.md)、[设置合同](settings-ui-product-contract-zh.md) 和 [日志协议](logging-protocol.md)。发布步骤见 [runbook](release-runbook-zh.md)。
 
-## 1.0.1 发布准备
+## 1.0.3 独立宿主修复候选
 
-为修复 1.7 单装时模组选项文字消失的问题，1.0.1 已固定至公开的 [Universal Squeaker v0.8.7](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.7)（`3c25fd8`）交付的 `UniversalSqueaker.Framework.zip`（SHA-256 `8547c4d8...`），检查 `UsClient.Resolve` 禁止内联，保留实时写权判断。Framework 仍为 0.8.7，Bootstrap 1.0.0.0（`6e88a1ca...`）逐字节不变。
+1.7 单装随包提供 Framework 0.8.8。官方 US 启用时不加载这份副本，需更新官方 US。今后遇到框架修复，分别检查两种模式实际加载的版本。验证持续静音时，在隔离环境延后原生音频池就绪，开局前只恢复原生资源，再核对独立开关、绑定和幼年选中声候选。正常冷启动无法覆盖首次绑定被拒后的恢复。
+
+## 1.0.2 已发布至 GitHub 和 Steam
+
+[正式资产与实机核对记录](release_review/release-1.0.2-review-zh.md)已归档。维护者已确认 Steam 上传成功。工坊中英正文已与[维护稿](steam-workshop-page-copy-draft.md)核对。更新说明与正文分开维护。
+
+### 待核实
+
+- 维护者尚未单独记录 1.0.2 正式包的中文界面、1.6 客户端与有声试听。历史验证范围见下文。
+- 核实设置页插图中原版手持物的分发许可记录。
+- 遇到已分配却无声的反馈，先区分独立模式与官方 US 管理模式。记录实际加载的 Framework 版本、首条 `audio.binding.rejected` 及之前的音频加载错误，分享前隐去个人路径。单个声音被拒绝不能确定整个声音包失效。
+
+### 可选维护
+
+- 下次调整录音时，可评估是否为[攻击与受伤共用的录音](sr-1.0-zh.md#共享音频)增加独立素材。
+- 下次维护工作流时，检查构建与发布所用 GitHub Actions 的运行时版本。
+
+## 历史发布与实测
+
+### 1.0.1 已发布
+
+[1.0.1](https://github.com/Coahuilite/SqueakyRatkin/releases/tag/v1.0.1) 已由 [PR #47](https://github.com/Coahuilite/SqueakyRatkin/pull/47) 合入主线。为修复 1.7 单装时模组选项文字消失的问题，该版固定至公开的 [Universal Squeaker v0.8.7](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.7)（`3c25fd8`）交付的 `UniversalSqueaker.Framework.zip`（SHA-256 `8547c4d8...`），检查 `UsClient.Resolve` 禁止内联，保留实时写权判断。Framework 仍为 0.8.7，Bootstrap 1.0.0.0（`6e88a1ca...`）逐字节不变。
 
 [问题 #46](https://github.com/Coahuilite/SqueakyRatkin/issues/46) 的打包调整让两个版本共用 [Common 音频](sr-1.0-zh.md#共享音频)。1.6 C# 保持冻结，内置包使用 45 条校准录音。1.7 保留 52 个文件及原动作映射。两个渠道复用同一发行目录。
 
 <a name="待验收"></a>
 
-### 2026-12-31 · 1.0.1 实机 UI 与双序联测
+#### 2026-12-31 · 1.0.1 实机 UI 与双序联测
 
 RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065（`--audio null`）上完成 4 轮隔离实机验证（单装 1.0.1 开关/悬停/重开与完整重启读回、`US 0.8.7 + SR 1.0.1 + MK 0.1` 正序与反序加载）：
 
@@ -18,11 +39,11 @@ RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065（`--audio null`）上完成 4
 - 1.7 启用官方 US 时（正序与反序），仅由 US 承载 Bootstrap 与 Framework，SR 以纯内容交接且无重复独立设置项，US/SR/MK 均 0 告警、0 错误。
 - 本轮未覆盖扬声器有声抽听与 RimWorld 1.6 客户端实机（1.6 已通过 4 套离线 harness、挂载视图与 45 条音频门禁）。
 
-## 1.0.0 本地候选验收
+### 1.0.0 发布前验收
 
 RimWorld 1.7 的[独立宿主](sr-1.0-zh.md#接入边界)采用 [Universal Squeaker v0.8.6](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.6)（`814ee1f`）正式交付的 Framework 0.8.7、Bootstrap 1.0.0.0（协议 1）和薄 SDK。独立宿主要求 Framework `[0.8.7, 1.0.0)`。启用官方 US 时，SR 只提供语音内容。1.6 沿用冻结的 0.3.4 实现和录音。
 
-### 2026-12-30 · 双轮隔离冷启动
+#### 2026-12-30 · 双轮隔离冷启动
 
 RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065 上对 SR 1.0.0（`377a7fa`）进行两轮隔离冷启动。两轮均启用 Harmony、Core、HAR、Ancot Library、NewRatkinPlus 和 Kiiro Race，均返回 `exitCode=0`、`stderr=0`。使用 `--audio null`，仅核对启动、组件挂载与运行域状态。
 
@@ -31,7 +52,7 @@ RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065 上对 SR 1.0.0（`377a7fa`）
 | 单装 SR 1.0.0，无官方 US | `SqueakyRatkinModStandalone` 独立引导 Bootstrap 1.0.0.0（SHA-256 前缀 `6e88a1ca`）与 Framework 0.8.7（`5e812bbc`，`range=[0.8.7,1.0.0)`）。`Ratkin` 自动挂载语音组件，独立域 `coahuilite.squeakyratkin` 为 `ready=True`。SR 和 US 均无警告或错误。仅见 NewRatkinPlus 因缺少 Royalty DLC 产生的 3 条既有补丁错误。 |
 | US v0.8.6 + SR 1.0.0 + MK 0.1 | 仅官方 US 载入 Bootstrap 与 Framework 0.8.7。SR 按 `LoadFolders.xml` 仅加载内容，未挂载独立宿主或第二份 Bootstrap。`Ratkin` 和 `Kiiro_Race` 均自动挂载语音组件。官方域 `coahuilite.universalsqueaker` 为 `ready=True`，成员包含 `coahuilite.squeakyratkin`、`coahuilite.universalsqueaker` 和 `saryaki.meowingkiiro`。US、SR、MK 均无新增警告或错误。 |
 
-### 2026-12-30 至 2026-12-31 · 维护者有声试听
+#### 2026-12-30 至 2026-12-31 · 维护者有声试听
 
 维护者使用 US v0.8.6、SR 1.0.0 和 MK 0.1 三件套候选包，通过真实音频输出确认 **SR 1.0.0 发声正常**，已批准进入 `v1.0.0` 发布流程。结论限于实际试听的场景，尚无全部 15 个动作逐项触发或所有 DLC 组合的验证记录。GitHub 与 Steam 的发布结果待核验。
 
@@ -83,11 +104,11 @@ RW Harness M2 Alpha 在 RimWorld 1.7.5041 rev1065 上对 SR 1.0.0（`377a7fa`）
 | 作者 ABI R3 | 字段 add-only、17 键 append-only、fail-closed 承诺有效；“首个携带 0.3.1 ABI 的发行版本”对应的精确 tag 仍未裁定 |
 | 可观测性 | 日志 tier 折叠是否细分、Eat 的替代 Dev 面板仍未裁定；当前没有新增日志事件 |
 | 低频实机回归 | 原有 Eat 三态、身份门余项和低频场景仍需按实际改动安排验收；不把历史待办改写为已测 |
-| Workshop 旧置顶公告 | 当前是否仍存在尚未观察 | 0.3.4 中英正文与 Change Notes 已核验；仅旧公告状态待观察 |
+| Workshop 旧置顶公告 | 0.3.4 中英正文与 Change Notes 当时已核验，旧公告是否仍存在尚未核实。 |
 
 ## 迁移与退役
 
-SR 1.0.x 的目标见 [RimWorld 1.7 设计](sr-1.0-zh.md)。保留产品身份，冻结 1.6 C#。1.7 使用 US 公开嵌入方式，官方 US 可选。旧版独立发声、作者 ABI、设置与日志约束限于旧实现。当前候选的验收计划和历史实测边界见上文。
+SR 1.0.x 的目标见 [RimWorld 1.7 设计](sr-1.0-zh.md)。保留产品身份，冻结 1.6 C#。1.7 使用 US 公开嵌入方式，官方 US 可选。旧版独立发声、作者 ABI、设置与日志约束限于旧实现。当前待核实事项和历史实测边界见上文。
 
 已核实的旧版本事实限于 1.6：comp 不进存档、缺依赖显示模组列表警告、重复 packageId 被忽略、重复 defName 会影响 PackKey。Kiiro 实验线已删除，未经作者许可不得发布或宣传其兼容内容。
 

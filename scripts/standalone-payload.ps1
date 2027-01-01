@@ -95,7 +95,7 @@ function Assert-SrStandalone([string]$Root, [string]$ProjectRoot = $Root, [switc
     $requirement = $manifest.SelectSingleNode('/UsFramework[count(*)=2]/Requirement[
         @packageId="coahuilite.squeakyratkin" and @target="RimWorld17" and @protocol="1" and
         @min="0.8.7" and @maxExclusive="1.0.0" and count(@*)=5 and not(node())]')
-    $candidate = $manifest.SelectSingleNode('/UsFramework/Candidate[@target="RimWorld17" and @protocol="1" and @version="0.8.7"]')
+    $candidate = $manifest.SelectSingleNode('/UsFramework/Candidate[@target="RimWorld17" and @protocol="1" and @version="0.8.8"]')
     if (!$requirement -or !$candidate -or (Get-FileHash -LiteralPath $image -Algorithm SHA256).Hash -ne $candidate.sha256) {
         throw 'Missing or incompatible SR requirement, candidate or Framework image.'
     }

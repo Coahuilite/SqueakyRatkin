@@ -20,6 +20,6 @@ The 0.3.4 runtime retains its settings, diagnostics and [third-party VoicePack s
 
 Install the packaged `SqueakyRatkin` folder in `RimWorld/Mods/` or subscribe through the Workshop. Both channels use the same release folder. Build a package before testing a source checkout.
 
-SR 1.0.1 builds with the Universal Squeaker v0.8.7 candidate SDK and Framework 0.8.7. Import the pinned framework ZIP first, then run `pwsh -File scripts/verify-local.ps1 -PackDev` to run the checks and build a local package in `dist/dev/SqueakyRatkin/`. See [build and offline instructions](CONTRIBUTING.md#local-test-package--本地测试包) and [validation status](docs/maintenance-status-zh.md).
+The RimWorld 1.7 standalone host uses the SDK and Framework from the [Universal Squeaker v0.8.8 release](https://github.com/Coahuilite/UniversalSqueaker/releases/tag/v0.8.8). Import the pinned framework ZIP first, then run `pwsh -File scripts/verify-local.ps1 -PackDev` to run the checks and build a local package in `dist/dev/SqueakyRatkin/`. See [build and offline instructions](CONTRIBUTING.md#local-test-package--本地测试包) and [validation status](docs/maintenance-status-zh.md).
 
 Code is licensed under [MPL-2.0](LICENSE). See the [US notice](Notices/UniversalSqueaker-NOTICE.txt) and the [audio rights and credits](Notices/AUDIO_RIGHTS.txt). RimWorld assets are not redistributed.

@@ -22,7 +22,7 @@ SR 是 Universal Squeaker（US）的语音内容包。保留 `coahuilite.squeaky
 
 ## 实现与配置
 
-[1.7 工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)提供 SR 产品版本。1.0.1 使用 Universal Squeaker v0.8.7 发布包。Framework 仍为 0.8.7，Bootstrap 仍为 1.0.0.0（协议 1）。按工程固定的 SHA-256 校验框架 ZIP，按清单核对 Framework 镜像。详见[构建说明](../CONTRIBUTING.md#local-test-package--本地测试包)。
+[1.7 工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)提供 SR 产品版本。1.0.3 的独立宿主使用 Universal Squeaker v0.8.8 发布包。Framework 0.8.8 会在启动收尾、开局和读档时复查此前被拒绝的音效，恢复已就绪的播放候选。Bootstrap 仍为 1.0.0.0（协议 1）。按工程固定的 SHA-256 校验框架 ZIP，按清单核对 Framework 镜像。详见[构建说明](../CONTRIBUTING.md#local-test-package--本地测试包)。
 
 .NET 10 的动态 PGO 可能将 `SettingsCategory → CanEdit → UsClient.CanWrite` 内联到游戏程序集，使 `UsHostBinding.Resolve` 识别错调用方，导致设置入口文字消失。新版 SDK 将所有绑定查询集中到禁止内联的 `UsClient.Resolve`。每次显示、操作和保存仍取当前写权，撤权后立即停止编辑。
 
@@ -63,7 +63,7 @@ US 根据游戏提供的年龄选择变体。幼年涵盖 `Baby`、`Toddler` 和
 ## 接入边界
 
 - 当 `coahuilite.universalsqueaker` 启用时，语音包由 US 管理，简中名称同时保留英文检索词。独立宿主不加载。[只读设置入口](../Source/SqueakyRatkin.Managed/SqueakyRatkinModManaged.cs) 通过游戏的 `Dialog_ModSettings` 打开官方 US，不加载自带引导器、候选或 SDK，不读写独立开关或官方偏好。找不到可用的 US 入口时给出页内提示。官方 US 即使未能启动，SR 也不另起服务。
-- 独立运行时，SR 对 US 的静态引用仅有 `UniversalSqueaker.Bootstrap.dll`。`UsClient.cs`、`Configuration.cs`、`Observations.cs` 编入 `SqueakyRatkin.dll`。`UsFramework/Manifest.xml` 原样保留上游 `Candidate`，加入 SR 的 `Requirement`。Framework 采用首个公开的薄 SDK 基线，兼容范围为 `[0.8.7, 1.0.0)`。Bootstrap 按各宿主的需求选举，SR 不要求自己的候选胜出。
+- 独立运行时，SR 对 US 的静态引用仅有 `UniversalSqueaker.Bootstrap.dll`。`UsClient.cs`、`Configuration.cs`、`Observations.cs` 编入 `SqueakyRatkin.dll`。`UsFramework/Manifest.xml` 原样保留上游 `Candidate`，加入 SR 的 `Requirement`。Framework 采用首个公开的薄 SDK 基线，兼容范围为 `[0.8.7, 1.0.0)`。Bootstrap 按各宿主的需求选举，SR 不要求自己的候选胜出。排查静音时核对实际加载的版本，旧版 0.8.7 缺少上述恢复逻辑。
 - 独立宿主构造时直接调用 `UsHost.Attach(content)`，获准后订阅 `UsClient.OnCatalog`。订阅异常留在宿主内处理，收到目录后按包 ID 和 `SR_OfficialExample_Race` 查找语音包。找不到时只警告一次 `VoicePackMissing`。使用目录提供的目标地址和包键发布第一份 `UsSnapshot`，之后才能检查 `Ready`。不依赖加载队列次数，不轮询，不注册 Harmony 补丁。
 - 开关只改本域的鼠族分配，开启时选择该键，关闭时提交空键列表。`Publish` 内部验证并应用快照，成功才改变偏好。失败保留原值。就绪且有写权时才允许操作。SR 没有接管第三方委托包的管理界面。
 - 共存的独立宿主使用同代 Bootstrap。旧 Hosting、Authoring 和 UsKernel 不可与新宿主混载。升级时保留设置和目录名，整包替换旧文件。旧引导器先加载时，主菜单换语言可能仍需重启。
