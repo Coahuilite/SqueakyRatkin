@@ -22,7 +22,7 @@ SR 是 Universal Squeaker（US）的语音内容包。保留 `coahuilite.squeaky
 
 ## 实现与配置
 
-[1.7 工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)提供 SR 产品版本。1.0.1 使用 Universal Squeaker v0.8.7 发布包。Framework 仍为 0.8.7，Bootstrap 仍为 1.0.0.0（协议 1）。按工程固定的 SHA-256 校验框架 ZIP，按清单核对 Framework 镜像。详见[构建说明](../CONTRIBUTING.md#local-test-package--本地测试包)。
+[1.7 工程](../Source/SqueakyRatkin.1.7/SqueakyRatkin.csproj)提供 SR 产品版本。1.0.1 和 1.0.2 的独立宿主都使用 Universal Squeaker v0.8.7 发布包。Framework 仍为 0.8.7，Bootstrap 仍为 1.0.0.0（协议 1）。按工程固定的 SHA-256 校验框架 ZIP，按清单核对 Framework 镜像。详见[构建说明](../CONTRIBUTING.md#local-test-package--本地测试包)。
 
 .NET 10 的动态 PGO 可能将 `SettingsCategory → CanEdit → UsClient.CanWrite` 内联到游戏程序集，使 `UsHostBinding.Resolve` 识别错调用方，导致设置入口文字消失。新版 SDK 将所有绑定查询集中到禁止内联的 `UsClient.Resolve`。每次显示、操作和保存仍取当前写权，撤权后立即停止编辑。
 

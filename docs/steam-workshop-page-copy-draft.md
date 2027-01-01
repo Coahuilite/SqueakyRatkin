@@ -1,6 +1,6 @@
 # Workshop 页面文案维护源
 
-> 1.0.2 工坊候选文案，尚未发布。历史页面证据见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)。游戏内 Update 不会自动替换既有页面正文。
+> 1.0.2 工坊文案维护稿。中英正文的核对范围见 [1.0.2 发布记录](release_review/release-1.0.2-review-zh.md)。历史页面证据见 [0.3.4 记录](release_review/release-0.3.4-review-zh.md)。游戏内 Update 不会自动替换既有页面正文。
 
 两个正文 BBCode 区块可分别粘贴；更新说明维护于 [英文 CHANGELOG](CHANGELOG.md) 与 [中文 CHANGELOG](CHANGELOG.zh-CN.md)，本次 Change Notes 由维护者在游戏内手工录入，不在本文件重复或外部同步。
 
